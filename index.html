@@ -328,7 +328,7 @@ let laufPos=null,lokalOk=true;
  }catch(e){lokalOk=false;}
 })();
 S.moebel={};S.gruppen={};S.offen={};S.weg={};S.wegOffen={};S.bestaetigt={};
-for(const r of [{"id":"bett","name":"Bett (Idee)","breite":200,"tiefe":140,"hoehe":45,"boden":0,"x":476,"z":72,"drehung":0,"farbe":"#e6cf6e"},{"id":"couch","name":"Couch (Idee)","breite":180,"tiefe":85,"hoehe":80,"boden":0,"x":270,"z":241.1,"drehung":90,"farbe":"#7aa6d6"},{"id":"fernseher","name":"Fernseher","breite":124,"tiefe":24,"hoehe":75,"boden":45,"x":22,"z":215,"drehung":90,"farbe":"#b9bec6"},{"id":"schreibtisch","name":"Schreibtisch","breite":160,"tiefe":80,"hoehe":80,"boden":0,"x":90,"z":42,"drehung":0,"farbe":"#9b7653"},{"id":"tvboard","name":"TV-Board (Idee)","breite":160,"tiefe":40,"hoehe":45,"boden":0,"x":22,"z":215,"drehung":90,"farbe":"#c9a46c"}])S.moebel[r.id]=saeubereMoebel(r,r.id);
+for(const r of [])S.moebel[r.id]=saeubereMoebel(r,r.id);
 function sichere(){try{localStorage.setItem(KEY,JSON.stringify({m:S.moebel,g:S.gruppen,o:S.offen,w:S.weg,wo:S.wegOffen,b:S.bestaetigt,e:S.einst,p:laufPos}));}catch(e){lokalOk=false;}}
 
 
