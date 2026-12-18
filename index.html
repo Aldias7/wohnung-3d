@@ -628,7 +628,6 @@ function schmuecke(){
   if(o.name==="Fenster"){const s=o.ab+o.breit*.62,y=o.bruestung+o.hoch/2;const mx=w.von[0]+w.u[0]*s+w.f[0]*w.dicke/2,mz=w.von[1]+w.u[1]*s+w.f[1]*w.dicke/2;wohnGrp.add(boxMesh(mx,y,mz,8,o.hoch,Math.min(w.dicke,8),th,M.rahmen,false));
    anWand(w,o.ab+o.breit*.62+7,o.bruestung+o.hoch/2,2,14,3,txMat("chrom"),-w.dicke/2+4);}
  }
- const w3=P.nr[3];if(w3){const m=anWand(w3,142.5,50,172,100,2,txMat("osb"),.2);texturiere(m,einMat("osb"));}
  const p9=P.boxen.find(b=>b.name==="Pfeiler Wand 9");
  if(p9){const zx=p9.x1-.8,zm=(p9.z1+p9.z2)/2;
   for(const [y0,h] of [[128,88],[36,82]]){const k=boxMesh(zx,y0+h/2,zm,1.6,h,32,0,txMat("weiss"),true);wohnGrp.add(k);}
