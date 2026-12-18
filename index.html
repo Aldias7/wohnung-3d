@@ -330,21 +330,21 @@ let laufPos=null,lokalOk=true;
 })();
 S.moebel={};S.gruppen={};S.offen={};S.weg={};S.wegOffen={};S.bestaetigt={};
 for(const r of [
- {id:"sofa-sofnet-wood",name:"Sofa Sofnet Wood (schwarz)",breite:215,tiefe:89,hoehe:89,boden:0,x:124.5,z:47.5,drehung:0,farbe:"#2b2c30",modell:"sofnet-wood",
+ {id:"sofa-sofnet-wood",name:"Sofa Sofnet Wood (schwarz)",breite:215,tiefe:89,hoehe:89,boden:0,x:204.5,z:222.5,drehung:90,farbe:"#2b2c30",modell:"sofnet-wood",
   notiz:"Sofnet Schlafsofa Wood, Twist 23 schwarz. Liegefläche 195 x 112 cm, Holzfüße 13 cm (Angaben OTTO, Stand 18.12.2026)."},
  {id:"bett-callao",name:"Bett CALLAO 140 x 200",breite:147.3,tiefe:207,hoehe:100,boden:0,x:477.5,z:76.7,drehung:90,farbe:"#c6a06c",modell:"bett-callao-140",
   notiz:"Lomado Bettgestell CALLAO-161, Eiche Artisan mit Schwarz, Bettkasten zum Aufklappen. Matratze und Bettzeug nur zur Ansicht (Stand 18.12.2026)."},
- {id:"lowboard-callao",name:"TV-Lowboard CALLAO 124",breite:124,tiefe:40.6,hoehe:43.4,boden:0,x:296,z:338.2,drehung:180,farbe:"#c6a06c",gruppe:"g-tv",modell:"lowboard-callao-124",
+ {id:"lowboard-callao",name:"TV-Lowboard CALLAO 124",breite:124,tiefe:40.6,hoehe:43.4,boden:0,x:23.3,z:222.5,drehung:270,farbe:"#c6a06c",gruppe:"g-tv",modell:"lowboard-callao-124",
   notiz:"Lomado TV Lowboard 124 cm CALLAO-161, Eiche Artisan mit Schwarz (Stand 18.12.2026)."},
- {id:"fernseher",name:"Fernseher (55 Zoll angenommen)",breite:123,tiefe:25,hoehe:76,boden:43.4,x:296,z:338.2,drehung:180,farbe:"#131416",gruppe:"g-tv",modell:"tv-55",
+ {id:"fernseher",name:"Fernseher (55 Zoll angenommen)",breite:123,tiefe:25,hoehe:76,boden:43.4,x:23.3,z:222.5,drehung:270,farbe:"#131416",gruppe:"g-tv",modell:"tv-55",
   notiz:"Größe angenommen, echte Maße noch eintragen."},
- {id:"schreibtisch",name:"Schreibtisch (160 x 80)",breite:160,tiefe:80,hoehe:75,boden:0,x:43,z:240,drehung:270,farbe:"#1f2024",gruppe:"g-pc",modell:"schreibtisch-160",
+ {id:"schreibtisch",name:"Schreibtisch (160 x 80)",breite:160,tiefe:80,hoehe:75,boden:0,x:342,z:307,drehung:180,farbe:"#1f2024",gruppe:"g-pc",modell:"schreibtisch-160",
   notiz:"Nach Foto: schwarze Platte 160 x 80 cm. Höhe und Gestell angenommen."},
- {id:"monitor-links",name:"Monitor links (32 Zoll angenommen)",breite:71.4,tiefe:20,hoehe:56,boden:75,x:19,z:284,drehung:270,farbe:"#151618",gruppe:"g-pc",modell:"monitor-32",
+ {id:"monitor-links",name:"Monitor links (32 Zoll angenommen)",breite:71.4,tiefe:20,hoehe:56,boden:75,x:386,z:331,drehung:180,farbe:"#151618",gruppe:"g-pc",modell:"monitor-32",
   notiz:"Nach Foto, Größe angenommen."},
- {id:"monitor-rechts",name:"Monitor rechts, gebogen (27 Zoll angenommen)",breite:61,tiefe:22,hoehe:53,boden:75,x:19,z:215,drehung:270,farbe:"#151618",gruppe:"g-pc",modell:"monitor-27-gebogen",
+ {id:"monitor-rechts",name:"Monitor rechts, gebogen (27 Zoll angenommen)",breite:61,tiefe:22,hoehe:53,boden:75,x:317,z:331,drehung:180,farbe:"#151618",gruppe:"g-pc",modell:"monitor-27-gebogen",
   notiz:"Nach Foto, Größe angenommen."},
- {id:"pc",name:"PC",breite:22,tiefe:46,hoehe:48,boden:75,x:28,z:171,drehung:270,farbe:"#141518",gruppe:"g-pc",modell:"pc-tower",
+ {id:"pc",name:"PC",breite:22,tiefe:46,hoehe:48,boden:75,x:273,z:322,drehung:180,farbe:"#141518",gruppe:"g-pc",modell:"pc-tower",
   notiz:"Nach Foto, steht auf dem Schreibtisch. Größe angenommen."}
 ])S.moebel[r.id]=saeubereMoebel(r,r.id);
 for(const g of [{id:"g-tv",name:"Fernseher mit Lowboard"},{id:"g-pc",name:"Schreibtisch-Platz"}])S.gruppen[g.id]=saeubereGruppe(g,g.id);
