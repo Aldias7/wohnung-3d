@@ -338,14 +338,14 @@ for(const r of [
   notiz:"Lomado TV Lowboard 124 cm CALLAO-161, Eiche Artisan mit Schwarz (Stand 18.12.2026)."},
  {id:"fernseher",name:"Fernseher (55 Zoll angenommen)",breite:123,tiefe:25,hoehe:76,boden:43.4,x:296,z:338.2,drehung:180,farbe:"#131416",gruppe:"g-tv",modell:"tv-55",
   notiz:"Größe angenommen, echte Maße noch eintragen."},
- {id:"schreibtisch",name:"Schreibtisch (140 x 70 angenommen)",breite:140,tiefe:70,hoehe:75,boden:0,x:38,z:220,drehung:270,farbe:"#c6a06c",gruppe:"g-pc",modell:"schreibtisch-140",
-  notiz:"Größe und Aussehen angenommen, echte Maße noch eintragen."},
- {id:"monitor-links",name:"Monitor links (27 Zoll angenommen)",breite:61.4,tiefe:20,hoehe:52,boden:75,x:19,z:252,drehung:262,farbe:"#151618",gruppe:"g-pc",modell:"monitor-27",
-  notiz:"Größe angenommen."},
- {id:"monitor-rechts",name:"Monitor rechts (27 Zoll angenommen)",breite:61.4,tiefe:20,hoehe:52,boden:75,x:19,z:188,drehung:278,farbe:"#151618",gruppe:"g-pc",modell:"monitor-27",
-  notiz:"Größe angenommen."},
- {id:"pc",name:"PC (Midi-Tower angenommen)",breite:22,tiefe:46,hoehe:48,boden:0,x:28,z:305,drehung:270,farbe:"#141518",gruppe:"g-pc",modell:"pc-tower",
-  notiz:"Größe und Aussehen angenommen."}
+ {id:"schreibtisch",name:"Schreibtisch (160 x 80)",breite:160,tiefe:80,hoehe:75,boden:0,x:43,z:240,drehung:270,farbe:"#1f2024",gruppe:"g-pc",modell:"schreibtisch-160",
+  notiz:"Nach Foto: schwarze Platte 160 x 80 cm. Höhe und Gestell angenommen."},
+ {id:"monitor-links",name:"Monitor links (32 Zoll angenommen)",breite:71.4,tiefe:20,hoehe:56,boden:75,x:19,z:284,drehung:270,farbe:"#151618",gruppe:"g-pc",modell:"monitor-32",
+  notiz:"Nach Foto, Größe angenommen."},
+ {id:"monitor-rechts",name:"Monitor rechts, gebogen (27 Zoll angenommen)",breite:61,tiefe:22,hoehe:53,boden:75,x:19,z:215,drehung:270,farbe:"#151618",gruppe:"g-pc",modell:"monitor-27-gebogen",
+  notiz:"Nach Foto, Größe angenommen."},
+ {id:"pc",name:"PC",breite:22,tiefe:46,hoehe:48,boden:75,x:28,z:171,drehung:270,farbe:"#141518",gruppe:"g-pc",modell:"pc-tower",
+  notiz:"Nach Foto, steht auf dem Schreibtisch. Größe angenommen."}
 ])S.moebel[r.id]=saeubereMoebel(r,r.id);
 for(const g of [{id:"g-tv",name:"Fernseher mit Lowboard"},{id:"g-pc",name:"Schreibtisch-Platz"}])S.gruppen[g.id]=saeubereGruppe(g,g.id);
 function sichere(){try{localStorage.setItem(KEY,JSON.stringify({m:S.moebel,g:S.gruppen,o:S.offen,w:S.weg,wo:S.wegOffen,b:S.bestaetigt,e:S.einst,p:laufPos}));}catch(e){lokalOk=false;}}
@@ -1050,7 +1050,30 @@ MTX.stoffSchwarz=MTX.stoff("schwarz","#2a2b30","150,156,170");
 MTX.stoffWeiss=MTX.stoff("weiss","#ebe9e4","255,255,255");
 MTX.stoffBlau=MTX.stoff("blau","#27406f","150,176,226");
 MTX.bildTV=MTX.bild("tv","#0c2a4a","#1f6f8f","#e59a5a");
-MTX.bildPC=MTX.bild("pc","#16204f","#3b46b5","#8c5fd0");
+// frei gemalte Bilder für Bildschirme und die Mausunterlage
+MTX.leinwand=(name,mal)=>()=>{const n="bild_"+name;if(TX[n])return TX[n];const c=document.createElement("canvas");c.width=480;c.height=270;mal(c.getContext("2d"),480,270);return TX[n]=new THREE.CanvasTexture(c);};
+// Berg mit Schneekuppe im Dunst, darüber der Mond
+MTX.bildBerg=MTX.leinwand("berg",(g,w,h)=>{
+ const v=g.createLinearGradient(0,0,0,h);v.addColorStop(0,"#4a4468");v.addColorStop(.55,"#8f87a8");v.addColorStop(1,"#d9d5e2");g.fillStyle=v;g.fillRect(0,0,w,h);
+ const m=g.createRadialGradient(w*.3,h*.2,2,w*.3,h*.2,h*.42);m.addColorStop(0,"rgba(255,255,255,.95)");m.addColorStop(.16,"rgba(255,255,255,.9)");m.addColorStop(.2,"rgba(255,255,255,.28)");m.addColorStop(1,"rgba(255,255,255,0)");g.fillStyle=m;g.fillRect(0,0,w,h);
+ g.fillStyle="#6a6485";g.beginPath();g.moveTo(w*.34,h*.78);g.lineTo(w*.57,h*.44);g.lineTo(w*.66,h*.44);g.lineTo(w*.9,h*.78);g.fill();
+ g.fillStyle="#f4f2f8";g.beginPath();g.moveTo(w*.57,h*.44);g.lineTo(w*.66,h*.44);g.lineTo(w*.73,h*.54);g.lineTo(w*.68,h*.52);g.lineTo(w*.64,h*.57);g.lineTo(w*.6,h*.52);g.lineTo(w*.55,h*.57);g.lineTo(w*.51,h*.53);g.fill();
+ for(let i=0;i<3;i++){const y=h*(.7+i*.09),d=g.createLinearGradient(0,y-18,0,y+40);d.addColorStop(0,"rgba(226,222,236,0)");d.addColorStop(1,"rgba(226,222,236,.85)");g.fillStyle=d;g.fillRect(0,y-18,w,h);
+  g.fillStyle="rgba(120,113,146,"+(.5-i*.13)+")";g.beginPath();g.moveTo(0,h);for(let x=0;x<=w;x+=24)g.lineTo(x,y+10*Math.sin(x*.021+i*2.1)+6*Math.sin(x*.05+i));g.lineTo(w,h);g.fill();}
+});
+// dunkles Programmfenster mit Suchfeld und einem zweiten Fenster
+MTX.bildFenster=MTX.leinwand("fenster",(g,w,h)=>{
+ g.fillStyle="#2a2a33";g.fillRect(0,0,w,h);g.fillStyle="#1b1b22";g.fillRect(0,0,w,16);g.fillStyle="#3a3a46";g.fillRect(8,4,90,9);
+ g.fillStyle="#3d3d4a";g.fillRect(w*.2,h*.36,w*.36,14);
+ ["#e8743b","#e0a93a","#59b36a","#4b8fe0","#9a62d6","#d65a8c"].forEach((c,i)=>{g.fillStyle=c;g.fillRect(w*.24+i*24,h*.5,10,10);});
+ g.fillStyle="#191920";g.fillRect(0,h-12,w,12);
+ const p=g.createLinearGradient(w*.6,0,w*.86,h);p.addColorStop(0,"#5f6f9c");p.addColorStop(1,"#c9b27a");g.fillStyle=p;g.fillRect(w*.6,h*.3,w*.24,h*.46);g.fillStyle="#f1f1f4";g.fillRect(w*.63,h*.56,w*.18,h*.14);
+});
+// bunte Mausunterlage in warmen Farben (freies Muster)
+MTX.bildMatte=MTX.leinwand("matte",(g,w,h)=>{const v=g.createLinearGradient(0,0,w,h);v.addColorStop(0,"#3d3470");v.addColorStop(.38,"#b8322c");v.addColorStop(.7,"#ee7d1f");v.addColorStop(1,"#f6c445");g.fillStyle=v;g.fillRect(0,0,w,h);
+ for(let i=0;i<7;i++){g.fillStyle=i%2?"rgba(255,226,140,.22)":"rgba(40,20,60,.22)";g.beginPath();const x=i*w/6-30;g.moveTo(x,h);g.lineTo(x+70,0);g.lineTo(x+100,0);g.lineTo(x+30,h);g.fill();}});
+// schwarze Tischplatte, leicht gesprenkelt
+MTX.platteSchwarz=()=>txBau("platteSchwarz",256,256,20,20,k=>{k.rect(0,0,20,20,"#1f2024");tupfen(k,700,"rgba(255,255,255,.05)","rgba(0,0,0,.25)",1.2);korn(k,7);});
 // Hilfen zum Bauen der Modelle
 const mFarbe=(hex,f)=>new THREE.MeshLambertMaterial({color:new THREE.Color(hex).multiplyScalar(f||1)});
 function mMat(tex,hex,f){f=f||1;return txAn()?new THREE.MeshLambertMaterial({map:tex(),color:new THREE.Color(f,f,f)}):mFarbe(hex,f);}
@@ -1119,35 +1142,59 @@ const MODELLE={
   mTeil(grp,rundBox(123,70.5,3.6,.6,30,1),mS,0,40.75,0);
   mSchirm(grp,MTX.bildTV,120.6,68.1,0,40.75,1.86);
  }},
- // Schreibtisch, angenommen 140 x 70 x 75 cm: Platte in Eiche Artisan, schwarzes Metallgestell, dazu Unterlage, Tastatur und Maus.
- // Vorne (+z) sitzt man.
- "schreibtisch-140":{b:140,t:70,h:75,bau(grp){
-  const mS=mFarbe("#1b1b1d"),mD=mFarbe("#26272b"),mT=mFarbe("#3a3c42");
-  mSchatten(grp,140,70);
-  mTeil(grp,rundBox(140,3,70,.5,90,1),mMat(MTX.artisan,"#c6a06c",1),0,73.5,0);
-  for(const sx of [-1,1]){for(const sz of [-1,1])mTeil(grp,new THREE.BoxGeometry(4,72,4),mS,sx*66,36,sz*31);mTeil(grp,new THREE.BoxGeometry(4,4,58),mS,sx*66,70,0);}
-  mTeil(grp,new THREE.BoxGeometry(128,6,2),mS,0,62,-31);
-  mTeil(grp,new THREE.BoxGeometry(84,.3,32),mD,0,75.15,15);
-  mTeil(grp,new THREE.BoxGeometry(44,1.8,13.5),mS,-8,76.2,13);mTeil(grp,new THREE.BoxGeometry(42,.4,11.5),mT,-8,77.2,13);
-  mTeil(grp,rundBox(6.4,3.4,11,1.5,20,2),mS,25,77,14);
+ // Schreibtisch nach Foto: 160 x 80 cm, schwarze Platte, schwarzes Gestell. Höhe (75 cm) und Form des Gestells angenommen.
+ // Vorne (+z) sitzt man. Dazu, was auf dem Foto auf dem Tisch liegt: große Mausunterlage, Tastatur, Maus, Mikrofon, Lautsprecher.
+ "schreibtisch-160":{b:160,t:80,h:75,bau(grp){
+  const mS=mFarbe("#17181b"),mG=mFarbe("#0f1013"),licht=c=>new THREE.MeshBasicMaterial({color:c});
+  mSchatten(grp,160,80);
+  mTeil(grp,rundBox(160,2.8,80,.8,20,1),mMat(MTX.platteSchwarz,"#1f2024",1),0,73.6,0);
+  // Gestell: zwei T-Füße und eine Querstrebe hinten
+  for(const sx of [-1,1]){mTeil(grp,new THREE.BoxGeometry(6,2.5,70),mS,sx*68,1.25,0);mTeil(grp,new THREE.BoxGeometry(6,69.7,8),mS,sx*68,37.35,-6);mTeil(grp,new THREE.BoxGeometry(5,3,62),mS,sx*68,70.7,0);}
+  mTeil(grp,new THREE.BoxGeometry(130,8,2),mS,0,60,-10);
+  // Mausunterlage, Tastatur mit lila Tastenlicht, Maus mit gelbem Licht
+  mTeil(grp,new THREE.BoxGeometry(90,.3,40),mFarbe("#22232a"),12,75.15,18);
+  const mu=mTeil(grp,new THREE.PlaneGeometry(89.4,39.4),txAn()?new THREE.MeshBasicMaterial({map:MTX.bildMatte()}):new THREE.MeshBasicMaterial({color:0xd8702c}),12,75.32,18);mu.rotation.x=-Math.PI/2;
+  mTeil(grp,rundBox(36,2,13,.5,20,1),mG,-4,76.35,14);
+  const ta=mTeil(grp,new THREE.PlaneGeometry(34,11),licht(0x2a2147),-4,77.37,14);ta.rotation.x=-Math.PI/2;
+  mTeil(grp,rundBox(6.4,3.6,11,1.6,20,2),mG,34,77.1,16);mTeil(grp,new THREE.BoxGeometry(3,.5,1),licht(0xffc21a),34,78.2,20.6);
+  // Mikrofon auf kleinem Stativ mit buntem Lichtring
+  mTeil(grp,new THREE.CylinderGeometry(.6,.6,10,8),mG,-8,80,-6);mTeil(grp,new THREE.CylinderGeometry(4,5,.8,12),mG,-8,75.4,-6);
+  const mi=mTeil(grp,new THREE.CylinderGeometry(2.6,2.6,15,14),mG,-8,86,-2);mi.rotation.x=Math.PI/2;
+  [0xff3b3b,0xffc21a,0x4fe06a].forEach((c,i)=>{const r=mTeil(grp,new THREE.TorusGeometry(4.3,.5,8,14,Math.PI*2/3),licht(c),-8,86,4);r.rotation.z=i*Math.PI*2/3;});
+  // Lautsprecher, liegend
+  const la=mTeil(grp,new THREE.CylinderGeometry(4.5,4.5,21,16),mFarbe("#2a2c33"),-42,79.5,-2);la.rotation.z=Math.PI/2;
  }},
- // Monitor, angenommen 27 Zoll: 61,4 cm breit, mit Fuß 52 cm hoch. Vorne (+z) ist die Bildseite.
- "monitor-27":{b:61.4,t:20,h:52,bau(grp){
-  const mS=mFarbe("#151618");
-  mTeil(grp,rundBox(24,1.2,19,.4,30,1),mS,0,.6,-.5);mTeil(grp,new THREE.BoxGeometry(5,30,3),mS,0,16,-5);
-  mTeil(grp,rundBox(61.4,36.5,2.6,.5,30,1),mS,0,33.75,0);
-  mSchirm(grp,MTX.bildPC,59.8,34.9,0,33.75,1.36);
+ // Linker Monitor nach Foto: flach, silberner Standfuß. Größe angenommen (32 Zoll, 71,4 cm breit). Vorne (+z) ist die Bildseite.
+ "monitor-32":{b:71.4,t:20,h:56,bau(grp){
+  const mS=mFarbe("#151618"),mSi=mFarbe("#c3c6cc");
+  mTeil(grp,rundBox(24,1.2,19,.4,30,1),mSi,0,.6,-.5);mTeil(grp,new THREE.BoxGeometry(5.5,33,2.6),mSi,0,17.5,-6);mTeil(grp,new THREE.BoxGeometry(8,8,4),mSi,0,31,-3.3);
+  mTeil(grp,rundBox(71.4,41.5,2.6,.5,30,1),mS,0,35.25,0);
+  mSchirm(grp,MTX.bildBerg,69.8,39.9,0,35.25,1.36);
  }},
- // PC-Gehäuse, angenommen Midi-Tower 22 x 46 x 48 cm: schwarz, Seitenteil aus Glas (+x) mit Beleuchtung. Vorne (+z) ist die Front.
+ // Rechter Monitor nach Foto: gebogen, schwarzer Fuß, Webcam obendrauf. Größe angenommen (27 Zoll, 61 cm breit). Vorne (+z) ist die Bildseite.
+ "monitor-27-gebogen":{b:61,t:22,h:53,bau(grp){
+  const mS=mFarbe("#151618"),R=150,N=8,a=Math.asin(30.5/R),tex=txAn()?MTX.bildFenster():null;
+  mTeil(grp,rundBox(26,1.2,19,.4,30,1),mS,0,.6,-1.5);mTeil(grp,new THREE.BoxGeometry(5,30,3),mS,0,16,-4);mTeil(grp,new THREE.BoxGeometry(8,8,5),mS,0,30,-1.5);
+  for(let i=0;i<N;i++){const th=-a+(i+.5)*2*a/N,sw=2*R*Math.sin(a/N)+.06,s=new THREE.Group();
+   s.position.set(R*Math.sin(th),31.25,2+R*(1-Math.cos(th)));s.rotation.y=-th;grp.add(s);
+   mTeil(s,new THREE.BoxGeometry(sw,36.5,2.2),mS,0,0,0);
+   const g=new THREE.PlaneGeometry(sw,34.9),uv=g.attributes.uv;for(let j=0;j<uv.count;j++)uv.setX(j,(i+uv.getX(j))/N);
+   mTeil(s,g,new THREE.MeshBasicMaterial(tex?{map:tex}:{color:0x2a2a33}),0,0,1.12);}
+  mTeil(grp,new THREE.BoxGeometry(9,3,3.2),mS,0,51,2.6);
+  const li=mTeil(grp,new THREE.CylinderGeometry(.9,.9,.4,12),mFarbe("#2c3440"),0,51,4.3);li.rotation.x=Math.PI/2;
+ }},
+ // PC nach Foto: schwarzer Tower, Glas vorn und an der linken Seite, gelbe und bunte Beleuchtung. Größe angenommen (22 x 46 x 48 cm).
+ // Vorne (+z) ist die Front. Steht auf dem Schreibtisch, deshalb ohne Bodenschatten.
  "pc-tower":{b:22,t:46,h:48,bau(grp){
-  const mS=mFarbe("#141518"),licht=c=>new THREE.MeshBasicMaterial({color:c,side:THREE.DoubleSide});
-  mSchatten(grp,22,46);
+  const mS=mFarbe("#141518"),licht=c=>new THREE.MeshBasicMaterial({color:c,side:THREE.DoubleSide}),glas=()=>new THREE.MeshBasicMaterial({color:0x0b0d12});
   for(const sx of [-1,1])for(const sz of [-1,1])mTeil(grp,new THREE.BoxGeometry(3,1.2,5),mS,sx*8,.6,sz*18);
   mTeil(grp,rundBox(22,46.8,46,.8,30,1),mS,0,24.6,0);
-  [0x29d9ff,0xa24bff,0xff4fa8].forEach((c,i)=>{mTeil(grp,new THREE.RingGeometry(4.3,5.7,28),licht(c),0,11.6+i*13,23.06);mTeil(grp,new THREE.CircleGeometry(4.3,20),mFarbe("#0b0c0e"),0,11.6+i*13,23.04);});
-  const gl=mTeil(grp,new THREE.PlaneGeometry(41,41),new THREE.MeshBasicMaterial({color:0x0c1422}),11.04,25.5,0);gl.rotation.y=Math.PI/2;
-  for(const [y,z,c] of [[33,-13,0x29d9ff],[33,6,0xa24bff]]){const r=mTeil(grp,new THREE.RingGeometry(4.6,6,28),licht(c),11.08,y,z);r.rotation.y=Math.PI/2;}
-  mTeil(grp,new THREE.BoxGeometry(.3,1.2,30),licht(0x4f7dff),11.08,17,2);
+  mTeil(grp,new THREE.PlaneGeometry(18.5,42),glas(),0,25,23.04);
+  mTeil(grp,new THREE.RingGeometry(4.4,5.8,28),licht(0xffc21a),-2.5,35,23.08);
+  mTeil(grp,new THREE.PlaneGeometry(1.2,26),licht(0xffc21a),6.5,22,23.08);
+  const sg=mTeil(grp,new THREE.PlaneGeometry(41,41),glas(),-11.04,25.5,0);sg.rotation.y=-Math.PI/2;
+  [0xff4fa8,0xffc21a,0x5fe05a,0x29d9ff,0xa24bff].forEach((c,i)=>{const s=mTeil(grp,new THREE.PlaneGeometry(2.6,5.6),licht(c),-11.08,37-i*5.6,12);s.rotation.y=-Math.PI/2;});
+  const gs=mTeil(grp,new THREE.PlaneGeometry(16,1.2),licht(0xffc21a),-11.08,17,-6);gs.rotation.y=-Math.PI/2;
  }}
 };
 function entferneMoebelMesh(e){
