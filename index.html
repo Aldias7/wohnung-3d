@@ -349,7 +349,9 @@ for(const r of [
  {id:"vitrine-callao",name:"Vitrine CALLAO",breite:86.4,tiefe:40.6,hoehe:191,boden:0,x:560.7,z:73.2,drehung:90,farbe:"#c6a06c",modell:"vitrine-callao",
   notiz:"Lomado Vitrine CALLAO-161, Eiche Artisan mit Schwarz, 86,4 x 191 x 40,6 cm (Stand 19.12.2026)."},
  {id:"wandbrett",name:"Wandbrett (Idee, 244 x 25 cm)",breite:243.7,tiefe:25,hoehe:3.8,boden:140,x:571.2,z:238.65,drehung:90,farbe:"#c6a06c",modell:"wandbrett-244",
-  notiz:"Idee: ein Brett von der Vitrine bis zur Fensterwand, Unterkante 140 cm. Kein bestimmtes Produkt."}
+  notiz:"Idee: ein Brett von der Vitrine bis zur Fensterwand, Unterkante 140 cm. Kein bestimmtes Produkt."},
+ {id:"regal-kallax",name:"Regal Kallax 4x4 (Idee)",breite:147,tiefe:39,hoehe:146.5,boden:0,x:230,z:76.5,drehung:270,farbe:"#2e2622",modell:"regal-kallax-4x4",
+  notiz:"IKEA KALLAX 147 x 146,5 x 39 cm, schwarzbraun, am Fußende des Betts als Sichtschutz und Stauraum. Boxen nur zur Ansicht (Stand 19.12.2026)."}
 ])S.moebel[r.id]=saeubereMoebel(r,r.id);
 for(const g of [{id:"g-tv",name:"Fernseher mit Lowboard"},{id:"g-pc",name:"Schreibtisch-Platz"}])S.gruppen[g.id]=saeubereGruppe(g,g.id);
 function sichere(){try{localStorage.setItem(KEY,JSON.stringify({m:S.moebel,g:S.gruppen,o:S.offen,w:S.weg,wo:S.wegOffen,b:S.bestaetigt,e:S.einst,p:laufPos}));}catch(e){lokalOk=false;}}
@@ -1225,7 +1227,18 @@ const MODELLE={
   for(let i=0;i<7;i++)mTeil(grp,rundBox(2,185.6,1.4,.25,CM,1,true),mE,11.9+i*4.57,95.5,18.9);
  }},
  // Wandbrett als Idee: 243,7 cm lang, 25 cm tief, 3,8 cm dick, Eiche Artisan. Kein bestimmtes Produkt.
- "wandbrett-244":{b:243.7,t:25,h:3.8,bau(grp){mTeil(grp,rundBox(243.7,3.8,25,.3,90,1),mMat(MTX.artisan,"#c6a06c",1),0,1.9,0);}}
+ "wandbrett-244":{b:243.7,t:25,h:3.8,bau(grp){mTeil(grp,rundBox(243.7,3.8,25,.3,90,1),mMat(MTX.artisan,"#c6a06c",1),0,1.9,0);}},
+ // IKEA KALLAX 4x4 als Idee: 147 x 146,5 x 39 cm, schwarzbraun, 16 Fächer, nach beiden Seiten offen. In zwölf Fächern stehen Stoffboxen als Sichtschutz.
+ "regal-kallax-4x4":{b:147,t:39,h:146.5,bau(grp){
+  const mR=mFarbe("#2e2622"),A=3.9,W=1.6,FX=33.6,FY=33.475;
+  mSchatten(grp,147,39);
+  for(const y of [A/2,146.5-A/2])mTeil(grp,new THREE.BoxGeometry(147,A,39),mR,0,y,0);
+  for(const sx of [-1,1])mTeil(grp,new THREE.BoxGeometry(A,146.5-2*A,39),mR,sx*(73.5-A/2),73.25,0);
+  for(let i=1;i<4;i++){mTeil(grp,new THREE.BoxGeometry(W,146.5-2*A,38.6),mR,-69.6+i*(FX+W)-W/2,73.25,0);mTeil(grp,new THREE.BoxGeometry(139.2,W,38.6),mR,0,A+i*(FY+W)-W/2,0);}
+  const mB=[mMat(MTX.stoffSchwarz,"#2a2b30",.9),mMat(MTX.stoffBlau,"#27406f",1)];
+  for(let r=0;r<4;r++)for(let c=0;c<4;c++){if(r>=2&&(r+c)%2)continue;
+   mTeil(grp,rundBox(32.4,32.2,36.5,1.2,24,2),mB[(r+c)%2],-69.6+c*(FX+W)+FX/2,A+r*(FY+W)+16.3,0);}
+ }}
 };
 function entferneMoebelMesh(e){
  moebelGrp.remove(e.mesh);e.mesh.geometry.dispose();e.mesh.material.dispose();e.kante.material.dispose();
