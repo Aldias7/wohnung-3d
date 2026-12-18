@@ -306,7 +306,8 @@ function saeubereMoebel(r,id){
  if(!r||typeof r!=="object")return null;
  return{id,name:txt(r.name,40)||"Möbel",breite:zahl(r.breite,1,2000,60),tiefe:zahl(r.tiefe,1,2000,60),hoehe:zahl(r.hoehe,1,600,80),boden:zahl(r.boden,0,600,0),
   x:zahl(r.x,-5000,5000,0),z:zahl(r.z,-5000,5000,0),drehung:((zahl(r.drehung,-100000,100000,0)%360)+360)%360,farbe:farbOk(r.farbe)?r.farbe:FARBEN[0],
-  gruppe:(typeof r.gruppe==="string"&&IDOK.test(r.gruppe))?r.gruppe:"",abgelegt:r.abgelegt===true,notiz:txt(r.notiz,200),geaendert:zahl(r.geaendert,0,4e12,0)};
+  gruppe:(typeof r.gruppe==="string"&&IDOK.test(r.gruppe))?r.gruppe:"",abgelegt:r.abgelegt===true,notiz:txt(r.notiz,200),geaendert:zahl(r.geaendert,0,4e12,0),
+  modell:(typeof r.modell==="string"&&/^[a-z0-9-]{1,30}$/.test(r.modell))?r.modell:""};
 }
 function saeubereGruppe(r,id){if(!r||typeof r!=="object")return null;return{id,name:txt(r.name,40)||"Gruppe",geaendert:zahl(r.geaendert,0,4e12,0)};}
 function datenFuer(typ,d){const o=kopie(d);delete o.id;return o;}
@@ -328,7 +329,10 @@ let laufPos=null,lokalOk=true;
  }catch(e){lokalOk=false;}
 })();
 S.moebel={};S.gruppen={};S.offen={};S.weg={};S.wegOffen={};S.bestaetigt={};
-for(const r of [])S.moebel[r.id]=saeubereMoebel(r,r.id);
+for(const r of [
+ {id:"sofa-sofnet-wood",name:"Sofa Sofnet Wood (schwarz)",breite:215,tiefe:89,hoehe:89,boden:0,x:47.5,z:170,drehung:270,farbe:"#2b2c30",modell:"sofnet-wood",
+  notiz:"Sofnet Schlafsofa Wood, Twist 23 schwarz. Liegefläche 195 x 112 cm, Holzfüße 13 cm (Angaben OTTO, Stand 18.12.2026)."}
+])S.moebel[r.id]=saeubereMoebel(r,r.id);
 function sichere(){try{localStorage.setItem(KEY,JSON.stringify({m:S.moebel,g:S.gruppen,o:S.offen,w:S.weg,wo:S.wegOffen,b:S.bestaetigt,e:S.einst,p:laufPos}));}catch(e){lokalOk=false;}}
 
 
@@ -719,7 +723,7 @@ function verschmelze(liste,ausblenden){
   ge.computeBoundingSphere();const m=new THREE.Mesh(ge,mat);if(!Object.values(TXM).includes(mat)&&!Object.values(M).includes(mat))m.userData.eigenMat=true;g.add(m);}
  return g;
 }
-function setzeTexturen(an){S.einst.texturen=!!an;try{sichere();}catch(e){}if(P&&renderer){baueWohnung();}fordereAn();}
+function setzeTexturen(an){S.einst.texturen=!!an;try{sichere();}catch(e){}if(P&&renderer){baueWohnung();syncMoebelMeshes();}fordereAn();}
 function initGL(){
  try{renderer=new THREE.WebGLRenderer({canvas:gl,antialias:true,alpha:false});}catch(e){renderer=null;return false;}
  if(!renderer||!renderer.getContext())return false;
@@ -981,22 +985,93 @@ function berechne(){
   stat[id]=st;
  }
 }
+
+// Möbel-Modelle: Möbel mit dem Feld "modell" werden nicht als einfacher Quader gezeichnet,
+// sondern als ausgeformtes 3D-Modell. Der Quader bleibt unsichtbar als Griff zum Antippen erhalten.
+// Vorne ist bei allen Modellen die Seite +z (dorthin zeigt auch der Strich der Auswahl).
+function rundBox(lx,ly,lz,r,cm,seg){
+ seg=seg||3;r=Math.max(.01,Math.min(r,lx/2-.02,ly/2-.02,lz/2-.02));const n=2*seg+1,H=[lx/2,ly/2,lz/2];
+ const g=new THREE.BoxGeometry(lx,ly,lz,n,n,n),p=g.attributes.position,no=g.attributes.normal,uv=g.attributes.uv;
+ const stuetz=(t,h)=>{const i=Math.round((t/h+1)/2*n);if(i<=seg)return -h+r-r*Math.tan((1-i/seg)*Math.PI/4);if(i>=n-seg)return h-r+r*Math.tan((1-(n-i)/seg)*Math.PI/4);return t;};
+ const v=new THREE.Vector3(),q=new THREE.Vector3(),d=new THREE.Vector3();
+ for(let i=0;i<p.count;i++){
+  const nx=Math.abs(no.getX(i)),ny=Math.abs(no.getY(i));
+  v.set(stuetz(p.getX(i),H[0]),stuetz(p.getY(i),H[1]),stuetz(p.getZ(i),H[2]));
+  q.set(clamp(v.x,-H[0]+r,H[0]-r),clamp(v.y,-H[1]+r,H[1]-r),clamp(v.z,-H[2]+r,H[2]-r));
+  d.subVectors(v,q);if(d.lengthSq()>1e-12){d.normalize();v.copy(q).addScaledVector(d,r);no.setXYZ(i,d.x,d.y,d.z);}
+  p.setXYZ(i,v.x,v.y,v.z);
+  if(nx>.5)uv.setXY(i,v.z/cm,v.y/cm);else if(ny>.5)uv.setXY(i,v.x/cm,v.z/cm);else uv.setXY(i,v.x/cm,v.y/cm);
+ }
+ p.needsUpdate=no.needsUpdate=uv.needsUpdate=true;g.computeBoundingSphere();g.computeBoundingBox();
+ return g;
+}
+const MTX={
+ // Webstoff "Twist" in Schwarz: dunkles Anthrazit mit feinen helleren Fäden
+ stoffSchwarz:()=>txBau("stoffSchwarz",256,256,24,24,k=>{const g=k.g,r=k.r;k.rect(0,0,24,24,"#2a2b30");
+  for(let i=0;i<5200;i++){const x=r()*k.pw,y=r()*k.ph,l=3+r()*6,hz=r()<.5;g.fillStyle=r()<.5?"rgba(150,156,170,"+(.05+r()*.09)+")":"rgba(0,0,0,"+(.16+r()*.2)+")";g.fillRect(x,y,hz?l:1.2,hz?1.2:l);}
+  tupfen(k,1100,"rgba(205,210,222,.20)","rgba(0,0,0,.3)",1.1);korn(k,9);}),
+ // Buche: helles, warmes Holz mit Maserung in Längsrichtung (u)
+ buche:()=>txBau("buche",512,128,48,12,k=>{const g=k.g,r=k.r;k.rect(0,0,48,12,"#d6b384");
+  for(let i=0;i<150;i++){const y=r()*k.ph,l=60+r()*380,x=r()*k.pw;g.fillStyle=r()<.6?"rgba(142,98,52,"+(.07+r()*.13)+")":"rgba(255,236,200,"+(.06+r()*.1)+")";for(const dx of [0,-k.pw])g.fillRect(x+dx,y,l,.8+r()*1.6);}
+  korn(k,6);}),
+ // weicher Schatten auf dem Boden unter dem Möbel
+ schatten:()=>{if(TX.schatten)return TX.schatten;const c=document.createElement("canvas");c.width=c.height=128;const g=c.getContext("2d"),im=g.createImageData(128,128);
+  for(let y=0;y<128;y++)for(let x=0;x<128;x++){const u=Math.min(x,127-x)/26,w=Math.min(y,127-y)/26,a=Math.min(1,u)*Math.min(1,w),s=a*a*(3-2*a);im.data[(y*128+x)*4+3]=Math.round(s*110);}
+  g.putImageData(im,0,0);return TX.schatten=new THREE.CanvasTexture(c);}
+};
+const MODELLE={
+ // Sofnet Schlafsofa Wood: Klappsofa 215 x 89 x 89 cm, Stoffbezug, Rahmen und Füße aus Buche (zusammen 13 cm).
+ // Formen nach dem Produktfoto, Innenmaße (Sitzhöhe, Armlehnen, Rahmenstärke) geschätzt.
+ "sofnet-wood":{b:215,t:89,h:89,bau(grp){
+  const tx=txAn(),CM=24;
+  const stoff=f=>new THREE.MeshLambertMaterial(tx?{map:MTX.stoffSchwarz(),color:new THREE.Color(f,f,f)}:{color:new THREE.Color(0x2a2b30).multiplyScalar(f)});
+  const holz=f=>new THREE.MeshLambertMaterial(tx?{map:MTX.buche(),color:new THREE.Color(f,f,f)}:{color:new THREE.Color(0xd6b384).multiplyScalar(f)});
+  const teil=(geo,mat,x,y,z,eltern)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);(eltern||grp).add(m);return m;};
+  const mKissen=stoff(1.12),mKorpus=stoff(.94),mArm=stoff(1.03),mHolz=holz(1),mBein=holz(.93);
+  // Schatten am Boden
+  const sm=new THREE.Mesh(new THREE.PlaneGeometry(215+34,89+34),new THREE.MeshBasicMaterial({map:MTX.schatten(),color:0x000000,transparent:true,depthWrite:false}));
+  sm.rotation.x=-Math.PI/2;sm.position.y=.4;sm.renderOrder=1;grp.add(sm);
+  // Holzrahmen (10 bis 13 cm) und vier schräge Beine (0 bis 10 cm)
+  teil(rundBox(211,3,4,.6,48,1),mHolz,0,11.5,40.5);teil(rundBox(211,3,4,.6,48,1),mHolz,0,11.5,-41.5);
+  for(const sx of [-1,1])teil(rundBox(4,3,78,.6,48,1),mHolz,sx*103.5,11.5,-.5);
+  for(const sx of [-1,1])for(const sz of [-1,1]){const b=teil(new THREE.CylinderGeometry(2.7,1.6,10.6,12),mBein,sx*99.5,5.2,sz>0?38.5:-39.5);b.rotation.z=sx*.13;b.rotation.x=-sz*.13;}
+  // Korpus mit Bettkasten, Armlehnen, Sitzpolster
+  teil(rundBox(194,17.5,86,1.6,CM),mKorpus,0,21.6,-.5);
+  for(const sx of [-1,1])teil(rundBox(11,44.5,86,3,CM),mArm,sx*102,35.2,-.5);
+  teil(rundBox(193,14.5,87,4.6,CM,4),mKissen,0,36,.9);
+  // Rückenlehne, leicht nach hinten geneigt, mit Knopfreihe
+  const rl=new THREE.Group();rl.position.set(0,64.6,-31.4);rl.rotation.x=-.12;grp.add(rl);
+  teil(rundBox(193,47,20,6.5,CM,4),mKissen,0,0,0,rl);
+  const mKnopf=stoff(.62);
+  for(let i=0;i<5;i++){const k=teil(new THREE.SphereGeometry(1.7,12,8),mKnopf,-76+i*38,7.5,9.75,rl);k.scale.z=.42;}
+  // Naht zwischen Sitzpolster und Korpus
+  teil(new THREE.BoxGeometry(192.6,.5,.5),stoff(.55),0,29.6,42.4);
+ }}
+};
+function entferneMoebelMesh(e){
+ moebelGrp.remove(e.mesh);e.mesh.geometry.dispose();e.mesh.material.dispose();e.kante.material.dispose();
+ if(e.det)e.det.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)[].concat(o.material).forEach(q=>q.dispose());});
+}
 function syncMoebelMeshes(){
  if(!renderer)return;
  const alive=new Set();
  for(const id in S.moebel){
   const d=S.moebel[id];if(d.abgelegt)continue;alive.add(id);
-  const sig=[d.breite,d.tiefe,d.hoehe,d.farbe].join("|");let e=mMesh[id];
+  const mod=d.modell&&Object.prototype.hasOwnProperty.call(MODELLE,d.modell)?MODELLE[d.modell]:null;
+  const sig=[d.breite,d.tiefe,d.hoehe,d.farbe,mod?d.modell+(txAn()?"+tx":""):""].join("|");let e=mMesh[id];
   if(!e||e.sig!==sig){
-   if(e){moebelGrp.remove(e.mesh);e.mesh.geometry.dispose();e.mesh.material.dispose();e.kante.material.dispose();}
-   const g=new THREE.BoxGeometry(d.breite,d.hoehe,d.tiefe),m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:d.farbe}));
-   const kl=new THREE.LineSegments(new THREE.EdgesGeometry(g),new THREE.LineBasicMaterial({color:0x333333}));m.add(kl);m.userData.moebel=id;moebelGrp.add(m);e=mMesh[id]={mesh:m,sig,kante:kl};
+   if(e)entferneMoebelMesh(e);
+   const g=new THREE.BoxGeometry(d.breite,d.hoehe,d.tiefe);
+   const m=new THREE.Mesh(g,mod?new THREE.MeshBasicMaterial({color:d.farbe,transparent:true,opacity:0,depthWrite:false}):new THREE.MeshLambertMaterial({color:d.farbe}));
+   const kl=new THREE.LineSegments(new THREE.EdgesGeometry(g),new THREE.LineBasicMaterial({color:0x333333}));m.add(kl);m.userData.moebel=id;moebelGrp.add(m);e=mMesh[id]={mesh:m,sig,kante:kl,det:null};
+   if(mod){const det=new THREE.Group();det.position.y=-d.hoehe/2;det.scale.set(d.breite/mod.b,d.hoehe/mod.h,d.tiefe/mod.t);mod.bau(det);m.add(det);m.renderOrder=2;e.det=det;}
   }
   e.mesh.position.set(d.x,d.boden+d.hoehe/2,d.z);e.mesh.rotation.y=-d.drehung*D2R;
-  const st=stat[id]||{},rot=st.wand||st.moebel,c=new THREE.Color(d.farbe);if(rot)c.lerp(new THREE.Color(0xe03c3c),0.6);e.mesh.material.color.copy(c);
-  e.kante.material.color.set(sel&&sel.ids.includes(id)?0x1d4ed8:(rot?0x8a1f1f:0x333333));
+  const st=stat[id]||{},rot=st.wand||st.moebel,gew=!!(sel&&sel.ids.includes(id)),c=new THREE.Color(d.farbe);if(rot)c.lerp(new THREE.Color(0xe03c3c),e.det?1:0.6);e.mesh.material.color.copy(c);
+  e.kante.material.color.set(gew?0x1d4ed8:(rot?0x8a1f1f:0x333333));
+  if(e.det){e.mesh.material.opacity=rot?.38:0;e.kante.visible=!!(rot||gew);}
  }
- for(const id of Object.keys(mMesh))if(!alive.has(id)){const e=mMesh[id];moebelGrp.remove(e.mesh);e.mesh.geometry.dispose();e.mesh.material.dispose();e.kante.material.dispose();delete mMesh[id];}
+ for(const id of Object.keys(mMesh))if(!alive.has(id)){entferneMoebelMesh(mMesh[id]);delete mMesh[id];}
 }
 function strahlObb(o,d,b){
  const ox=o[0]-b.cx,oz=o[1]-b.cz,lo=[ox*b.ux+oz*b.uz,-ox*b.uz+oz*b.ux],ld=[d[0]*b.ux+d[1]*b.uz,-d[0]*b.uz+d[1]*b.ux],h=[b.hx,b.hz];
