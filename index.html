@@ -330,9 +330,24 @@ let laufPos=null,lokalOk=true;
 })();
 S.moebel={};S.gruppen={};S.offen={};S.weg={};S.wegOffen={};S.bestaetigt={};
 for(const r of [
- {id:"sofa-sofnet-wood",name:"Sofa Sofnet Wood (schwarz)",breite:215,tiefe:89,hoehe:89,boden:0,x:47.5,z:170,drehung:270,farbe:"#2b2c30",modell:"sofnet-wood",
-  notiz:"Sofnet Schlafsofa Wood, Twist 23 schwarz. Liegefläche 195 x 112 cm, Holzfüße 13 cm (Angaben OTTO, Stand 18.12.2026)."}
+ {id:"sofa-sofnet-wood",name:"Sofa Sofnet Wood (schwarz)",breite:215,tiefe:89,hoehe:89,boden:0,x:124.5,z:47.5,drehung:0,farbe:"#2b2c30",modell:"sofnet-wood",
+  notiz:"Sofnet Schlafsofa Wood, Twist 23 schwarz. Liegefläche 195 x 112 cm, Holzfüße 13 cm (Angaben OTTO, Stand 18.12.2026)."},
+ {id:"bett-callao",name:"Bett CALLAO 140 x 200",breite:147.3,tiefe:207,hoehe:100,boden:0,x:477.5,z:76.7,drehung:90,farbe:"#c6a06c",modell:"bett-callao-140",
+  notiz:"Lomado Bettgestell CALLAO-161, Eiche Artisan mit Schwarz, Bettkasten zum Aufklappen. Matratze und Bettzeug nur zur Ansicht (Stand 18.12.2026)."},
+ {id:"lowboard-callao",name:"TV-Lowboard CALLAO 124",breite:124,tiefe:40.6,hoehe:43.4,boden:0,x:296,z:338.2,drehung:180,farbe:"#c6a06c",gruppe:"g-tv",modell:"lowboard-callao-124",
+  notiz:"Lomado TV Lowboard 124 cm CALLAO-161, Eiche Artisan mit Schwarz (Stand 18.12.2026)."},
+ {id:"fernseher",name:"Fernseher (55 Zoll angenommen)",breite:123,tiefe:25,hoehe:76,boden:43.4,x:296,z:338.2,drehung:180,farbe:"#131416",gruppe:"g-tv",modell:"tv-55",
+  notiz:"Größe angenommen, echte Maße noch eintragen."},
+ {id:"schreibtisch",name:"Schreibtisch (140 x 70 angenommen)",breite:140,tiefe:70,hoehe:75,boden:0,x:38,z:220,drehung:270,farbe:"#c6a06c",gruppe:"g-pc",modell:"schreibtisch-140",
+  notiz:"Größe und Aussehen angenommen, echte Maße noch eintragen."},
+ {id:"monitor-links",name:"Monitor links (27 Zoll angenommen)",breite:61.4,tiefe:20,hoehe:52,boden:75,x:19,z:252,drehung:262,farbe:"#151618",gruppe:"g-pc",modell:"monitor-27",
+  notiz:"Größe angenommen."},
+ {id:"monitor-rechts",name:"Monitor rechts (27 Zoll angenommen)",breite:61.4,tiefe:20,hoehe:52,boden:75,x:19,z:188,drehung:278,farbe:"#151618",gruppe:"g-pc",modell:"monitor-27",
+  notiz:"Größe angenommen."},
+ {id:"pc",name:"PC (Midi-Tower angenommen)",breite:22,tiefe:46,hoehe:48,boden:0,x:28,z:305,drehung:270,farbe:"#141518",gruppe:"g-pc",modell:"pc-tower",
+  notiz:"Größe und Aussehen angenommen."}
 ])S.moebel[r.id]=saeubereMoebel(r,r.id);
+for(const g of [{id:"g-tv",name:"Fernseher mit Lowboard"},{id:"g-pc",name:"Schreibtisch-Platz"}])S.gruppen[g.id]=saeubereGruppe(g,g.id);
 function sichere(){try{localStorage.setItem(KEY,JSON.stringify({m:S.moebel,g:S.gruppen,o:S.offen,w:S.weg,wo:S.wegOffen,b:S.bestaetigt,e:S.einst,p:laufPos}));}catch(e){lokalOk=false;}}
 
 
@@ -989,7 +1004,7 @@ function berechne(){
 // Möbel-Modelle: Möbel mit dem Feld "modell" werden nicht als einfacher Quader gezeichnet,
 // sondern als ausgeformtes 3D-Modell. Der Quader bleibt unsichtbar als Griff zum Antippen erhalten.
 // Vorne ist bei allen Modellen die Seite +z (dorthin zeigt auch der Strich der Auswahl).
-function rundBox(lx,ly,lz,r,cm,seg){
+function rundBox(lx,ly,lz,r,cm,seg,tausch){
  seg=seg||3;r=Math.max(.01,Math.min(r,lx/2-.02,ly/2-.02,lz/2-.02));const n=2*seg+1,H=[lx/2,ly/2,lz/2];
  const g=new THREE.BoxGeometry(lx,ly,lz,n,n,n),p=g.attributes.position,no=g.attributes.normal,uv=g.attributes.uv;
  const stuetz=(t,h)=>{const i=Math.round((t/h+1)/2*n);if(i<=seg)return -h+r-r*Math.tan((1-i/seg)*Math.PI/4);if(i>=n-seg)return h-r+r*Math.tan((1-(n-i)/seg)*Math.PI/4);return t;};
@@ -1000,52 +1015,139 @@ function rundBox(lx,ly,lz,r,cm,seg){
   q.set(clamp(v.x,-H[0]+r,H[0]-r),clamp(v.y,-H[1]+r,H[1]-r),clamp(v.z,-H[2]+r,H[2]-r));
   d.subVectors(v,q);if(d.lengthSq()>1e-12){d.normalize();v.copy(q).addScaledVector(d,r);no.setXYZ(i,d.x,d.y,d.z);}
   p.setXYZ(i,v.x,v.y,v.z);
-  if(nx>.5)uv.setXY(i,v.z/cm,v.y/cm);else if(ny>.5)uv.setXY(i,v.x/cm,v.z/cm);else uv.setXY(i,v.x/cm,v.y/cm);
+  if(nx>.5)tausch?uv.setXY(i,v.y/cm,v.z/cm):uv.setXY(i,v.z/cm,v.y/cm);else if(ny>.5)uv.setXY(i,v.x/cm,v.z/cm);else tausch?uv.setXY(i,v.y/cm,v.x/cm):uv.setXY(i,v.x/cm,v.y/cm);
  }
  p.needsUpdate=no.needsUpdate=uv.needsUpdate=true;g.computeBoundingSphere();g.computeBoundingBox();
  return g;
 }
 const MTX={
- // Webstoff "Twist" in Schwarz: dunkles Anthrazit mit feinen helleren Fäden
- stoffSchwarz:()=>txBau("stoffSchwarz",256,256,24,24,k=>{const g=k.g,r=k.r;k.rect(0,0,24,24,"#2a2b30");
-  for(let i=0;i<5200;i++){const x=r()*k.pw,y=r()*k.ph,l=3+r()*6,hz=r()<.5;g.fillStyle=r()<.5?"rgba(150,156,170,"+(.05+r()*.09)+")":"rgba(0,0,0,"+(.16+r()*.2)+")";g.fillRect(x,y,hz?l:1.2,hz?1.2:l);}
-  tupfen(k,1100,"rgba(205,210,222,.20)","rgba(0,0,0,.3)",1.1);korn(k,9);}),
+ // Webstoff: Grundfarbe mit feinen helleren und dunkleren Fäden
+ stoff:(name,hex,hell)=>()=>txBau("stoff_"+name,256,256,24,24,k=>{const g=k.g,r=k.r;k.rect(0,0,24,24,hex);
+  for(let i=0;i<5200;i++){const x=r()*k.pw,y=r()*k.ph,l=3+r()*6,hz=r()<.5;g.fillStyle=r()<.5?"rgba("+hell+","+(.05+r()*.09)+")":"rgba(0,0,0,"+(.10+r()*.14)+")";g.fillRect(x,y,hz?l:1.2,hz?1.2:l);}
+  tupfen(k,900,"rgba("+hell+",.18)","rgba(0,0,0,.2)",1.1);korn(k,8);}),
  // Buche: helles, warmes Holz mit Maserung in Längsrichtung (u)
  buche:()=>txBau("buche",512,128,48,12,k=>{const g=k.g,r=k.r;k.rect(0,0,48,12,"#d6b384");
   for(let i=0;i<150;i++){const y=r()*k.ph,l=60+r()*380,x=r()*k.pw;g.fillStyle=r()<.6?"rgba(142,98,52,"+(.07+r()*.13)+")":"rgba(255,236,200,"+(.06+r()*.1)+")";for(const dx of [0,-k.pw])g.fillRect(x+dx,y,l,.8+r()*1.6);}
   korn(k,6);}),
+ // Eiche Artisan: mittlerer, warmer Eichenton mit lebhafter Maserung, Ästen und Rissen
+ artisan:()=>txBau("artisan",512,512,90,90,k=>{const g=k.g,r=k.r;k.rect(0,0,90,90,"#c6a06c");
+  for(let i=0;i<34;i++){const y=r()*k.ph,h=6+r()*26;g.fillStyle=r()<.5?"rgba(120,82,44,"+(.05+r()*.08)+")":"rgba(238,208,160,"+(.05+r()*.09)+")";for(const dy of [0,-k.ph])g.fillRect(0,y+dy,k.pw,h);}
+  for(let i=0;i<520;i++){const y=r()*k.ph,l=50+r()*330,x=r()*k.pw;g.fillStyle=r()<.62?"rgba(104,70,36,"+(.07+r()*.15)+")":"rgba(246,222,178,"+(.05+r()*.1)+")";for(const dx of [0,-k.pw])g.fillRect(x+dx,y,l,.7+r()*1.5);}
+  for(let i=0;i<9;i++){const x=r()*k.pw,y=r()*k.ph,a=3+r()*5,l=14+r()*40;for(const dx of [0,-k.pw,k.pw]){g.fillStyle="rgba(70,45,24,.55)";g.beginPath();g.ellipse(x+dx,y,a*1.7,a,0,0,7);g.fill();g.fillStyle="rgba(38,24,14,.8)";g.beginPath();g.ellipse(x+dx,y,a*.8,a*.45,0,0,7);g.fill();g.fillStyle="rgba(48,30,16,.6)";g.fillRect(x+dx-l/2,y-.6,l,1.3);}}
+  korn(k,7);}),
  // weicher Schatten auf dem Boden unter dem Möbel
  schatten:()=>{if(TX.schatten)return TX.schatten;const c=document.createElement("canvas");c.width=c.height=128;const g=c.getContext("2d"),im=g.createImageData(128,128);
   for(let y=0;y<128;y++)for(let x=0;x<128;x++){const u=Math.min(x,127-x)/26,w=Math.min(y,127-y)/26,a=Math.min(1,u)*Math.min(1,w),s=a*a*(3-2*a);im.data[(y*128+x)*4+3]=Math.round(s*110);}
-  g.putImageData(im,0,0);return TX.schatten=new THREE.CanvasTexture(c);}
+  g.putImageData(im,0,0);return TX.schatten=new THREE.CanvasTexture(c);},
+ // eingeschalteter Bildschirm: ruhiger Farbverlauf
+ bild:(name,f1,f2,f3)=>()=>{const n="bild_"+name;if(TX[n])return TX[n];const c=document.createElement("canvas");c.width=320;c.height=180;const g=c.getContext("2d");
+  const v=g.createLinearGradient(0,0,320,180);v.addColorStop(0,f1);v.addColorStop(.55,f2);v.addColorStop(1,f3);g.fillStyle=v;g.fillRect(0,0,320,180);
+  const l=g.createRadialGradient(235,50,5,235,50,170);l.addColorStop(0,"rgba(255,255,255,.34)");l.addColorStop(1,"rgba(255,255,255,0)");g.fillStyle=l;g.fillRect(0,0,320,180);
+  g.fillStyle="rgba(8,12,24,.30)";g.beginPath();g.moveTo(0,180);g.lineTo(0,128);g.lineTo(70,96);g.lineTo(128,134);g.lineTo(196,84);g.lineTo(264,128);g.lineTo(320,104);g.lineTo(320,180);g.fill();
+  return TX[n]=new THREE.CanvasTexture(c);}
 };
+MTX.stoffSchwarz=MTX.stoff("schwarz","#2a2b30","150,156,170");
+MTX.stoffWeiss=MTX.stoff("weiss","#ebe9e4","255,255,255");
+MTX.stoffBlau=MTX.stoff("blau","#27406f","150,176,226");
+MTX.bildTV=MTX.bild("tv","#0c2a4a","#1f6f8f","#e59a5a");
+MTX.bildPC=MTX.bild("pc","#16204f","#3b46b5","#8c5fd0");
+// Hilfen zum Bauen der Modelle
+const mFarbe=(hex,f)=>new THREE.MeshLambertMaterial({color:new THREE.Color(hex).multiplyScalar(f||1)});
+function mMat(tex,hex,f){f=f||1;return txAn()?new THREE.MeshLambertMaterial({map:tex(),color:new THREE.Color(f,f,f)}):mFarbe(hex,f);}
+function mTeil(grp,geo,mat,x,y,z){const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);grp.add(m);return m;}
+function mSchatten(grp,b,t){const sm=new THREE.Mesh(new THREE.PlaneGeometry(b+34,t+34),new THREE.MeshBasicMaterial({map:MTX.schatten(),color:0x000000,transparent:true,depthWrite:false}));sm.rotation.x=-Math.PI/2;sm.position.y=.4;sm.renderOrder=1;grp.add(sm);}
+function mSchirm(grp,tex,b,h,x,y,z){const mat=txAn()?new THREE.MeshBasicMaterial({map:tex()}):new THREE.MeshBasicMaterial({color:0x2f4f8f});return mTeil(grp,new THREE.PlaneGeometry(b,h),mat,x,y,z);}
 const MODELLE={
  // Sofnet Schlafsofa Wood: Klappsofa 215 x 89 x 89 cm, Stoffbezug, Rahmen und Füße aus Buche (zusammen 13 cm).
  // Formen nach dem Produktfoto, Innenmaße (Sitzhöhe, Armlehnen, Rahmenstärke) geschätzt.
  "sofnet-wood":{b:215,t:89,h:89,bau(grp){
-  const tx=txAn(),CM=24;
-  const stoff=f=>new THREE.MeshLambertMaterial(tx?{map:MTX.stoffSchwarz(),color:new THREE.Color(f,f,f)}:{color:new THREE.Color(0x2a2b30).multiplyScalar(f)});
-  const holz=f=>new THREE.MeshLambertMaterial(tx?{map:MTX.buche(),color:new THREE.Color(f,f,f)}:{color:new THREE.Color(0xd6b384).multiplyScalar(f)});
-  const teil=(geo,mat,x,y,z,eltern)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);(eltern||grp).add(m);return m;};
+  const CM=24,stoff=f=>mMat(MTX.stoffSchwarz,"#2a2b30",f),holz=f=>mMat(MTX.buche,"#d6b384",f);
   const mKissen=stoff(1.12),mKorpus=stoff(.94),mArm=stoff(1.03),mHolz=holz(1),mBein=holz(.93);
-  // Schatten am Boden
-  const sm=new THREE.Mesh(new THREE.PlaneGeometry(215+34,89+34),new THREE.MeshBasicMaterial({map:MTX.schatten(),color:0x000000,transparent:true,depthWrite:false}));
-  sm.rotation.x=-Math.PI/2;sm.position.y=.4;sm.renderOrder=1;grp.add(sm);
+  mSchatten(grp,215,89);
   // Holzrahmen (10 bis 13 cm) und vier schräge Beine (0 bis 10 cm)
-  teil(rundBox(211,3,4,.6,48,1),mHolz,0,11.5,40.5);teil(rundBox(211,3,4,.6,48,1),mHolz,0,11.5,-41.5);
-  for(const sx of [-1,1])teil(rundBox(4,3,78,.6,48,1),mHolz,sx*103.5,11.5,-.5);
-  for(const sx of [-1,1])for(const sz of [-1,1]){const b=teil(new THREE.CylinderGeometry(2.7,1.6,10.6,12),mBein,sx*99.5,5.2,sz>0?38.5:-39.5);b.rotation.z=sx*.13;b.rotation.x=-sz*.13;}
+  mTeil(grp,rundBox(211,3,4,.6,48,1),mHolz,0,11.5,40.5);mTeil(grp,rundBox(211,3,4,.6,48,1),mHolz,0,11.5,-41.5);
+  for(const sx of [-1,1])mTeil(grp,rundBox(4,3,78,.6,48,1),mHolz,sx*103.5,11.5,-.5);
+  for(const sx of [-1,1])for(const sz of [-1,1]){const b=mTeil(grp,new THREE.CylinderGeometry(2.7,1.6,10.6,12),mBein,sx*99.5,5.2,sz>0?38.5:-39.5);b.rotation.z=sx*.13;b.rotation.x=-sz*.13;}
   // Korpus mit Bettkasten, Armlehnen, Sitzpolster
-  teil(rundBox(194,17.5,86,1.6,CM),mKorpus,0,21.6,-.5);
-  for(const sx of [-1,1])teil(rundBox(11,44.5,86,3,CM),mArm,sx*102,35.2,-.5);
-  teil(rundBox(193,14.5,87,4.6,CM,4),mKissen,0,36,.9);
+  mTeil(grp,rundBox(194,17.5,86,1.6,CM),mKorpus,0,21.6,-.5);
+  for(const sx of [-1,1])mTeil(grp,rundBox(11,44.5,86,3,CM),mArm,sx*102,35.2,-.5);
+  mTeil(grp,rundBox(193,14.5,87,4.6,CM,4),mKissen,0,36,.9);
   // Rückenlehne, leicht nach hinten geneigt, mit Knopfreihe
   const rl=new THREE.Group();rl.position.set(0,64.6,-31.4);rl.rotation.x=-.12;grp.add(rl);
-  teil(rundBox(193,47,20,6.5,CM,4),mKissen,0,0,0,rl);
+  mTeil(rl,rundBox(193,47,20,6.5,CM,4),mKissen,0,0,0);
   const mKnopf=stoff(.62);
-  for(let i=0;i<5;i++){const k=teil(new THREE.SphereGeometry(1.7,12,8),mKnopf,-76+i*38,7.5,9.75,rl);k.scale.z=.42;}
-  // Naht zwischen Sitzpolster und Korpus
-  teil(new THREE.BoxGeometry(192.6,.5,.5),stoff(.55),0,29.6,42.4);
+  for(let i=0;i<5;i++){const k=mTeil(rl,new THREE.SphereGeometry(1.7,12,8),mKnopf,-76+i*38,7.5,9.75);k.scale.z=.42;}
+  mTeil(grp,new THREE.BoxGeometry(192.6,.5,.5),stoff(.55),0,29.6,42.4);
+ }},
+ // Lomado Bettgestell CALLAO-161, 140 x 200 cm: Außenmaß 147,3 x 207 x 100 cm, Eiche Artisan mit schwarz gepolstertem Kopfteil.
+ // Vorne (+z) ist das Fußende. Rahmenhöhe, Lamellen und Bettzeug nach dem Produktfoto geschätzt; Matratze und Bettzeug gehören nicht zum Bett.
+ "bett-callao-140":{b:147.3,t:207,h:100,bau(grp){
+  const CM=90,eiche=f=>mMat(MTX.artisan,"#c6a06c",f),mE=eiche(1),mE2=eiche(.9),mS=mFarbe("#1b1b1d"),mPol=mMat(MTX.stoffSchwarz,"#2a2b30",1.05);
+  mSchatten(grp,147.3,207);
+  mTeil(grp,rundBox(147.3,100,5,.4,CM,1),mE,0,50,-101);
+  for(let i=0;i<5;i++)mTeil(grp,rundBox(26.5,50,4,1.8,24,2),mPol,-58.6+i*29.3,70,-96.6);
+  for(const sx of [-1,1])mTeil(grp,rundBox(3,36,202,.4,CM,1),mE,sx*72.15,18,2.5);
+  mTeil(grp,rundBox(147.3,36,3,.4,CM,1),mE,0,18,102);
+  mTeil(grp,new THREE.BoxGeometry(141,30,199),mE2,0,15,2);
+  // Lamellen am Fußende der Längsseiten: schwarze Fläche mit senkrechten Eichenleisten
+  for(const sx of [-1,1]){mTeil(grp,new THREE.BoxGeometry(.6,36,31),mS,sx*73.9,18,86.5);
+   for(let i=0;i<6;i++)mTeil(grp,rundBox(1.6,36,2.4,.3,CM,1,true),mE,sx*74.8,18,73.2+i*5.3);}
+  // Matratze, Decke und Kissen
+  mTeil(grp,rundBox(140,18,199,5,24,4),mMat(MTX.stoffWeiss,"#ebe9e4",1),0,39,2.5);
+  mTeil(grp,rundBox(143,6,130,2.8,24,3),mMat(MTX.stoffBlau,"#27406f",1),0,49.5,34.5);
+  for(const sx of [-1,1])mTeil(grp,rundBox(62,11,38,5,24,4),mMat(MTX.stoffWeiss,"#ebe9e4",1.04),sx*34,52.5,-73.5);
+ }},
+ // Lomado TV-Lowboard CALLAO-161, 124 x 43,4 x 40,6 cm: Eiche Artisan, rechts eine Tür mit Eichenlamellen vor Schwarz,
+ // links offenes Fach und Schublade, steht mit der Bodenplatte auf dem Boden. Aufteilung nach dem Produktfoto.
+ "lowboard-callao-124":{b:124,t:40.6,h:43.4,bau(grp){
+  const CM=90,eiche=f=>mMat(MTX.artisan,"#c6a06c",f),mE=eiche(1),mI=eiche(.78),mS=mFarbe("#1b1b1d");
+  mSchatten(grp,124,40.6);
+  mTeil(grp,rundBox(124,2.6,40.6,.3,CM,1),mE,0,1.3,0);mTeil(grp,rundBox(124,2.6,40.6,.3,CM,1),mE,0,42.1,0);
+  for(const sx of [-1,1])mTeil(grp,rundBox(1.8,38.2,38,.2,CM,1),mE,sx*60.3,21.7,-.6);
+  mTeil(grp,new THREE.BoxGeometry(119,38.2,1),mI,0,21.7,-19.2);
+  mTeil(grp,new THREE.BoxGeometry(1.8,38.2,37),mE,18.5,21.7,-.2);
+  mTeil(grp,new THREE.BoxGeometry(77,1.8,36),mI,-20.9,22.5,-.8);
+  mTeil(grp,rundBox(76.4,18.6,1.8,.2,CM,1),mE,-20.9,12.3,18.1);
+  const kn=mTeil(grp,new THREE.SphereGeometry(1.4,12,8),mS,-20.9,12.3,19.5);kn.scale.z=.7;
+  mTeil(grp,new THREE.BoxGeometry(39.6,37.6,1.2),mS,39.4,21.7,17.6);
+  for(let i=0;i<9;i++)mTeil(grp,rundBox(2,37.6,1.4,.25,CM,1,true),mE,21.6+i*4.45,21.7,18.9);
+ }},
+ // Fernseher, angenommen 55 Zoll: 123 cm breit, mit Füßen 76 cm hoch. Vorne (+z) ist die Bildseite.
+ "tv-55":{b:123,t:25,h:76,bau(grp){
+  const mS=mFarbe("#131416");
+  for(const sx of [-1,1])mTeil(grp,new THREE.BoxGeometry(3,4.5,25),mS,sx*42,2.25,0);
+  mTeil(grp,rundBox(123,70.5,3.6,.6,30,1),mS,0,40.75,0);
+  mSchirm(grp,MTX.bildTV,120.6,68.1,0,40.75,1.86);
+ }},
+ // Schreibtisch, angenommen 140 x 70 x 75 cm: Platte in Eiche Artisan, schwarzes Metallgestell, dazu Unterlage, Tastatur und Maus.
+ // Vorne (+z) sitzt man.
+ "schreibtisch-140":{b:140,t:70,h:75,bau(grp){
+  const mS=mFarbe("#1b1b1d"),mD=mFarbe("#26272b"),mT=mFarbe("#3a3c42");
+  mSchatten(grp,140,70);
+  mTeil(grp,rundBox(140,3,70,.5,90,1),mMat(MTX.artisan,"#c6a06c",1),0,73.5,0);
+  for(const sx of [-1,1]){for(const sz of [-1,1])mTeil(grp,new THREE.BoxGeometry(4,72,4),mS,sx*66,36,sz*31);mTeil(grp,new THREE.BoxGeometry(4,4,58),mS,sx*66,70,0);}
+  mTeil(grp,new THREE.BoxGeometry(128,6,2),mS,0,62,-31);
+  mTeil(grp,new THREE.BoxGeometry(84,.3,32),mD,0,75.15,15);
+  mTeil(grp,new THREE.BoxGeometry(44,1.8,13.5),mS,-8,76.2,13);mTeil(grp,new THREE.BoxGeometry(42,.4,11.5),mT,-8,77.2,13);
+  mTeil(grp,rundBox(6.4,3.4,11,1.5,20,2),mS,25,77,14);
+ }},
+ // Monitor, angenommen 27 Zoll: 61,4 cm breit, mit Fuß 52 cm hoch. Vorne (+z) ist die Bildseite.
+ "monitor-27":{b:61.4,t:20,h:52,bau(grp){
+  const mS=mFarbe("#151618");
+  mTeil(grp,rundBox(24,1.2,19,.4,30,1),mS,0,.6,-.5);mTeil(grp,new THREE.BoxGeometry(5,30,3),mS,0,16,-5);
+  mTeil(grp,rundBox(61.4,36.5,2.6,.5,30,1),mS,0,33.75,0);
+  mSchirm(grp,MTX.bildPC,59.8,34.9,0,33.75,1.36);
+ }},
+ // PC-Gehäuse, angenommen Midi-Tower 22 x 46 x 48 cm: schwarz, Seitenteil aus Glas (+x) mit Beleuchtung. Vorne (+z) ist die Front.
+ "pc-tower":{b:22,t:46,h:48,bau(grp){
+  const mS=mFarbe("#141518"),licht=c=>new THREE.MeshBasicMaterial({color:c,side:THREE.DoubleSide});
+  mSchatten(grp,22,46);
+  for(const sx of [-1,1])for(const sz of [-1,1])mTeil(grp,new THREE.BoxGeometry(3,1.2,5),mS,sx*8,.6,sz*18);
+  mTeil(grp,rundBox(22,46.8,46,.8,30,1),mS,0,24.6,0);
+  [0x29d9ff,0xa24bff,0xff4fa8].forEach((c,i)=>{mTeil(grp,new THREE.RingGeometry(4.3,5.7,28),licht(c),0,11.6+i*13,23.06);mTeil(grp,new THREE.CircleGeometry(4.3,20),mFarbe("#0b0c0e"),0,11.6+i*13,23.04);});
+  const gl=mTeil(grp,new THREE.PlaneGeometry(41,41),new THREE.MeshBasicMaterial({color:0x0c1422}),11.04,25.5,0);gl.rotation.y=Math.PI/2;
+  for(const [y,z,c] of [[33,-13,0x29d9ff],[33,6,0xa24bff]]){const r=mTeil(grp,new THREE.RingGeometry(4.6,6,28),licht(c),11.08,y,z);r.rotation.y=Math.PI/2;}
+  mTeil(grp,new THREE.BoxGeometry(.3,1.2,30),licht(0x4f7dff),11.08,17,2);
  }}
 };
 function entferneMoebelMesh(e){
