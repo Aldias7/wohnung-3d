@@ -33,6 +33,10 @@ button{font:inherit;color:inherit}
 .knopf.haupt{background:var(--ak);border-color:var(--ak);color:#fff}
 .knopf.gefahr{color:#a32828;border-color:#d9a3a3}
 .knopf.an{background:#dbe9f7;border-color:var(--ak)}
+a.knopf{display:flex;align-items:center;justify-content:center;text-decoration:none;color:inherit;box-sizing:border-box;text-align:center}
+.mreihe{border-top:1px solid var(--rand);padding:8px 0;display:flex;flex-direction:column;gap:4px}
+.mname{all:unset;font-weight:700;cursor:pointer;padding:4px 0}
+.preis{font-weight:600}
 .knopf[disabled]{opacity:.45}
 .titel{font-weight:700;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .nowrap{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -307,7 +311,8 @@ function saeubereMoebel(r,id){
  return{id,name:txt(r.name,40)||"Möbel",breite:zahl(r.breite,1,2000,60),tiefe:zahl(r.tiefe,1,2000,60),hoehe:zahl(r.hoehe,1,600,80),boden:zahl(r.boden,0,600,0),
   x:zahl(r.x,-5000,5000,0),z:zahl(r.z,-5000,5000,0),drehung:((zahl(r.drehung,-100000,100000,0)%360)+360)%360,farbe:farbOk(r.farbe)?r.farbe:FARBEN[0],
   gruppe:(typeof r.gruppe==="string"&&IDOK.test(r.gruppe))?r.gruppe:"",abgelegt:r.abgelegt===true,notiz:txt(r.notiz,200),geaendert:zahl(r.geaendert,0,4e12,0),
-  modell:(typeof r.modell==="string"&&/^[a-z0-9-]{1,30}$/.test(r.modell))?r.modell:""};
+  modell:(typeof r.modell==="string"&&/^[a-z0-9-]{1,30}$/.test(r.modell))?r.modell:"",
+  preis:txt(r.preis,24),link:(typeof r.link==="string"&&/^https:\/\/[A-Za-z0-9.-]+\/[^\s"'<>]{0,280}$/.test(r.link))?r.link:""};
 }
 function saeubereGruppe(r,id){if(!r||typeof r!=="object")return null;return{id,name:txt(r.name,40)||"Gruppe",geaendert:zahl(r.geaendert,0,4e12,0)};}
 function datenFuer(typ,d){const o=kopie(d);delete o.id;return o;}
@@ -316,7 +321,7 @@ let zeitLetzte=0;const jetzt=()=>{zeitLetzte=Math.max(Date.now(),zeitLetzte+1);r
 
 
 const KEY="wohnung3d.ansehen";
-const S={moebel:{},gruppen:{},offen:{},weg:{},wegOffen:{},bestaetigt:{},einst:{nr:true,masse:true,wand:"auto",rastern:true,texturen:true}};
+const S={moebel:{},gruppen:{},offen:{},weg:{},wegOffen:{},bestaetigt:{},einst:{nr:true,masse:true,wand:"auto",rastern:true,texturen:true,namen:true,tuerenZu:false}};
 let laufPos=null,lokalOk=true;
 (function laden(){
  try{
@@ -324,19 +329,19 @@ let laufPos=null,lokalOk=true;
   for(const id in (r.m||{})){if(!IDOK.test(id))continue;const d=saeubereMoebel(r.m[id],id);if(d)S.moebel[id]=d;}
   for(const id in (r.g||{})){if(!IDOK.test(id))continue;const d=saeubereGruppe(r.g[id],id);if(d)S.gruppen[id]=d;}
   for(const k of ["o","w","wo","b"]){const t=r[k]||{};const z={o:"offen",w:"weg",wo:"wegOffen",b:"bestaetigt"}[k];for(const p in t){if(/^(moebel|gruppen)\/[A-Za-z0-9_-]{1,60}$/.test(p))S[z][p]=(k==="w"||k==="o")?zahl(t[p],0,4e12,1):1;}}
-  if(r.e&&typeof r.e==="object"){S.einst.nr=r.e.nr!==false;S.einst.masse=r.e.masse!==false;S.einst.rastern=r.e.rastern!==false;S.einst.texturen=r.e.texturen!==false;if(["auto","ganz","halb"].includes(r.e.wand))S.einst.wand=r.e.wand;}
+  if(r.e&&typeof r.e==="object"){S.einst.nr=r.e.nr!==false;S.einst.masse=r.e.masse!==false;S.einst.rastern=r.e.rastern!==false;S.einst.texturen=r.e.texturen!==false;S.einst.namen=r.e.namen!==false;S.einst.tuerenZu=r.e.tuerenZu===true;if(["auto","ganz","halb"].includes(r.e.wand))S.einst.wand=r.e.wand;}
   if(r.p&&Number.isFinite(r.p.x)&&Number.isFinite(r.p.z))laufPos={x:r.p.x,z:r.p.z,yaw:Number.isFinite(r.p.yaw)?r.p.yaw:0};
  }catch(e){lokalOk=false;}
 })();
 S.moebel={};S.gruppen={};S.offen={};S.weg={};S.wegOffen={};S.bestaetigt={};
 for(const r of [
- {id:"sofa-sofnet-wood",name:"Sofa Sofnet Wood (schwarz)",breite:215,tiefe:89,hoehe:89,boden:0,x:374.5,z:180.5,drehung:270,farbe:"#2b2c30",modell:"sofnet-wood",
+ {id:"sofa-sofnet-wood",name:"Sofa Sofnet Wood (schwarz)",breite:215,tiefe:89,hoehe:89,boden:0,x:374.5,z:180.5,drehung:270,farbe:"#2b2c30",modell:"sofnet-wood",preis:"439 €",
   notiz:"Sofnet Schlafsofa Wood, Twist 23 schwarz. Liegefläche 195 x 112 cm, Holzfüße 13 cm (Angaben OTTO, Stand 18.12.2026)."},
- {id:"bett-callao",name:"Bett CALLAO 140 x 200",breite:147.3,tiefe:207,hoehe:100,boden:0,x:106.5,z:76.7,drehung:270,farbe:"#c6a06c",modell:"bett-callao-140",
+ {id:"bett-callao",name:"Bett CALLAO 140 x 200",breite:147.3,tiefe:207,hoehe:100,boden:0,x:106.5,z:76.7,drehung:270,farbe:"#c6a06c",modell:"bett-callao-140",preis:"517,23 €",link:"https://www.lomado.de/Bettgestell-140x200-cm-Eiche-Kopfteil-gepolstert-schwarz-CALLAO-161",
   notiz:"Lomado Bettgestell CALLAO-161, Eiche Artisan mit Schwarz, Bettkasten zum Aufklappen. Matratze und Bettzeug nur zur Ansicht (Stand 18.12.2026)."},
- {id:"lowboard-callao",name:"TV-Lowboard CALLAO 124",breite:124,tiefe:40.6,hoehe:43.4,boden:0,x:560.7,z:180.5,drehung:90,farbe:"#c6a06c",gruppe:"g-tv",modell:"lowboard-callao-124",
-  notiz:"Lomado TV Lowboard 124 cm CALLAO-161, Eiche Artisan mit Schwarz (Stand 18.12.2026)."},
- {id:"fernseher",name:"Fernseher (124 x 72 cm)",breite:124,tiefe:24,hoehe:75.5,boden:43.4,x:560.7,z:180.5,drehung:90,farbe:"#131416",gruppe:"g-tv",modell:"tv-124",
+ {id:"lowboard-callao",name:"TV-Lowboard CALLAO 160",breite:160.6,tiefe:40.6,hoehe:43.4,boden:0,x:558.2,z:180.5,drehung:90,farbe:"#c6a06c",gruppe:"g-tv",modell:"lowboard-callao-160",preis:"241,53 €",link:"https://www.lomado.de/TV-Lowboard-160-cm-breit-Eiche-mit-schwarz-CALLAO-161",
+  notiz:"Lomado TV Lowboard 160 cm CALLAO-161, Eiche Artisan mit Schwarz (Stand 18.12.2026)."},
+ {id:"fernseher",name:"Fernseher (124 x 72 cm)",breite:124,tiefe:24,hoehe:75.5,boden:43.4,x:558.2,z:180.5,drehung:90,farbe:"#131416",gruppe:"g-tv",modell:"tv-124",
   notiz:"Maße wie angegeben: 124 breit, 72 hoch, 5 dick, Füße 3,5 hoch und 24 tief. Form der Füße angenommen."},
  {id:"schreibtisch",name:"Schreibtisch (160 x 80)",breite:160,tiefe:80,hoehe:75,boden:0,x:43,z:258,drehung:270,farbe:"#1f2024",gruppe:"g-pc",modell:"schreibtisch-160",
   notiz:"Nach Foto: schwarze Platte 160 x 80 cm. Höhe und Gestell angenommen."},
@@ -346,22 +351,20 @@ for(const r of [
   notiz:"Nach Foto, Größe angenommen."},
  {id:"pc",name:"PC",breite:22,tiefe:46,hoehe:48,boden:75,x:28,z:189,drehung:270,farbe:"#141518",gruppe:"g-pc",modell:"pc-tower",
   notiz:"Nach Foto, steht auf dem Schreibtisch. Größe angenommen."},
- {id:"vitrine-callao",name:"Vitrine CALLAO",breite:86.4,tiefe:40.6,hoehe:191,boden:0,x:560.7,z:75.2,drehung:90,farbe:"#c6a06c",modell:"vitrine-callao",
-  notiz:"Lomado Vitrine CALLAO-161, Eiche Artisan mit Schwarz, 86,4 x 191 x 40,6 cm (Stand 19.12.2026)."},
- {id:"wandboard-1",name:"Wandboard CALLAO 120 (links)",breite:120,tiefe:18,hoehe:32,boden:126,x:574.5,z:178.6,drehung:90,farbe:"#1b1b1d",gruppe:"g-bretter",modell:"wandboard-callao-120",
-  notiz:"Lomado Wandboard CALLAO-161, 120 x 32 x 18 cm, schwarz mit Eiche (Stand 19.12.2026)."},
- {id:"wandboard-2",name:"Wandboard CALLAO 120 (rechts)",breite:120,tiefe:18,hoehe:32,boden:126,x:574.5,z:298.7,drehung:90,farbe:"#1b1b1d",gruppe:"g-bretter",modell:"wandboard-callao-120",
-  notiz:"Lomado Wandboard CALLAO-161, 120 x 32 x 18 cm, schwarz mit Eiche (Stand 19.12.2026)."},
- {id:"sideboard-bett",name:"Sideboard CALLAO 142 am Bettende",breite:142.1,tiefe:40.6,hoehe:85.4,boden:0,x:230.8,z:76.65,drehung:270,farbe:"#c6a06c",modell:"sideboard-callao-142",
+ {id:"vitrine-callao",name:"Vitrine CALLAO",breite:86.4,tiefe:40.6,hoehe:191,boden:0,x:558.2,z:56.9,drehung:90,farbe:"#c6a06c",modell:"vitrine-callao",preis:"353,08 €",link:"https://www.lomado.de/Vitrine-Eiche-mit-schwarz-CALLAO-161",
+  notiz:"Lomado Vitrine CALLAO-161, 86,4 x 191 x 40,6 cm. Steht vor der Steckdose, deshalb 5,5 cm vor der Wand (Stand 19.12.2026)."},
+ {id:"wandbrett-1",name:"Wandbrett Eiche 130 (Vorschlag)",breite:130,tiefe:20,hoehe:2.5,boden:136,x:573.7,z:165.3,drehung:90,farbe:"#c6a06c",gruppe:"g-bretter",modell:"wandbrett-eiche-130",link:"https://www.kaufland.de/product/479806693/",
+  notiz:"Vorschlag: massives Eichenbrett mit gerader Kante, 20 cm tief, 2,5 cm dick, Länge wählbar. Preis für 130 cm noch offen (Stand 19.12.2026)."},
+ {id:"wandbrett-2",name:"Wandbrett Eiche 130 (Vorschlag)",breite:130,tiefe:20,hoehe:2.5,boden:136,x:573.7,z:295.4,drehung:90,farbe:"#c6a06c",gruppe:"g-bretter",modell:"wandbrett-eiche-130",link:"https://www.kaufland.de/product/479806693/",
+  notiz:"Vorschlag: massives Eichenbrett mit gerader Kante, 20 cm tief, 2,5 cm dick, Länge wählbar. Preis für 130 cm noch offen (Stand 19.12.2026)."},
+ {id:"sideboard-bett",name:"Sideboard CALLAO 142 am Bettende",breite:142.1,tiefe:40.6,hoehe:85.4,boden:0,x:230.8,z:76.65,drehung:270,farbe:"#c6a06c",modell:"sideboard-callao-142",preis:"335,53 €",link:"https://www.lomado.de/Sideboard-142-cm-breit-Eiche-mit-schwarz-CALLAO-161",
   notiz:"Lomado Sideboard CALLAO-161, 142,1 x 85,4 x 40,6 cm, am Fußende des Betts (Stand 19.12.2026)."},
- {id:"couchtisch",name:"Couchtisch CALLAO",breite:90,tiefe:58,hoehe:36,boden:0,x:478,z:180.5,drehung:90,farbe:"#c6a06c",modell:"couchtisch-callao",
-  notiz:"Lomado Couchtisch CALLAO-161, 90 x 36 x 58 cm (Stand 19.12.2026)."},
- {id:"flur-schrank",name:"Kleiderschrank CALLAO 2 Türen",breite:84.4,tiefe:58,hoehe:191,boden:0,x:376.5,z:-127.3,drehung:90,farbe:"#c6a06c",modell:"schrank-callao-2t",
-  notiz:"Lomado Kleiderschrank CALLAO-161 mit 2 Türen, 84,4 x 191 x 58 cm, in der Nische rechts im Flur am Pfeiler (Stand 19.12.2026)."},
- {id:"flur-garderobe",name:"Garderoben-Set CALLAO",breite:128.5,tiefe:30,hoehe:195,boden:0,x:243.5,z:-198.25,drehung:270,farbe:"#c6a06c",modell:"garderobe-callao",
-  notiz:"Lomado Garderoben-Set CALLAO-161, 128,5 x 195 x 30 cm, links im Flur zwischen Bad und Küche (Stand 19.12.2026)."}
+ {id:"flur-schrank",name:"Kleiderschrank flach 158 (Vorschlag)",breite:158,tiefe:39,hoehe:205,boden:0,x:386,z:-90,drehung:90,farbe:"#c6a06c",modell:"schrank-flach-158",preis:"469,67 €",link:"https://www.kaufland.de/product/514316463/",
+  notiz:"Vorschlag: Kleiderschrank EDEN, 158 x 205 x 39 cm, Craft Eiche und Grau. Aussehen nur angedeutet, Nische vorher nachmessen (Stand 19.12.2026)."},
+ {id:"flur-garderobe",name:"Garderoben-Set CALLAO",breite:128.5,tiefe:30,hoehe:195,boden:0,x:243.5,z:-173,drehung:270,farbe:"#c6a06c",modell:"garderobe-callao",preis:"392,99 €",link:"https://www.lomado.de/Garderoben-Set-modern-inkl-Sitzpolster-Eiche-mit-schwarz-CALLAO-161",
+  notiz:"Lomado Garderoben-Set CALLAO-161, 128,5 x 195 x 30 cm, mittig an der linken Flurwand (Stand 19.12.2026)."}
 ])S.moebel[r.id]=saeubereMoebel(r,r.id);
-S.gruppen["g-bretter"]=saeubereGruppe({id:"g-bretter",name:"Wandboards"},"g-bretter");
+S.gruppen["g-bretter"]=saeubereGruppe({id:"g-bretter",name:"Wandbretter"},"g-bretter");
 for(const g of [{id:"g-tv",name:"Fernseher mit Lowboard"},{id:"g-pc",name:"Schreibtisch-Platz"}])S.gruppen[g.id]=saeubereGruppe(g,g.id);
 function sichere(){try{localStorage.setItem(KEY,JSON.stringify({m:S.moebel,g:S.gruppen,o:S.offen,w:S.weg,wo:S.wegOffen,b:S.bestaetigt,e:S.einst,p:laufPos}));}catch(e){lokalOk=false;}}
 
@@ -850,9 +853,9 @@ function baueWohnung(){
    if(o.schlaegt==="vor")g=[-w.f[0],-w.f[1]];else{g=[w.f[0],w.f[1]];hx+=w.f[0]*w.dicke;hz+=w.f[1]*w.dicke;}
    const d1=[w.u[0]*dir,w.u[1]*dir];
    tuerBereiche.push({name:o.name,hx,hz,d1,g,R:o.breit,hoch:o.hoch,zu:o.zu});
-   if(o.zu){
-    const tb=boxMesh(cx,o.hoch/2,cz,o.breit-1,o.hoch-1,3,th,M.tuer,true);tb.userData.blatt=o;tb.userData.griff=o.scharnier==="links"?1:-1;wohnGrp.add(tb);
-    kollStuecke.push({cx,cz,ux:w.u[0],uz:w.u[1],hx:o.breit/2,hz:w.dicke/2,y0:0,y1:o.hoch,lauf:true,nur:"lauf",art:"tuer"});
+   if(o.zu||S.einst.tuerenZu){
+    const tb=boxMesh(cx,o.hoch/2,cz,o.breit-1,o.hoch-1,3,th,o.glas?M.rahmen:M.tuer,true);tb.userData.blatt=o;tb.userData.griff=o.scharnier==="links"?1:-1;wohnGrp.add(tb);
+    if(o.zu)kollStuecke.push({cx,cz,ux:w.u[0],uz:w.u[1],hx:o.breit/2,hz:w.dicke/2,y0:0,y1:o.hoch,lauf:true,nur:"lauf",art:"tuer"});
    }else{
     const lg=Math.atan2(g[1],g[0]);
     const tb=boxMesh(hx+g[0]*o.breit/2,o.hoch/2,hz+g[1]*o.breit/2,o.breit,o.hoch-1,3,-lg,o.glas?M.rahmen:M.tuer,true);tb.userData.blatt=o;tb.userData.griff=1;wohnGrp.add(tb);
@@ -1308,6 +1311,16 @@ const MODELLE={
   for(let i=0;i<4;i++){mTeil(grp,rundBox(52.4,19.5,1.8,.2,CM,1),mE,-2.9,12.9+i*19.9,18.1);const k=mTeil(grp,new THREE.SphereGeometry(1.4,12,8),mS,-2.9,12.9+i*19.9,19.5);k.scale.z=.7;}
   mTeil(grp,new THREE.BoxGeometry(45.4,79.6,1.2),mS,47.3,42.7,17.6);
   for(let i=0;i<9;i++)mTeil(grp,rundBox(2.2,79.6,1.4,.25,CM,1,true),mE,27+i*5.05,42.7,18.9);
+ }},
+ // Schlichtes Wandbrett aus Eiche, 130 x 20 x 2,5 cm, gerade Kante (Vorschlag: massives Eichenbrett, in Längen bis 200 cm erhältlich)
+ "wandbrett-eiche-130":{b:130,t:20,h:2.5,bau(grp){mTeil(grp,rundBox(130,2.5,20,.25,90,1),mMat(MTX.artisan,"#c6a06c",1.04),0,1.25,0);}},
+ // Flacher, breiter Kleiderschrank als Vorschlag: 158 x 205 x 39 cm, zwei grifflose Türen. Aussehen nur angedeutet.
+ "schrank-flach-158":{b:158,t:39,h:205,bau(grp){
+  const CM=90,eiche=f=>mMat(MTX.artisan,"#c6a06c",f),mE=eiche(1);
+  mSchatten(grp,158,39);
+  mTeil(grp,new THREE.BoxGeometry(158,6,35),mFarbe("#4a4b50"),0,3,-1);
+  mTeil(grp,new THREE.BoxGeometry(158,199,37),eiche(.9),0,105.5,-1);
+  for(const sx of [-1,1])mTeil(grp,rundBox(78.4,198.4,1.8,.2,CM,1,true),mE,sx*39.4,105.5,18.6);
  }}
 };
 function entferneMoebelMesh(e){
@@ -1440,9 +1453,9 @@ function zeichneOverlay(){
    octx.fillStyle="#fff";octx.font="700 12px system-ui,sans-serif";octx.fillText(String(w.nr),p.x,p.y+0.5);
   }
  }
- for(const f of festMarken){const p=proj(f.x,f.y+1,f.z);if(!p.ok||(modus!=="oben"&&!frei(f.x,f.y+1,f.z)))continue;if(modus==="laufen"||(modus==="oben"&&V.scale<0.8))continue;beschrifte(f.name,p.x,p.y,11,"#666");}
+ for(const f of (S.einst.namen?festMarken:[])){const p=proj(f.x,f.y+1,f.z);if(!p.ok||(modus!=="oben"&&!frei(f.x,f.y+1,f.z)))continue;if(modus==="laufen"||(modus==="oben"&&V.scale<0.8))continue;beschrifte(f.name,p.x,p.y,11,"#666");}
  // Möbel-Beschriftung
- for(const d of platziert()){
+ for(const d of (S.einst.namen?platziert():[])){
   const o=obbs[d.id];if(!o)continue;const top=d.boden+d.hoehe;
   const c=proj(d.x,top,d.z);if(!c.ok)continue;if(modus!=="oben"&&!frei(d.x,top+1,d.z))continue;
   let mnx=1e9,mxx=-1e9;for(const [x,z] of ecken(o)){const p=proj(x,top,z);mnx=Math.min(mnx,p.x);mxx=Math.max(mxx,p.x);}
@@ -1786,7 +1799,7 @@ function baueDock(){
  if(sel&&sel.ids.some(i=>S.moebel[i])){panelAuswahl(d);return;}
 d.className="lauf";
  d.appendChild(el("div","klein",modus==="3d"?"Mit einem Finger drehen, mit zwei Fingern größer und kleiner machen.":"Mit einem Finger schieben, mit zwei Fingern größer und kleiner machen."));
- d.appendChild(zeile(knopf("Maßband",()=>{if(modus!=="oben")setzeModus("oben");messen={a:null,b:null};baueDock();fordereAn();}),knopf("Mehr …",mehrDialog)));
+ d.appendChild(zeile(knopf("Maßband",()=>{if(modus!=="oben")setzeModus("oben");messen={a:null,b:null};baueDock();fordereAn();}),knopf("Möbel",moebelListe),knopf("Mehr …",mehrDialog)));
 }
 function warnTexte(){
  const r=[];if(!sel)return r;
@@ -1813,6 +1826,7 @@ function panelAuswahl(d){
  d.appendChild(el("div","titel",(gr&&!sel.einzeln?"Gruppe „"+gr.name+"“ ("+sel.ids.length+" Teile)":h.name)));
  const mt=el("div","klein nowrap",massText(h));mt.id="masstext";d.appendChild(mt);
  if(gr&&!sel.einzeln)mt.textContent="Gewählt: "+h.name+" · "+massText(h);
+ if(h.preis||h.link){const z=[];if(h.preis)z.push(el("div","klein preis","Preis: "+h.preis));if(h.link)z.push(shopKnopf(h.link));d.appendChild(zeile(...z));}
  d.appendChild(zeile(knopf("Drehen 90°",()=>dreheAuswahl(90)),knopf("↺ 15°",()=>dreheAuswahl(-15)),knopf("↻ 15°",()=>dreheAuswahl(15))));
  const pf=el("div","zeile");
  for(const [t,dx,dz,l] of [["←",-1,0,"1 cm nach links"],["↑",0,-1,"1 cm nach oben"],["↓",0,1,"1 cm nach unten"],["→",1,0,"1 cm nach rechts"]]){const b=el("button","knopf",t);b.type="button";b.setAttribute("aria-label",l);haltGedrueckt(b,dx,dz);pf.appendChild(b);}
@@ -1916,6 +1930,22 @@ function zeigeAuf(id){
  const d=S.moebel[id];if(!d)return;if(modus==="laufen")setzeModus("oben");
  V.cx=d.x;V.cz=d.z;V.tx=d.x;V.tz=d.z;waehle(id,false);
 }
+function shopKnopf(link){const a=el("a","knopf","Im Shop ansehen ↗");a.href=link;a.target="_blank";a.rel="noopener noreferrer";return a;}
+function moebelListe(){
+ zeigeDialog("Möbel",b=>{
+  const alle=platziert().slice().sort((x,y)=>x.name.localeCompare(y.name,"de"));let summe=0,n=0;
+  b.appendChild(el("div","klein","Antippen zeigt das Möbel in der Wohnung. Der Shop öffnet sich nur über den Knopf „Im Shop ansehen“."));
+  for(const d of alle){
+   const r=el("div","mreihe"),t=el("button","mname",d.name);t.type="button";t.addEventListener("click",()=>{schliesseDialog();zeigeAuf(d.id);});r.appendChild(t);
+   r.appendChild(el("div","klein",rund(d.breite)+" × "+rund(d.tiefe)+" × "+rund(d.hoehe)+" cm"+(d.preis?" · "+d.preis:"")));
+   if(d.link)r.appendChild(shopKnopf(d.link));
+   const m=/^(\d{1,3}(?:\.\d{3})*|\d+)(?:,(\d{1,2}))?\s*€/.exec(d.preis||"");if(m){summe+=parseFloat(m[1].replace(/\./g,"")+"."+(m[2]||"0"));n++;}
+   b.appendChild(r);
+  }
+  if(n)b.appendChild(el("div","klein preis","Summe der "+n+" Möbel mit Preis: "+summe.toFixed(2).replace(".",",")+" €"));
+  b.appendChild(zeile(knopf("Schließen",schliesseDialog,"haupt")));
+ });
+}
 function mehrDialog(){
  zeigeDialog("Mehr",b=>{
   const tog=(l,get,set)=>{const k=knopf(l+": "+get(),()=>{set();sichere();mehrDialog();aenderung();});return k;};
@@ -1923,6 +1953,9 @@ function mehrDialog(){
   b.appendChild(tog("Raummaße",()=>S.einst.masse?"an":"aus",()=>{S.einst.masse=!S.einst.masse;}));
   b.appendChild(tog("Wände in 3D",()=>({auto:"Auto",ganz:"Ganz",halb:"Halbhoch"})[S.einst.wand],()=>{S.einst.wand={auto:"ganz",ganz:"halb",halb:"auto"}[S.einst.wand];}));
   b.appendChild(tog("Texturen",()=>txAn()?"an":"aus",()=>{setzeTexturen(!txAn());}));
+  b.appendChild(tog("Namen",()=>S.einst.namen?"an":"aus",()=>{S.einst.namen=!S.einst.namen;}));
+  b.appendChild(tog("Türen",()=>S.einst.tuerenZu?"zu":"offen",()=>{S.einst.tuerenZu=!S.einst.tuerenZu;if(P&&renderer){baueWohnung();syncMoebelMeshes();}}));
+  b.appendChild(knopf("Möbelliste mit Preisen",()=>{schliesseDialog();moebelListe();}));
   b.appendChild(knopf("Ganze Wohnung einpassen",()=>{passeAn();schliesseDialog();}));
   const info=el("div","klein");
   info.appendChild(el("div","","Raumhöhe: "+Math.round(P.raumhoehe)+" cm"+(P.raumhoeheGeschaetzt?" (geschätzt)":"")));
