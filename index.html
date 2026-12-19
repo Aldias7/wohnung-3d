@@ -401,8 +401,8 @@ for(const r of [
   notiz:"Eine deiner Avocado-Pflanzen am Fenster. Die anderen passen z. B. auf die Fensterbank oder neben den Hibiskus."},
  {id:"robby-station",name:"Robby-Station (Platz)",breite:40,tiefe:45,hoehe:45,boden:0,x:303,z:338.5,drehung:180,farbe:"#1d1e21",modell:"robby-station",
   notiz:"Platz für die Saug-Wisch-Station an der Steckdose an der Fensterwand (etwa 26 cm neben dem Türrahmen, 20 cm hoch). Davor bleiben 50 cm frei zum Anfahren."},
- {id:"waeschestaender",name:"Turm-Wäscheständer (Winter, Idee)",breite:60,tiefe:60,hoehe:150,boden:0,x:140,z:310,drehung:0,farbe:"#cfd3d8",modell:"waeschestaender-turm",
-  notiz:"Im Winter vor der Heizung am linken Fenster trocknen, danach zusammenklappen. Mehrmals am Tag kurz stoßlüften, damit kein Schimmel entsteht. Im Sommer auf den Balkon."},
+ {id:"waeschestaender",name:"Wäscheständer zusammengeklappt",breite:55,tiefe:6,hoehe:105,boden:0,x:556.5,z:17,drehung:0,farbe:"#cfd3d8",modell:"waeschestaender-zu",
+  notiz:"Flügel-Wäscheständer, zusammengeklappt in der 32-cm-Lücke zwischen Vitrine und Wand. Zum Trocknen rausholen und im Raum aufstellen, im Winter am besten vor die Heizung und oft stoßlüften. Zusammengeklappt höchstens etwa 55 cm tief und 8 cm dick. Den Stecker vom Verteiler unten an der Steckdose nicht einquetschen."},
  {id:"couchtisch-woltu",name:"Couchtisch WOLTU Lift-Top, helle Eiche",breite:100,tiefe:50.5,hoehe:53,boden:1,x:480,z:180.5,drehung:90,farbe:"#dcc39a",modell:"couchtisch-woltu",preis:"116,99 €",link:"https://www.kaufland.de/product/566334001/",
   notiz:"Lift-Top: Platte per Gasfeder hoch und auf 100 x 100,5 cm, Höhe 53 bis 66 cm. 5 feststellbare Rollen. Farbe helle Eiche wählen (Standard ist weiß). Parkplatz zum Wegrollen: hochkant an die Rückseite vom Sofa, dort ist der Weg breit genug (Stand 19.12.2026)."},
  {id:"k-platte-hinten",name:"Arbeitsplatte hinten (neu, Holzoptik)",breite:218,tiefe:60,hoehe:3,boden:85,x:109,z:-131.4,drehung:0,farbe:"#c6a06c",modell:"k-platte-218",gruppe:"g-kueche",
@@ -1572,6 +1572,13 @@ const MODELLE={
   mTeil(grp,new THREE.BoxGeometry(150,215,60),mS,0,107.5,-2);
   for(const [x,z] of [[-36.5,29.2],[36.5,31]]){mTeil(grp,rundBox(75,209,1.8,.2,90,1,true),mE,x,107.5,z);
    mTeil(grp,new THREE.PlaneGeometry(71,203),new THREE.MeshBasicMaterial({color:0xc4ced2}),x,107.5,z+.95);}
+ }},
+ // Flügel-Wäscheständer zusammengeklappt, etwa 55 x 6 x 105 cm, hochkant verstaut.
+ "waeschestaender-zu":{b:55,t:6,h:105,bau(grp){
+  const mM=mFarbe("#cfd3d8"),mL=mFarbe("#e9ecef");
+  for(const x of [-26,26])mTeil(grp,new THREE.BoxGeometry(2,105,2),mM,x,52.5,0);
+  for(const y of [3,102])mTeil(grp,new THREE.BoxGeometry(54,2,2),mM,0,y,0);
+  for(let i=0;i<12;i++)mTeil(grp,new THREE.BoxGeometry(50,.6,.6),mL,0,12+i*7.5,(i%2?1.5:-1.5));
  }}
 };
 function entferneMoebelMesh(e){
