@@ -357,7 +357,7 @@ for(const r of [
   notiz:"Vorschlag: schwebendes Wandregal aus massiver Eiche, 120 x 22 x 4 cm, verdeckte Halterung dabei. Preis noch offen (Stand 19.12.2026)."},
  {id:"wandbrett-2",name:"Wandbrett Eiche 120 (Vorschlag)",breite:120,tiefe:22,hoehe:4,boden:136,x:572.7,z:298.7,drehung:90,farbe:"#c6a06c",gruppe:"g-bretter",modell:"wandbrett-eiche-120",link:"https://www.bauhaus.info/wandregale/holz4home-holzregal/p/MP-000014646",
   notiz:"Vorschlag: schwebendes Wandregal aus massiver Eiche, 120 x 22 x 4 cm, verdeckte Halterung dabei. Preis noch offen (Stand 19.12.2026)."},
- {id:"sideboard-bett",name:"Sideboard CALLAO 142 am Bettende",breite:142.1,tiefe:40.6,hoehe:85.4,boden:0,x:230.8,z:76.65,drehung:270,farbe:"#c6a06c",modell:"sideboard-callao-142",preis:"335,53 €",link:"https://www.lomado.de/Sideboard-142-cm-breit-Eiche-mit-schwarz-CALLAO-161",
+ {id:"sideboard-bett",name:"Sideboard CALLAO 142 am Bettende",breite:142.1,tiefe:40.6,hoehe:85.4,boden:0,x:232.3,z:76.65,drehung:270,farbe:"#c6a06c",modell:"sideboard-callao-142",preis:"335,53 €",link:"https://www.lomado.de/Sideboard-142-cm-breit-Eiche-mit-schwarz-CALLAO-161",
   notiz:"Lomado Sideboard CALLAO-161, 142,1 x 85,4 x 40,6 cm, am Fußende des Betts (Stand 19.12.2026)."},
  {id:"flur-schrank",name:"Schiebetürenschrank 140 (Vorschlag)",breite:140,tiefe:45,hoehe:242,boden:0,x:383,z:-99.5,drehung:90,farbe:"#c6a06c",modell:"schrank-schiebe-140",preis:"625,00 €",link:"https://de.which.one/p/B0CVQYL2XP",
   notiz:"Vorschlag: Meble Slupia ZUZA 2, 140 x 242 x 45 cm, Eiche Artisan, Schiebetüren mit Spiegel. Aussehen nur angedeutet (Stand 19.12.2026)."},
@@ -1140,7 +1140,7 @@ const MODELLE={
   mTeil(grp,new THREE.BoxGeometry(192.6,.5,.5),stoff(.55),0,29.6,42.4);
  }},
  // Lomado Bettgestell CALLAO-161, 140 x 200 cm: Außenmaß 147,3 x 207 x 100 cm, Eiche Artisan mit schwarz gepolstertem Kopfteil.
- // Vorne (+z) ist das Fußende. Rahmenhöhe, Lamellen und Bettzeug nach dem Produktfoto geschätzt; Matratze und Bettzeug gehören nicht zum Bett.
+ // Vorne (+z) ist das Fußende. Rahmenhöhe und Bettzeug geschätzt, Lamellen am Fußende nach der Maßzeichnung; Matratze und Bettzeug gehören nicht zum Bett.
  "bett-callao-140":{b:147.3,t:207,h:100,bau(grp){
   const CM=90,eiche=f=>mMat(MTX.artisan,"#c6a06c",f),mE=eiche(1),mE2=eiche(.9),mS=mFarbe("#1b1b1d"),mPol=mMat(MTX.stoffSchwarz,"#2a2b30",1.05);
   mSchatten(grp,147.3,207);
@@ -1149,9 +1149,9 @@ const MODELLE={
   for(const sx of [-1,1])mTeil(grp,rundBox(3,36,202,.4,CM,1),mE,sx*72.15,18,2.5);
   mTeil(grp,rundBox(147.3,36,3,.4,CM,1),mE,0,18,102);
   mTeil(grp,new THREE.BoxGeometry(141,30,199),mE2,0,15,2);
-  // Lamellen am Fußende der Längsseiten: schwarze Fläche mit senkrechten Eichenleisten
-  for(const sx of [-1,1]){mTeil(grp,new THREE.BoxGeometry(.6,36,31),mS,sx*73.9,18,86.5);
-   for(let i=0;i<6;i++)mTeil(grp,rundBox(1.6,36,2.4,.3,CM,1,true),mE,sx*74.8,18,73.2+i*5.3);}
+  // Lamellen nur am Fußende, an einer Ecke (nach Maßzeichnung und Fotos): schwarze Fläche mit neun senkrechten Eichenleisten, etwa 45 cm breit
+  mTeil(grp,new THREE.BoxGeometry(45,36,.6),mS,-51.15,18,103.8);
+  for(let i=0;i<9;i++)mTeil(grp,rundBox(2.4,36,1.4,.3,CM,1,true),mE,-71.5+i*5.1,18,104.2);
   // Matratze, Decke und Kissen
   mTeil(grp,rundBox(140,18,199,5,24,4),mMat(MTX.stoffWeiss,"#ebe9e4",1),0,39,2.5);
   mTeil(grp,rundBox(143,6,130,2.8,24,3),mMat(MTX.stoffBlau,"#27406f",1),0,49.5,34.5);
