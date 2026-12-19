@@ -359,8 +359,8 @@ for(const r of [
   notiz:"Dolle Wandboard Big Boy, Eiche, 115 x 25 x 5 cm, unsichtbare Halterung dabei, trägt 30 kg. Bei Bauhaus bestellbar (Stand 19.12.2026). Ob Massivholz oder Dekor, steht nicht auf der Seite."},
  {id:"sideboard-bett",name:"Sideboard CALLAO 142 am Bettende",breite:142.1,tiefe:40.6,hoehe:85.4,boden:0,x:232.3,z:76.65,drehung:270,farbe:"#c6a06c",modell:"sideboard-callao-142",preis:"335,53 €",link:"https://www.lomado.de/Sideboard-142-cm-breit-Eiche-mit-schwarz-CALLAO-161",
   notiz:"Lomado Sideboard CALLAO-161, 142,1 x 85,4 x 40,6 cm, am Fußende des Betts (Stand 19.12.2026)."},
- {id:"flur-schrank",name:"Schiebetürenschrank 140 (Vorschlag)",breite:140,tiefe:45,hoehe:242,boden:0,x:383,z:-99.5,drehung:90,farbe:"#c6a06c",modell:"schrank-schiebe-140",preis:"625,00 €",link:"https://de.which.one/p/B0CVQYL2XP",
-  notiz:"Vorschlag: Meble Slupia ZUZA 2, 140 x 242 x 45 cm, Eiche Artisan, Schiebetüren mit Spiegel. Aussehen nur angedeutet (Stand 19.12.2026)."},
+ {id:"flur-schrank",name:"Schiebetürenschrank 140 schwarz (Vorschlag)",breite:140,tiefe:45,hoehe:242,boden:0,x:383,z:-99.5,drehung:90,farbe:"#1d1e21",modell:"schrank-schiebe-140",preis:"625,00 €",link:"https://de.which.one/p/B0CVQYL2XP",
+  notiz:"Vorschlag: Meble Slupia ZUZA 2, 140 x 242 x 45 cm, in Schwarz, zwei Spiegel-Schiebetüren. Link und Preis gelten für Eiche Artisan; ob es 140 cm in Schwarz gibt, noch prüfen (Stand 19.12.2026)."},
  {id:"flur-garderobe",name:"Garderoben-Set CALLAO",breite:128.5,tiefe:30,hoehe:195,boden:0,x:243.5,z:-173,drehung:270,farbe:"#c6a06c",modell:"garderobe-callao",preis:"392,99 €",link:"https://www.lomado.de/Garderoben-Set-modern-inkl-Sitzpolster-Eiche-mit-schwarz-CALLAO-161",
   notiz:"Lomado Garderoben-Set CALLAO-161, 128,5 x 195 x 30 cm, mittig an der linken Flurwand (Stand 19.12.2026)."},
  {id:"bad-waschmaschine",name:"Waschmaschine (Idee)",breite:60,tiefe:60,hoehe:85,boden:0,x:183,z:-230,drehung:180,farbe:"#f2f2f0",gruppe:"g-wm",modell:"waschmaschine-60",
@@ -1372,11 +1372,11 @@ const MODELLE={
  }},
  // Wandbrett aus massiver Eiche, 120 x 22 x 4 cm, schwebend mit verdeckter Halterung (Vorschlag)
  "wandbrett-eiche-120":{b:115,t:25,h:5,bau(grp){mTeil(grp,rundBox(115,5,25,.3,90,1),mMat(MTX.artisan,"#c6a06c",1.04),0,2.5,0);}},
- // Schiebetürenschrank als Vorschlag: 140 x 242 x 45 cm, Eiche Artisan, zwei Schiebetüren, beide ganz verspiegelt (wie ZUZA 2 auf Aldias Foto).
+ // Schiebetürenschrank als Vorschlag: 140 x 242 x 45 cm, Korpus schwarz, zwei Schiebetüren, beide ganz verspiegelt (wie ZUZA 2 schwarz auf Aldias Foto).
  "schrank-schiebe-140":{b:140,t:45,h:242,bau(grp){
-  const CM=90,eiche=f=>mMat(MTX.artisan,"#c6a06c",f),mE=eiche(1);
+  const CM=90,mE=mFarbe("#1d1e21");
   mSchatten(grp,140,45);
-  mTeil(grp,new THREE.BoxGeometry(140,242,41),eiche(.92),0,121,-2);
+  mTeil(grp,new THREE.BoxGeometry(140,242,41),mFarbe("#18191c"),0,121,-2);
   for(const [x,z] of [[-34.5,19.6],[34.5,21.4]]){mTeil(grp,rundBox(71,236,1.8,.2,CM,1,true),mE,x,121,z);
    mTeil(grp,new THREE.PlaneGeometry(67,231),new THREE.MeshBasicMaterial({color:0xc4ced2}),x,121,z+.95);
    mTeil(grp,new THREE.BoxGeometry(1.6,236,.8),mFarbe("#8d9197"),x+(x<0?34:-34),121,z+1.1);}
