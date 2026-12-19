@@ -45,7 +45,8 @@ a.knopf{display:flex;align-items:center;justify-content:center;text-decoration:n
 .warn.rot{background:#fbe3e3;color:#8a1f1f}.warn.gelb{background:#fdf0cf;color:#6a4b00}
 #zurueck{position:absolute;left:8px;top:8px;z-index:3;min-height:44px}
 #aus{position:absolute;right:8px;top:8px;z-index:3;min-height:44px;background:rgba(255,255,255,.92)}
-#aus.an{background:#dbe9f7;border-color:var(--ak)}
+#aus.an,#auf.an{background:#dbe9f7;border-color:var(--ak)}
+#auf{position:absolute;right:8px;top:60px;z-index:3;min-height:44px;background:rgba(255,255,255,.92)}
 .kopfzeile{display:flex;align-items:center;gap:6px}.kopfzeile .kopftext{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.kopfzeile .knopf{flex:none;min-height:42px;padding:4px 10px}
 .reihe.wahl{cursor:pointer}.reihe.wahl.eng{min-height:46px}.reihe.wahl.weg .txt{color:#8a8a8a;text-decoration:line-through}
 .fuss{position:sticky;bottom:-12px;background:var(--grund);padding:6px 0 12px;margin-bottom:-12px}
@@ -100,6 +101,7 @@ a.knopf{display:flex;align-items:center;justify-content:center;text-decoration:n
   <canvas id="gl"></canvas><canvas id="ov"></canvas>
   <button id="zurueck" class="knopf" hidden>↶ Rückgängig</button>
   <button id="aus" class="knopf" type="button">Möbel ausblenden</button>
+  <button id="auf" class="knopf" type="button">Möbel öffnen</button>
   <div id="hinweis" hidden></div>
   <div id="warn" hidden></div>
   <div id="stick" hidden><div id="knob"></div></div>
@@ -327,7 +329,8 @@ let zeitLetzte=0;const jetzt=()=>{zeitLetzte=Math.max(Date.now(),zeitLetzte+1);r
 
 
 const KEY="wohnung3d.ansehen";
-const S={moebel:{},gruppen:{},offen:{},weg:{},wegOffen:{},bestaetigt:{},einst:{nr:true,masse:true,wand:"auto",rastern:true,texturen:true,namen:true,tuerenZu:false}};
+const S={moebel:{},gruppen:{},offen:{},weg:{},wegOffen:{},bestaetigt:{},einst:{nr:true,masse:true,wand:"auto",rastern:true,texturen:true,namen:true,tuerenZu:false,schwenk:false}};
+let moebelOffen=false;
 let laufPos=null,lokalOk=true;
 (function laden(){
  try{
@@ -335,7 +338,7 @@ let laufPos=null,lokalOk=true;
   for(const id in (r.m||{})){if(!IDOK.test(id))continue;const d=saeubereMoebel(r.m[id],id);if(d)S.moebel[id]=d;}
   for(const id in (r.g||{})){if(!IDOK.test(id))continue;const d=saeubereGruppe(r.g[id],id);if(d)S.gruppen[id]=d;}
   for(const k of ["o","w","wo","b"]){const t=r[k]||{};const z={o:"offen",w:"weg",wo:"wegOffen",b:"bestaetigt"}[k];for(const p in t){if(/^(moebel|gruppen)\/[A-Za-z0-9_-]{1,60}$/.test(p))S[z][p]=(k==="w"||k==="o")?zahl(t[p],0,4e12,1):1;}}
-  if(r.e&&typeof r.e==="object"){S.einst.nr=r.e.nr!==false;S.einst.masse=r.e.masse!==false;S.einst.rastern=r.e.rastern!==false;S.einst.texturen=r.e.texturen!==false;S.einst.namen=r.e.namen!==false;S.einst.tuerenZu=r.e.tuerenZu===true;if(["auto","ganz","halb"].includes(r.e.wand))S.einst.wand=r.e.wand;}
+  if(r.e&&typeof r.e==="object"){S.einst.nr=r.e.nr!==false;S.einst.masse=r.e.masse!==false;S.einst.rastern=r.e.rastern!==false;S.einst.texturen=r.e.texturen!==false;S.einst.namen=r.e.namen!==false;S.einst.tuerenZu=r.e.tuerenZu===true;S.einst.schwenk=r.e.schwenk===true;if(["auto","ganz","halb"].includes(r.e.wand))S.einst.wand=r.e.wand;}
   if(r.p&&Number.isFinite(r.p.x)&&Number.isFinite(r.p.z))laufPos={x:r.p.x,z:r.p.z,yaw:Number.isFinite(r.p.yaw)?r.p.yaw:0};
  }catch(e){lokalOk=false;}
 })();
@@ -966,6 +969,13 @@ function baueWohnung(){
   dosenMarken.push({x:px,z:pz,y:d.hoehe,art:d.art,farbe:info[1],hoehe:d.hoehe,nr:d.wand,ab:d.ab});
  }
  if(txAn()){schmuecke();schmuecke2();}
+ if(S.einst.schwenk)for(const tb of tuerBereiche){
+  const pos=[tb.hx,1.2,tb.hz],rand=[new THREE.Vector3(tb.hx,1.4,tb.hz)],idx=[],N=24;
+  for(let i=0;i<=N;i++){const a=i/N*Math.PI/2,c=Math.cos(a)*tb.R,q=Math.sin(a)*tb.R,x=tb.hx+tb.d1[0]*c+tb.g[0]*q,z=tb.hz+tb.d1[1]*c+tb.g[1]*q;pos.push(x,1.2,z);rand.push(new THREE.Vector3(x,1.4,z));if(i)idx.push(0,i,i+1);}
+  const geo=new THREE.BufferGeometry();geo.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));geo.setIndex(idx);
+  const fl=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:0xf0a01e,transparent:true,opacity:.34,side:THREE.DoubleSide,depthWrite:false}));fl.userData.eigenMat=true;fl.userData.schwenk=true;fl.renderOrder=3;wohnGrp.add(fl);
+  rand.push(rand[0].clone());const li=new THREE.Line(new THREE.BufferGeometry().setFromPoints(rand),new THREE.LineBasicMaterial({color:0xbe6e00}));li.userData.eigenMat=true;li.renderOrder=3;wohnGrp.add(li);
+ }
  bounds={x1:mnx,x2:mxx,z1:mnz,z2:mxz};
 }
 function setzePlan(neu,quelle){
@@ -1051,7 +1061,7 @@ function blende(ids,aus){
  for(const id of ids){if(aus&&S.moebel[id])versteckt.add(id);else versteckt.delete(id);}
  if(sel&&sel.ids.some(i=>versteckt.has(i)))sel=null;
 }
-function zeigeAus(){const n=anzahlVersteckt(),b=$("aus");b.textContent=n?n+" ausgeblendet":"Möbel ausblenden";b.classList.toggle("an",n>0);}
+function zeigeAus(){const n=anzahlVersteckt(),b=$("aus");b.textContent=n?n+" ausgeblendet":"Möbel ausblenden";b.classList.toggle("an",n>0);const o=$("auf");o.textContent=moebelOffen?"Möbel schließen":"Möbel öffnen";o.classList.toggle("an",moebelOffen);}
 const platziert=()=>Object.values(S.moebel).filter(d=>!d.abgelegt);
 function obbVon(d){const a=d.drehung*D2R;return{cx:d.x,cz:d.z,ux:Math.cos(a),uz:Math.sin(a),hx:d.breite/2,hz:d.tiefe/2,y0:d.boden,y1:d.boden+d.hoehe};}
 function ecken(o){const r=[];for(const [a,b] of [[-1,-1],[1,-1],[1,1],[-1,1]])r.push([o.cx+o.ux*a*o.hx-o.uz*b*o.hz,o.cz+o.uz*a*o.hx+o.ux*b*o.hz]);return r;}
@@ -1239,10 +1249,16 @@ const MODELLE={
   // Lamellen nur am Fußende, an einer Ecke (nach Maßzeichnung und Fotos): schwarze Fläche mit neun senkrechten Eichenleisten, etwa 45 cm breit
   mTeil(grp,new THREE.BoxGeometry(45,36,.6),mS,-51.15,18,103.8);
   for(let i=0;i<9;i++)mTeil(grp,rundBox(2.4,36,1.4,.3,CM,1,true),mE,-71.5+i*5.1,18,104.2);
-  // Matratze, Decke und Kissen
-  mTeil(grp,rundBox(140,18,199,5,24,4),mMat(MTX.stoffWeiss,"#ebe9e4",1),0,39,2.5);
-  mTeil(grp,rundBox(143,6,130,2.8,24,3),mMat(MTX.stoffBlau,"#27406f",1),0,49.5,34.5);
-  for(const sx of [-1,1])mTeil(grp,rundBox(62,11,38,5,24,4),mMat(MTX.stoffWeiss,"#ebe9e4",1.04),sx*34,52.5,-73.5);
+  // Matratze, Decke und Kissen. Geöffnet (Annahme): Liegefläche klappt am Fußende hoch, Drehpunkt am Kopfende, etwa 38 Grad.
+  const lf=new THREE.Group();lf.position.set(0,30,-97);grp.add(lf);
+  if(moebelOffen){lf.rotation.x=-38*Math.PI/180;
+   mTeil(grp,new THREE.BoxGeometry(139,.6,197),mFarbe("#6f5a3c"),0,30.2,2);
+   mTeil(lf,new THREE.BoxGeometry(140,3,199),mFarbe("#8a7350"),0,-1.5,99.5);
+   for(const sx of [-1,1]){const st=mTeil(grp,new THREE.BoxGeometry(2,2,78),mFarbe("#9aa0a8"),sx*66,52,22);st.rotation.x=-1.05;}
+  }
+  mTeil(lf,rundBox(140,18,199,5,24,4),mMat(MTX.stoffWeiss,"#ebe9e4",1),0,9,99.5);
+  mTeil(lf,rundBox(143,6,130,2.8,24,3),mMat(MTX.stoffBlau,"#27406f",1),0,19.5,131.5);
+  for(const sx of [-1,1])mTeil(lf,rundBox(62,11,38,5,24,4),mMat(MTX.stoffWeiss,"#ebe9e4",1.04),sx*34,22.5,23.5);
  }},
  // Lomado TV-Lowboard CALLAO-161, 124 x 43,4 x 40,6 cm: Eiche Artisan, rechts eine Tür mit Eichenlamellen vor Schwarz,
  // links offenes Fach und Schublade, steht mit der Bodenplatte auf dem Boden. Aufteilung nach dem Produktfoto.
@@ -1552,8 +1568,16 @@ const MODELLE={
   for(const [x,z] of [[-45,-20],[45,-20],[-45,20],[45,20],[0,0]])mTeil(grp,new THREE.CylinderGeometry(2.4,2.4,4,12),mS,x,2,z);
   mTeil(grp,rundBox(100,45,50.5,.8,90,2),eiche(.93),0,26.5,0);
   mTeil(grp,rundBox(92,20,1,.3,90,1),eiche(.82),0,20,25.4);
-  mTeil(grp,rundBox(100,2.6,50.5,.8,90,2),eiche(1.04),0,51.7,0);
-  mTeil(grp,new THREE.BoxGeometry(100.2,.4,.4),mS,0,50.3,0);
+  if(!moebelOffen){
+   mTeil(grp,rundBox(100,2.6,50.5,.8,90,2),eiche(1.04),0,51.7,0);
+   mTeil(grp,new THREE.BoxGeometry(100.2,.4,.4),mS,0,50.3,0);
+  }else{
+   // Geöffnet (Annahme zur Lage): Platte hochgefahren und nach vorne aufgeklappt, 100 x 100,5 cm, Oberkante 66 cm.
+   mTeil(grp,new THREE.BoxGeometry(94,.4,44.5),mFarbe("#8f7a58"),0,49.3,0);
+   mTeil(grp,new THREE.BoxGeometry(100,1.3,100.5),eiche(1.04),0,65.35,35);
+   mTeil(grp,new THREE.BoxGeometry(100.2,.3,.4),mS,0,64.9,35);
+   for(const sx of [-1,1])for(const [z0,z1] of [[-17,8],[6,31]]){const L=Math.hypot(z1-z0,15.2),st=mTeil(grp,new THREE.BoxGeometry(1.2,2.2,L),mS,sx*46.5,57,(z0+z1)/2);st.rotation.x=-Math.atan2(15.2,z1-z0);}
+  }
  }},
  // Platz für die Saug-Wisch-Station von Robby, etwa 40 x 45 x 45 cm, mit flacher Auffahrrampe. Vorne (+z) fährt Robby an.
  "robby-station":{b:40,t:45,h:45,bau(grp){
@@ -1596,10 +1620,20 @@ const MODELLE={
   mSchatten(grp,150,55);
   mTeil(grp,new THREE.BoxGeometry(146,10,49),mSo,0,5,-1);
   mTeil(grp,new THREE.BoxGeometry(150,188.5,51),mS,0,104.25,-2);
-  mTeil(grp,rundBox(76,184,1.8,.2,90,1,true),mT,-37,104.25,26.6);
-  for(let i=0;i<12;i++)mTeil(grp,new THREE.BoxGeometry(3.3,184,1.4),mL,-72.2+i*6.3,104.25,27.9);
-  mTeil(grp,rundBox(76,184,1.8,.2,90,1,true),mT,37,104.25,24.6);
-  mTeil(grp,new THREE.PlaneGeometry(33,180),new THREE.MeshBasicMaterial({color:0xc4ced2}),18.5,104.25,25.55);
+  // Geöffnet: beide Schiebetüren weggelassen, Einteilung nach dem Produktfoto „geöffnet“: links Fächer, rechts Boden mit Kleiderstange.
+  if(!moebelOffen){
+   mTeil(grp,rundBox(76,184,1.8,.2,90,1,true),mT,-37,104.25,26.6);
+   for(let i=0;i<12;i++)mTeil(grp,new THREE.BoxGeometry(3.3,184,1.4),mL,-72.2+i*6.3,104.25,27.9);
+   mTeil(grp,rundBox(76,184,1.8,.2,90,1,true),mT,37,104.25,24.6);
+   mTeil(grp,new THREE.PlaneGeometry(33,180),new THREE.MeshBasicMaterial({color:0xc4ced2}),18.5,104.25,25.55);
+  }else{
+   const mB=new THREE.MeshBasicMaterial({color:0x3b3d42}),mR=new THREE.MeshBasicMaterial({color:0x0c0d0f});
+   mTeil(grp,new THREE.PlaneGeometry(146,184),mR,0,104.25,23.7);
+   mTeil(grp,new THREE.BoxGeometry(1.8,184,.6),mB,0,104.25,24);
+   for(const [x,y] of [[-37,166],[-37,122],[-37,78],[37,166]]){mTeil(grp,new THREE.BoxGeometry(72,1.8,.6),mB,x,y,24);mTeil(grp,new THREE.PlaneGeometry(72,6),new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.3,depthWrite:false}),x,y-3.9,23.85);}
+   const ks=mTeil(grp,new THREE.CylinderGeometry(1.1,1.1,70,10),mFarbe("#c9ccd1"),37,158,24.6);ks.rotation.z=Math.PI/2;
+   for(let i=0;i<5;i++)mTeil(grp,new THREE.BoxGeometry(.6,11,.6),mFarbe("#8d9096"),14+i*11,152,24.6);
+  }
  }},
  // Schwebetürenschrank MILAN 120, schwarz, zwei Spiegeltüren, 120 x 215 x 64 cm.
  "schrank-milan-120":{b:120,t:64,h:215,bau(grp){
@@ -1631,6 +1665,50 @@ const MODELLE={
   for(const sx of [-1,1])mTeil(grp,new THREE.BoxGeometry(3,14,3),mM,sx*31,57,4);
  }}
 };
+// Geöffnete Möbel: Türen (a:"tuer", sch = Scharnierseite l/r), Schubladen (a:"schub", L = Auszug) und Klappen (a:"klappe")
+// in Modellmaßen: x quer, y ab Unterkante, vorne ist +z. Scharnierseiten und Auszüge sind Annahmen, solange nichts anderes bekannt ist.
+const OFFEN={
+ "lowboard-callao":[{a:"schub",x0:-59.1,b:76.4,y0:3,y1:21.6,L:30,f:"#c6a06c",i:"#8f7650"},{a:"tuer",x0:19.6,b:39.6,y0:2.9,y1:40.5,sch:"r",f:"#1b1b1d",bo:[21.5],i:"#8f7650",bf:"#d2ae78"}],
+ "vitrine-callao":[{a:"tuer",x0:-41.2,b:49.4,y0:44.6,y1:188.3,sch:"l",glas:true,f:"#c6a06c",bo:[80.5,116.5,152.5],i:"#8f7650",bf:"#d2ae78"},{a:"tuer",x0:9.8,b:31.6,y0:2.7,y1:188.3,sch:"r",f:"#1b1b1d",bo:[40,77,114,151],i:"#8f7650",bf:"#d2ae78"},{a:"schub",x0:-41,b:49,y0:2.9,y1:22.5,L:28,f:"#c6a06c",i:"#8f7650"},{a:"schub",x0:-41,b:49,y0:23.1,y1:42.7,L:28,f:"#c6a06c",i:"#8f7650"}],
+ "flur-garderobe":[{a:"tuer",x0:-62.75,b:47,y0:62,y1:193,sch:"l",f:"#c6a06c",bo:[168],st:160,i:"#8f7650",bf:"#d2ae78"},{a:"schub",x0:-62.75,b:47,y0:3.8,y1:31.4,L:22,f:"#c6a06c",i:"#8f7650"},{a:"schub",x0:-62.75,b:47,y0:32.2,y1:59.8,L:22,f:"#c6a06c",i:"#8f7650"}],
+ "bad-waschmaschine":[{a:"tuer",x0:-17,b:34,y0:25,y1:59,sch:"l",f:"#c9ccd1",i:"#2a2d33"}],
+ "k-kuehlschrank":[{a:"tuer",x0:-30,b:60,y0:10,y1:82,sch:"l",f:"#dde5d1",i:"#e9edf0",bf:"#ffffff",bo:[34,58]},{a:"tuer",x0:-30,b:60,y0:82,y1:200,sch:"l",f:"#dde5d1",i:"#e9edf0",bf:"#ffffff",bo:[106,130,154,178]}],
+ "k-unter-30":[{a:"tuer",x0:-30,b:60,y0:10,y1:70,sch:"l",f:"#dde5d1",bo:[40],i:"#cdd3c6",bf:"#f6f8f2"},{a:"schub",x0:-30,b:60,y0:70,y1:85,L:40,f:"#dde5d1",i:"#cdd3c6"}],
+ "k-eck":[{a:"tuer",x0:-30,b:60,y0:10,y1:70,sch:"l",f:"#dde5d1",bo:[40],i:"#cdd3c6",bf:"#f6f8f2"},{a:"schub",x0:-30,b:60,y0:70,y1:85,L:40,f:"#dde5d1",i:"#cdd3c6"}],
+ "k-unter-ende":[{a:"tuer",x0:-30,b:60,y0:10,y1:70,sch:"r",f:"#dde5d1",bo:[40],i:"#cdd3c6",bf:"#f6f8f2"},{a:"schub",x0:-30,b:60,y0:70,y1:85,L:40,f:"#dde5d1",i:"#cdd3c6"}],
+ "k-spuele":[{a:"tuer",x0:-30,b:60,y0:10,y1:73,sch:"l",f:"#dde5d1",i:"#cdd3c6"}],
+ "k-spuelmaschine":[{a:"klappe",x0:-30,b:60,y0:10,y1:73,f:"#dde5d1",i:"#b9bec4",bf:"#e4e7ea",bo:[30,52]}],
+ "k-h-links":[{a:"tuer",x0:-30,b:60,y0:0,y1:72,sch:"l",f:"#dde5d1",bo:[24,48],i:"#cdd3c6",bf:"#f6f8f2"}],
+ "k-h-1":[{a:"tuer",x0:-30,b:60,y0:0,y1:72,sch:"l",f:"#dde5d1",bo:[24,48],i:"#cdd3c6",bf:"#f6f8f2"}],
+ "k-h-2":[{a:"tuer",x0:-30,b:60,y0:0,y1:72,sch:"r",f:"#dde5d1",bo:[24,48],i:"#cdd3c6",bf:"#f6f8f2"}]
+};
+function baueOffen(det,d,mod,liste){
+ const zf=mod.t/2,sy=d.hoehe/mod.h,boden=-d.boden/sy+1.6;
+ const mLoch=new THREE.MeshBasicMaterial({color:0x17181a}),mOr=()=>new THREE.MeshBasicMaterial({color:0xf0a01e,transparent:true,opacity:.36,side:THREE.DoubleSide,depthWrite:false});
+ const flach=(pts,y)=>{const pos=[],idx=[];pts.forEach(q=>pos.push(q[0],y,q[1]));for(let i=1;i<pts.length-1;i++)idx.push(0,i,i+1);const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);const m=new THREE.Mesh(g,mOr());m.renderOrder=3;det.add(m);};
+ for(const o of liste){
+  const h=o.y1-o.y0,ym=(o.y0+o.y1)/2,xm=o.x0+o.b/2,yF=d.boden>20?o.y0-.5:boden;
+  const mF=o.glas?new THREE.MeshBasicMaterial({color:0xdfeaf0,transparent:true,opacity:.3,depthWrite:false}):mFarbe(o.f);
+  mTeil(det,new THREE.PlaneGeometry(o.b-.8,h-.8),o.i?new THREE.MeshBasicMaterial({color:o.i}):mLoch,xm,ym,zf+1);
+  for(const y of (o.bo||[])){mTeil(det,new THREE.BoxGeometry(o.b-1.6,1.7,.5),new THREE.MeshBasicMaterial({color:o.bf||"#3a3b3f"}),xm,y,zf+1.3);mTeil(det,new THREE.PlaneGeometry(o.b-1.6,5),new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.16,depthWrite:false}),xm,y-3.3,zf+1.15);}
+  if(o.st){const ks=mTeil(det,new THREE.CylinderGeometry(.9,.9,o.b*.55,10),mFarbe("#c9ccd1"),xm,o.st,zf+1.6);ks.rotation.z=Math.PI/2;for(let i=0;i<4;i++)mTeil(det,new THREE.BoxGeometry(.5,9,.5),mFarbe("#8d9096"),xm-o.b*.2+i*o.b*.13,o.st-5,zf+1.6);}
+  if(o.a==="tuer"){
+   const xh=o.sch==="l"?o.x0:o.x0+o.b,sg=o.sch==="l"?1:-1;
+   mTeil(det,new THREE.BoxGeometry(1.8,h,o.b),mF,xh-sg*.9,ym,zf+o.b/2).renderOrder=o.glas?3:0;
+   if(o.glas)for(const z of [zf+2.5,zf+o.b-2.5])mTeil(det,new THREE.BoxGeometry(1.9,h,5),mFarbe(o.f),xh-sg*.9,ym,z);
+   const pts=[[xh,zf]];for(let i=0;i<=16;i++){const a=i/16*Math.PI/2;pts.push([xh+sg*Math.cos(a)*o.b,zf+Math.sin(a)*o.b]);}
+   flach(pts,yF);
+  }else if(o.a==="schub"){
+   mTeil(det,new THREE.BoxGeometry(o.b,h,1.8),mF,xm,ym,zf+o.L);
+   for(const sx of [-1,1])mTeil(det,new THREE.BoxGeometry(1.2,h*.7,o.L),mFarbe("#b8b0a2"),xm+sx*(o.b/2-2),o.y0+h*.38,zf+o.L/2);
+   mTeil(det,new THREE.BoxGeometry(o.b-4,.8,o.L),mFarbe("#a59d8f"),xm,o.y0+1,zf+o.L/2);
+   flach([[o.x0,zf],[o.x0+o.b,zf],[o.x0+o.b,zf+o.L],[o.x0,zf+o.L]],yF);
+  }else if(o.a==="klappe"){
+   mTeil(det,new THREE.BoxGeometry(o.b,1.8,h),mF,xm,o.y0+1,zf+h/2);
+   flach([[o.x0,zf],[o.x0+o.b,zf],[o.x0+o.b,zf+h],[o.x0,zf+h]],yF);
+  }
+ }
+}
 function entferneMoebelMesh(e){
  moebelGrp.remove(e.mesh);e.mesh.geometry.dispose();e.mesh.material.dispose();e.kante.material.dispose();
  if(e.det)e.det.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)[].concat(o.material).forEach(q=>q.dispose());});
@@ -1641,13 +1719,13 @@ function syncMoebelMeshes(){
  for(const id in S.moebel){
   const d=S.moebel[id];if(d.abgelegt)continue;alive.add(id);
   const mod=d.modell&&Object.prototype.hasOwnProperty.call(MODELLE,d.modell)?MODELLE[d.modell]:null;
-  const sig=[d.breite,d.tiefe,d.hoehe,d.farbe,mod?d.modell+(txAn()?"+tx":""):""].join("|");let e=mMesh[id];
+  const sig=[d.breite,d.tiefe,d.hoehe,d.farbe,mod?d.modell+(txAn()?"+tx":"")+(moebelOffen?"+offen":""):""].join("|");let e=mMesh[id];
   if(!e||e.sig!==sig){
    if(e)entferneMoebelMesh(e);
    const g=new THREE.BoxGeometry(d.breite,d.hoehe,d.tiefe);
    const m=new THREE.Mesh(g,mod?new THREE.MeshBasicMaterial({color:d.farbe,transparent:true,opacity:0,depthWrite:false}):new THREE.MeshLambertMaterial({color:d.farbe}));
    const kl=new THREE.LineSegments(new THREE.EdgesGeometry(g),new THREE.LineBasicMaterial({color:0x333333}));m.add(kl);m.userData.moebel=id;moebelGrp.add(m);e=mMesh[id]={mesh:m,sig,kante:kl,det:null};
-   if(mod){const det=new THREE.Group();det.position.y=-d.hoehe/2;det.scale.set(d.breite/mod.b,d.hoehe/mod.h,d.tiefe/mod.t);mod.bau(det);m.add(det);m.renderOrder=2;e.det=det;}
+   if(mod){const det=new THREE.Group();det.position.y=-d.hoehe/2;det.scale.set(d.breite/mod.b,d.hoehe/mod.h,d.tiefe/mod.t);mod.bau(det);if(moebelOffen&&OFFEN[id])baueOffen(det,d,mod,OFFEN[id]);m.add(det);m.renderOrder=2;e.det=det;}
   }
   e.mesh.position.set(d.x,d.boden+d.hoehe/2,d.z);e.mesh.rotation.y=-d.drehung*D2R;e.mesh.visible=!versteckt.has(id);
   const st=stat[id]||{},rot=st.wand||st.moebel,gew=!!(sel&&sel.ids.includes(id)),c=new THREE.Color(d.farbe);if(rot)c.lerp(new THREE.Color(0xe03c3c),e.det?1:0.6);e.mesh.material.color.copy(c);
@@ -2262,6 +2340,7 @@ function ausblendDialog(){
  });
 }
 $("aus").addEventListener("click",ausblendDialog);
+$("auf").addEventListener("click",()=>{moebelOffen=!moebelOffen;aenderung();if(moebelOffen)zeigeToast("Schränke, Schubladen, Bett und Couchtisch sind geöffnet. Orange zeigt den Platz, den Türen und Schubladen brauchen.",null,null,6000);});
 function zeigeAuf(id){
  const d=S.moebel[id];if(!d)return;if(modus==="laufen")setzeModus("oben");
  for(const m of Object.values(S.moebel))if(m.id===id||(d.gruppe&&m.gruppe===d.gruppe))versteckt.delete(m.id);
@@ -2292,6 +2371,7 @@ function mehrDialog(){
   b.appendChild(tog("Texturen",()=>txAn()?"an":"aus",()=>{setzeTexturen(!txAn());}));
   b.appendChild(tog("Namen",()=>S.einst.namen?"an":"aus",()=>{S.einst.namen=!S.einst.namen;}));
   b.appendChild(tog("Türen",()=>S.einst.tuerenZu?"zu":"offen",()=>{S.einst.tuerenZu=!S.einst.tuerenZu;if(P&&renderer){baueWohnung();syncMoebelMeshes();}}));
+  b.appendChild(tog("Türbereiche (Platz beim Öffnen)",()=>S.einst.schwenk?"an":"aus",()=>{S.einst.schwenk=!S.einst.schwenk;if(P&&renderer){baueWohnung();syncMoebelMeshes();}}));
   b.appendChild(knopf("Möbelliste mit Preisen",()=>{schliesseDialog();moebelListe();}));
   b.appendChild(knopf("Ganze Wohnung einpassen",()=>{passeAn();schliesseDialog();}));
   const info=el("div","klein");
@@ -2312,7 +2392,7 @@ function start(){
  setzePlan(PLAN_EINGEBAUT,"eingebaut");
  setzeModus("3d");passeAn();
 }
-window.__w3d={versteckt,blende,ausblendDialog,strahl:(ox,oz,dx,dz,y)=>{let b=Infinity;for(const k of kollStuecke){if(k.art!=="wand")continue;if(y!==undefined&&!(k.y0<=y&&k.y1>=y))continue;const t=strahlObb([ox,oz],[dx,dz],k);if(t!==null&&t<b)b=t;}return b;},S,sync,V,get P(){return P;},get sel(){return sel;},get modus(){return modus;},stat:()=>stat,obbs:()=>obbs,wandMeshes:()=>wandMeshes,kollStuecke:()=>kollStuecke,tuerBereiche:()=>tuerBereiche,undo:()=>undoStack.length,proj:(x,y,z)=>proj(x,y,z),render:()=>render(),renderer:()=>renderer,grp:()=>wohnGrp,setzeTexturen,waehle,setzeModus,kollidiere,laufSchritt,bounds:()=>bounds,festMarken:()=>festMarken};
+window.__w3d={setzeOffen:v=>{moebelOffen=!!v;aenderung();},versteckt,blende,ausblendDialog,strahl:(ox,oz,dx,dz,y)=>{let b=Infinity;for(const k of kollStuecke){if(k.art!=="wand")continue;if(y!==undefined&&!(k.y0<=y&&k.y1>=y))continue;const t=strahlObb([ox,oz],[dx,dz],k);if(t!==null&&t<b)b=t;}return b;},S,sync,V,get P(){return P;},get sel(){return sel;},get modus(){return modus;},stat:()=>stat,obbs:()=>obbs,wandMeshes:()=>wandMeshes,kollStuecke:()=>kollStuecke,tuerBereiche:()=>tuerBereiche,undo:()=>undoStack.length,proj:(x,y,z)=>proj(x,y,z),render:()=>render(),renderer:()=>renderer,grp:()=>wohnGrp,setzeTexturen,waehle,setzeModus,kollidiere,laufSchritt,bounds:()=>bounds,festMarken:()=>festMarken};
 start();
 </script>
 <script>
