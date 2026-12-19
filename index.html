@@ -365,7 +365,7 @@ for(const r of [
   notiz:"Lomado Garderoben-Set CALLAO-161, 128,5 x 195 x 30 cm, mittig an der linken Flurwand (Stand 19.12.2026)."},
  {id:"bad-waschmaschine",name:"Waschmaschine auf Schwingungsdämpfern",breite:60,tiefe:60,hoehe:85,boden:2.4,x:183,z:-230,drehung:180,farbe:"#f2f2f0",gruppe:"g-wm",modell:"waschmaschine-60",
   notiz:"Waschmaschine im Bad neben dem Waschbecken, Frischwasser vorhanden, Siphon muss getauscht werden. Steht auf 4 McFilter Schwingungsdämpfern (6,5 cm Durchmesser, 2,4 cm hoch, schwarz, Amazon B0CS3CN3WG)."},
- {id:"bad-regal",name:"Überbauregal VCM Tubas schwarz",breite:67.5,tiefe:25,hoehe:76,boden:86,x:184.25,z:-211.5,drehung:180,farbe:"#1b1c1f",gruppe:"g-wm",modell:"ueberbauregal-tubas",preis:"29,99 €",link:"https://www.bauhaus.info/waschmaschinenregale/vcm-waschmaschinenregal-tubas/p/29875461",
+ {id:"bad-regal",name:"Überbauregal VCM Tubas schwarz",breite:67.5,tiefe:25,hoehe:72,boden:88,x:184.25,z:-211.5,drehung:180,farbe:"#1b1c1f",gruppe:"g-wm",modell:"ueberbauregal-tubas",preis:"29,99 €",link:"https://www.bauhaus.info/waschmaschinenregale/vcm-waschmaschinenregal-tubas/p/29875461",
   notiz:"Ganz schwarzes Metallregal über der Waschmaschine, 67,5 x 160 x 25 cm, passt zum schwarzen Spiegelrahmen. Die Nische ist laut Plan 69 cm breit: vor dem Kauf nachmessen, es muss mindestens 68 cm frei sein (Stand 19.12.2026)."},
  {id:"bad-spiegel",name:"Spiegel (Idee)",breite:50,tiefe:2,hoehe:70,boden:125,x:122.5,z:-200,drehung:180,farbe:"#c9d3d8",modell:"spiegel-50x70",
   notiz:"Nur ein Spiegel über dem Waschbecken, damit man an die Anschlüsse kommt."},
@@ -1418,10 +1418,10 @@ const MODELLE={
  // VCM Waschmaschinenregal Tubas, ganz schwarz lackiertes Metall, 67,5 x 160 x 25 cm, oberer Teil über der Maschine, Beine bis zum Boden.
  "ueberbauregal-tubas":{b:67.5,t:25,h:76,bau(grp){
   const mR=mFarbe("#1b1c1f"),mB=mFarbe("#232428");
-  for(const sx of [-1,1])for(const sz of [-1,1])mTeil(grp,new THREE.BoxGeometry(2.2,160,2.2),mR,sx*32.6,-6,sz*11.4);
-  for(const y of [9,39,69]){mTeil(grp,new THREE.BoxGeometry(64,1.2,23),mB,0,y,0);
+  for(const sx of [-1,1])for(const sz of [-1,1])mTeil(grp,new THREE.BoxGeometry(2.2,160,2.2),mR,sx*32.6,-8,sz*11.4);
+  for(const y of [7,37,67]){mTeil(grp,new THREE.BoxGeometry(64,1.2,23),mB,0,y,0);
    for(const sz of [-1,1])mTeil(grp,new THREE.BoxGeometry(65,2,1.2),mR,0,y+1,sz*11.4);}
-  for(const sx of [-1,1])mTeil(grp,new THREE.BoxGeometry(2.2,2.2,25),mR,sx*32.6,-84,0);
+  for(const sx of [-1,1])mTeil(grp,new THREE.BoxGeometry(2.2,2.2,25),mR,sx*32.6,-86,0);
  }},
  // Spiegel ohne Schrank, 50 x 70 cm, dünn, zum Abnehmen. Vorne (+z).
  "spiegel-50x70":{b:50,t:2,h:70,bau(grp){
