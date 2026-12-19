@@ -365,8 +365,8 @@ for(const r of [
   notiz:"Lomado Garderoben-Set CALLAO-161, 128,5 x 195 x 30 cm, mittig an der linken Flurwand (Stand 19.12.2026)."},
  {id:"bad-waschmaschine",name:"Waschmaschine (Idee)",breite:60,tiefe:60,hoehe:85,boden:0,x:183,z:-230,drehung:180,farbe:"#f2f2f0",gruppe:"g-wm",modell:"waschmaschine-60",
   notiz:"Idee: Waschmaschine im Bad neben dem Waschbecken. Ob dort ein Anschluss ist, muss vor Ort geprüft werden."},
- {id:"bad-regal",name:"Überbauregal (Idee)",breite:66,tiefe:30,hoehe:76,boden:86,x:183,z:-215,drehung:180,farbe:"#1d1e21",gruppe:"g-wm",modell:"ueberbauregal-66",preis:"24,99 €",link:"https://www.lidl.de/p/livarno-waschmaschinen-ueberbauregal/p100413943",
-  notiz:"Waschmaschinen-Überbauregal zum Hinstellen, 66 x 162 x 30 cm, 3 Ablagen (Stand 19.12.2026)."},
+ {id:"bad-regal",name:"Überbauregal schwarz/Holz (Höffner)",breite:63,tiefe:25,hoehe:76,boden:86,x:183,z:-211.5,drehung:180,farbe:"#1d1e21",gruppe:"g-wm",modell:"ueberbauregal-66",preis:"44,90 €",link:"https://www.hoeffner.de/artikel/41610882",
+  notiz:"Waschmaschinenüberbau, schwarzes Metallgestell, 3 Böden in Holzoptik, 63 x 165 x 25 cm, zum Hinstellen. Innenbreite steht nicht auf der Seite: vor dem Kauf prüfen, ob 60 cm Maschine durchpasst (Stand 19.12.2026)."},
  {id:"bad-spiegel",name:"Spiegel (Idee)",breite:50,tiefe:2,hoehe:70,boden:125,x:122.5,z:-200,drehung:180,farbe:"#c9d3d8",modell:"spiegel-50x70",
   notiz:"Nur ein Spiegel über dem Waschbecken, damit man an die Anschlüsse kommt."},
  {id:"k-kuehlschrank",name:"Kühlschrank-Hochschrank (Maß offen)",breite:60,tiefe:60,hoehe:200,boden:0,x:30,z:-40,drehung:270,farbe:"#dfe6d3",modell:"k-hochschrank",gruppe:"g-kueche",
@@ -1372,13 +1372,13 @@ const MODELLE={
  }},
  // Wandbrett aus massiver Eiche, 120 x 22 x 4 cm, schwebend mit verdeckter Halterung (Vorschlag)
  "wandbrett-eiche-120":{b:115,t:25,h:5,bau(grp){mTeil(grp,rundBox(115,5,25,.3,90,1),mMat(MTX.artisan,"#c6a06c",1.04),0,2.5,0);}},
- // Schiebetürenschrank als Vorschlag: 140 x 242 x 45 cm, Eiche Artisan, zwei Schiebetüren mit Spiegelfeld. Aussehen nur angedeutet.
+ // Schiebetürenschrank als Vorschlag: 140 x 242 x 45 cm, Eiche Artisan, zwei Schiebetüren, beide ganz verspiegelt (wie ZUZA 2 auf Aldias Foto).
  "schrank-schiebe-140":{b:140,t:45,h:242,bau(grp){
   const CM=90,eiche=f=>mMat(MTX.artisan,"#c6a06c",f),mE=eiche(1);
   mSchatten(grp,140,45);
   mTeil(grp,new THREE.BoxGeometry(140,242,41),eiche(.92),0,121,-2);
   for(const [x,z] of [[-34.5,19.6],[34.5,21.4]]){mTeil(grp,rundBox(71,236,1.8,.2,CM,1,true),mE,x,121,z);
-   mTeil(grp,new THREE.PlaneGeometry(40,200),new THREE.MeshBasicMaterial({color:0xc4ced2}),x,125,z+.95);
+   mTeil(grp,new THREE.PlaneGeometry(67,231),new THREE.MeshBasicMaterial({color:0xc4ced2}),x,121,z+.95);
    mTeil(grp,new THREE.BoxGeometry(1.6,236,.8),mFarbe("#8d9197"),x+(x<0?34:-34),121,z+1.1);}
  }},
  // Waschmaschine, Standardmaß 60 x 85 x 60 cm, weiß mit runder Tür. Vorne (+z) ist die Tür.
@@ -1393,11 +1393,12 @@ const MODELLE={
  }},
  // Waschmaschinen-Überbauregal zum Hinstellen (ohne Bohren), 66 x 162 x 30 cm, drei Ablagen oben. Vorne (+z).
  // Als Möbel zählt nur der obere Teil ab 86 cm (über der Waschmaschine); die Beine reichen im Modell bis zum Boden.
- "ueberbauregal-66":{b:66,t:30,h:76,bau(grp){
+ "ueberbauregal-66":{b:63,t:25,h:76,bau(grp){
   const mR=mFarbe("#1d1e21"),mB=mMat(MTX.artisan,"#c6a06c",1);
-  for(const sx of [-1,1])for(const sz of [-1,1])mTeil(grp,new THREE.BoxGeometry(2.5,162,2.5),mR,sx*31.75,-5,sz*13.75);
-  for(const y of [9,39,69])mTeil(grp,rundBox(66,1.8,30,.2,90,1),mB,0,y,0);
-  for(const sx of [-1,1])mTeil(grp,new THREE.BoxGeometry(2.5,2.5,30),mR,sx*31.75,4,0);
+  const B=grp.userData&&grp.userData.b||63,T=grp.userData&&grp.userData.t||25;
+  for(const sx of [-1,1])for(const sz of [-1,1])mTeil(grp,new THREE.BoxGeometry(2.5,165,2.5),mR,sx*30.25,-3.5,sz*11.25);
+  for(const y of [9,39,69])mTeil(grp,rundBox(60,1.8,24,.2,90,1),mB,0,y,0);
+  for(const sx of [-1,1])mTeil(grp,new THREE.BoxGeometry(2.5,2.5,25),mR,sx*30.25,4,0);
  }},
  // Spiegel ohne Schrank, 50 x 70 cm, dünn, zum Abnehmen. Vorne (+z).
  "spiegel-50x70":{b:50,t:2,h:70,bau(grp){
