@@ -390,13 +390,17 @@ for(const r of [
  {id:"pl-fest",name:"Rollo festes Glas (Idee)",breite:50,hoehe:215,boden:10,x:390.5,z:357.5,gruppe:"g-plissee",modell:"rollo-kassette",farbe:"#26282c",drehung:180,tiefe:5,link:"https://www.kaufland.de/product/433192218/",
   notiz:"Festes Glasteil: Kassette und Schienen werden auf den Rahmen geklebt. Größe nach Messung."},
  {id:"deko-teppich",name:"Teppich blau (Idee)",breite:120,tiefe:160,hoehe:1,boden:0,x:480,z:180.5,drehung:0,farbe:"#2f4b7c",modell:"teppich-blau",gruppe:"g-deko",
-  notiz:"Farbidee: flacher blauer Teppich zwischen Sofa und Fernseher, etwa 120 x 160 cm, Kurzflor mit flacher Kante, damit der Saugroboter drüberfährt."},
- {id:"deko-pflanze-1",name:"Pflanze groß (Idee)",breite:45,tiefe:45,hoehe:110,boden:0,x:558,z:332,drehung:0,farbe:"#3f7a3a",modell:"pflanze-gross",gruppe:"g-deko",
-  notiz:"Farbidee: große Zimmerpflanze in der Ecke neben der Balkontür."},
- {id:"deko-pflanze-2",name:"Pflanze klein (Idee)",breite:20,tiefe:20,hoehe:25,boden:141.5,x:572,z:320,drehung:0,farbe:"#4b8a45",modell:"pflanze-klein",gruppe:"g-deko",
+  notiz:"Farbidee: flacher blauer Teppich unter dem Couchtisch, etwa 120 x 160 cm, Kurzflor mit flacher Kante, damit der Saugroboter drüberfährt."},
+ {id:"deko-pflanze-1",name:"Hibiskus (deiner)",breite:45,tiefe:45,hoehe:110,boden:0,x:558,z:332,drehung:0,farbe:"#3f7a3a",modell:"pflanze-gross",gruppe:"g-deko",
+  notiz:"Dein Hibiskus in der hellen Ecke neben der Balkontür."},
+ {id:"deko-pflanze-2",name:"Pflanze klein (neu, Idee)",breite:20,tiefe:20,hoehe:25,boden:141.5,x:572,z:320,drehung:0,farbe:"#4b8a45",modell:"pflanze-klein",gruppe:"g-deko",
   notiz:"Farbidee: kleine Pflanze auf dem Wandbrett."},
- {id:"deko-pflanze-3",name:"Pflanze klein (Idee)",breite:20,tiefe:20,hoehe:25,boden:141.5,x:572,z:150,drehung:0,farbe:"#4b8a45",modell:"pflanze-klein",gruppe:"g-deko",
+ {id:"deko-pflanze-3",name:"Pflanze klein (neu, Idee)",breite:20,tiefe:20,hoehe:25,boden:141.5,x:572,z:150,drehung:0,farbe:"#4b8a45",modell:"pflanze-klein",gruppe:"g-deko",
   notiz:"Farbidee: kleine Pflanze auf dem Wandbrett über dem Fernseher."},
+ {id:"deko-avocado",name:"Avocado (deine)",breite:45,tiefe:45,hoehe:90,boden:0,x:230,z:316,drehung:0,farbe:"#3f7a3a",modell:"pflanze-gross",gruppe:"g-deko",
+  notiz:"Eine deiner Avocado-Pflanzen am Fenster. Die anderen passen z. B. auf die Fensterbank oder neben den Hibiskus."},
+ {id:"couchtisch-hela",name:"Couchtisch HELA, hochfahrbar zum Essen",breite:110,tiefe:70,hoehe:58,boden:1,x:484,z:180.5,drehung:90,farbe:"#c6a06c",modell:"couchtisch-hela",preis:"389,24 €",link:"https://www.baur.de/p/AKLBB1100707155",
+  notiz:"Vorschlag: Platte 110 x 70 cm, Höhe 58 cm, per Lift auf 76 cm (Esshöhe), ausziehbar auf 150 cm. Artisan Eiche mit anthrazit, Säule mit Bodenplatte, keine Rollen. Steht auf dem Teppich (Stand 19.12.2026)."},
  {id:"k-platte-hinten",name:"Arbeitsplatte hinten (neu, Holzoptik)",breite:218,tiefe:60,hoehe:3,boden:85,x:109,z:-131.4,drehung:0,farbe:"#c6a06c",modell:"k-platte-218",gruppe:"g-kueche",
   notiz:"Neue Arbeitsplatte in Holzoptik, auf Maß zugeschnitten, mit Ausschnitt fürs Becken."},
  {id:"k-platte-links",name:"Arbeitsplatte links (neu, Holzoptik)",breite:31.4,tiefe:60,hoehe:3,boden:85,x:30,z:-85.7,drehung:270,farbe:"#c6a06c",modell:"k-platte-31",gruppe:"g-kueche",
@@ -1500,6 +1504,16 @@ const MODELLE={
   const mT=mFarbe("#1d1e21"),mB=mFarbe("#4b8a45");
   mTeil(grp,new THREE.CylinderGeometry(6.5,5.5,11,16),mT,0,5.5,0);
   for(const [x,y,z,r] of [[0,17,0,7],[-4,14,3,5],[4,15,-3,5],[2,21,2,4]])mTeil(grp,new THREE.SphereGeometry(r,12,8),mB,x,y,z);
+ }},
+ // HELA Couchtisch mit Funktion: Platte 110 x 70, Höhe 58 cm (hochgefahren 76, ausziehbar 150). Artisan Eiche, Absetzungen anthrazit, Säule mit Bodenplatte.
+ "couchtisch-hela":{b:110,t:70,h:58,bau(grp){
+  const eiche=f=>mMat(MTX.artisan,"#c6a06c",f),mA=mFarbe("#34363b");
+  mSchatten(grp,110,70);
+  mTeil(grp,rundBox(80,3,56,1.2,90,2),mA,0,1.5,0);
+  mTeil(grp,rundBox(70,14,46,.8,90,1),eiche(.95),0,10,0);
+  mTeil(grp,rundBox(34,34,26,.6,90,1),mA,0,34,0);
+  mTeil(grp,rundBox(110,3.6,70,1.2,90,2),eiche(1),0,56.2,0);
+  mTeil(grp,new THREE.BoxGeometry(110.4,.8,70.4),mA,0,54.2,0);
  }}
 };
 function entferneMoebelMesh(e){
