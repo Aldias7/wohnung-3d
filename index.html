@@ -101,7 +101,7 @@ a.knopf{display:flex;align-items:center;justify-content:center;text-decoration:n
   <canvas id="gl"></canvas><canvas id="ov"></canvas>
   <button id="zurueck" class="knopf" hidden>↶ Rückgängig</button>
   <button id="aus" class="knopf" type="button">Möbel ausblenden</button>
-  <button id="auf" class="knopf" type="button">Möbel öffnen</button>
+  <button id="auf" class="knopf" type="button">Alle öffnen</button>
   <div id="hinweis" hidden></div>
   <div id="warn" hidden></div>
   <div id="stick" hidden><div id="knob"></div></div>
@@ -331,6 +331,10 @@ let zeitLetzte=0;const jetzt=()=>{zeitLetzte=Math.max(Date.now(),zeitLetzte+1);r
 const KEY="wohnung3d.ansehen";
 const S={moebel:{},gruppen:{},offen:{},weg:{},wegOffen:{},bestaetigt:{},einst:{nr:true,masse:true,wand:"auto",rastern:true,texturen:true,namen:true,tuerenZu:false,schwenk:false}};
 let moebelOffen=false;
+// Einzeln geöffnete Möbel (Antippen öffnet und schließt). moebelOffen gilt nur während des Baus eines Modells.
+const offenIds=new Set();
+const OFFEN_MODELLE=["bett-callao-140","couchtisch-trendwerk","couchtisch-woltu","schrank-lamellen-150"];
+const kannAuf=d=>!!d&&!d.abgelegt&&(Object.prototype.hasOwnProperty.call(OFFEN,d.id)||OFFEN_MODELLE.includes(d.modell));
 let laufPos=null,lokalOk=true;
 (function laden(){
  try{
@@ -1061,7 +1065,7 @@ function blende(ids,aus){
  for(const id of ids){if(aus&&S.moebel[id])versteckt.add(id);else versteckt.delete(id);}
  if(sel&&sel.ids.some(i=>versteckt.has(i)))sel=null;
 }
-function zeigeAus(){const n=anzahlVersteckt(),b=$("aus");b.textContent=n?n+" ausgeblendet":"Möbel ausblenden";b.classList.toggle("an",n>0);const o=$("auf");o.textContent=moebelOffen?"Möbel schließen":"Möbel öffnen";o.classList.toggle("an",moebelOffen);}
+function zeigeAus(){const n=anzahlVersteckt(),b=$("aus");b.textContent=n?n+" ausgeblendet":"Möbel ausblenden";b.classList.toggle("an",n>0);const o=$("auf");o.textContent=offenIds.size?"Alle schließen":"Alle öffnen";o.classList.toggle("an",offenIds.size>0);}
 const platziert=()=>Object.values(S.moebel).filter(d=>!d.abgelegt);
 function obbVon(d){const a=d.drehung*D2R;return{cx:d.x,cz:d.z,ux:Math.cos(a),uz:Math.sin(a),hx:d.breite/2,hz:d.tiefe/2,y0:d.boden,y1:d.boden+d.hoehe};}
 function ecken(o){const r=[];for(const [a,b] of [[-1,-1],[1,-1],[1,1],[-1,1]])r.push([o.cx+o.ux*a*o.hx-o.uz*b*o.hz,o.cz+o.uz*a*o.hx+o.ux*b*o.hz]);return r;}
@@ -1762,13 +1766,13 @@ function syncMoebelMeshes(){
  for(const id in S.moebel){
   const d=S.moebel[id];if(d.abgelegt)continue;alive.add(id);
   const mod=d.modell&&Object.prototype.hasOwnProperty.call(MODELLE,d.modell)?MODELLE[d.modell]:null;
-  const sig=[d.breite,d.tiefe,d.hoehe,d.farbe,mod?d.modell+(txAn()?"+tx":"")+(moebelOffen?"+offen":""):""].join("|");let e=mMesh[id];
+  const sig=[d.breite,d.tiefe,d.hoehe,d.farbe,mod?d.modell+(txAn()?"+tx":"")+(offenIds.has(id)?"+offen":""):""].join("|");let e=mMesh[id];
   if(!e||e.sig!==sig){
    if(e)entferneMoebelMesh(e);
    const g=new THREE.BoxGeometry(d.breite,d.hoehe,d.tiefe);
    const m=new THREE.Mesh(g,mod?new THREE.MeshBasicMaterial({color:d.farbe,transparent:true,opacity:0,depthWrite:false}):new THREE.MeshLambertMaterial({color:d.farbe}));
    const kl=new THREE.LineSegments(new THREE.EdgesGeometry(g),new THREE.LineBasicMaterial({color:0x333333}));m.add(kl);m.userData.moebel=id;moebelGrp.add(m);e=mMesh[id]={mesh:m,sig,kante:kl,det:null};
-   if(mod){const det=new THREE.Group();det.position.y=-d.hoehe/2;det.scale.set(d.breite/mod.b,d.hoehe/mod.h,d.tiefe/mod.t);mod.bau(det);if(moebelOffen&&OFFEN[id])baueOffen(det,d,mod,OFFEN[id]);m.add(det);m.renderOrder=2;e.det=det;}
+   if(mod){const det=new THREE.Group();det.position.y=-d.hoehe/2;det.scale.set(d.breite/mod.b,d.hoehe/mod.h,d.tiefe/mod.t);moebelOffen=offenIds.has(id);mod.bau(det);if(moebelOffen&&OFFEN[id])baueOffen(det,d,mod,OFFEN[id]);moebelOffen=false;m.add(det);m.renderOrder=2;e.det=det;}
   }
   e.mesh.position.set(d.x,d.boden+d.hoehe/2,d.z);e.mesh.rotation.y=-d.drehung*D2R;e.mesh.visible=!versteckt.has(id);
   const st=stat[id]||{},rot=st.wand||st.moebel,gew=!!(sel&&sel.ids.includes(id)),c=new THREE.Color(d.farbe);if(rot)c.lerp(new THREE.Color(0xe03c3c),e.det?1:0.6);e.mesh.material.color.copy(c);
@@ -2113,7 +2117,8 @@ function zeigerEnde(e,abbruch){
   else if(!abbruch&&!g.bewegt&&g.war&&sel&&sel.gruppe&&!sel.einzeln&&sel.ids.length>1)waehle(g.id,true);
  }else if(!abbruch&&!g.bewegt){
   if(g.art==="messen"&&z){const wp=weltPunkt(e.clientX,e.clientY,0);if(wp){const pt=snapMess(e.clientX,e.clientY,wp);if(!messen.a||(messen.a&&messen.b)){messen.a=pt;messen.b=null;}else messen.b=pt;baueDock();fordereAn();}}
-  else if(g.art==="schieben"||g.art==="drehen"){if(sel)waehle(null);}
+  else if(g.art==="schieben"||g.art==="drehen"){if(sel)waehle(null);else tippeMoebel(e.clientX,e.clientY);}
+  else if(g.art==="blick")tippeMoebel(e.clientX,e.clientY);
  }
 }
 ov.addEventListener("pointerup",e=>zeigerEnde(e,false));
@@ -2383,7 +2388,8 @@ function ausblendDialog(){
  });
 }
 $("aus").addEventListener("click",ausblendDialog);
-$("auf").addEventListener("click",()=>{moebelOffen=!moebelOffen;aenderung();if(moebelOffen)zeigeToast("Schränke, Schubladen, Bett und Couchtisch sind geöffnet. Orange zeigt den Platz, den Türen und Schubladen brauchen.",null,null,6000);});
+$("auf").addEventListener("click",()=>{const auf=offenIds.size===0;offenIds.clear();if(auf)for(const d of platziert())if(kannAuf(d))offenIds.add(d.id);aenderung();if(auf)zeigeToast("Alles geöffnet. Tippe ein Möbel an, um nur dieses zu öffnen oder zu schließen. Orange zeigt den Platz für Türen und Schubladen.",null,null,7000);});
+function tippeMoebel(cx,cy){const h=pickMoebel(cx,cy);if(!h)return false;const d=S.moebel[h.id];if(!kannAuf(d)||versteckt.has(h.id))return false;if(offenIds.has(h.id))offenIds.delete(h.id);else offenIds.add(h.id);aenderung();return true;}
 function zeigeAuf(id){
  const d=S.moebel[id];if(!d)return;if(modus==="laufen")setzeModus("oben");
  for(const m of Object.values(S.moebel))if(m.id===id||(d.gruppe&&m.gruppe===d.gruppe))versteckt.delete(m.id);
@@ -2435,7 +2441,7 @@ function start(){
  setzePlan(PLAN_EINGEBAUT,"eingebaut");
  setzeModus("3d");passeAn();
 }
-window.__w3d={setzeOffen:v=>{moebelOffen=!!v;aenderung();},versteckt,blende,ausblendDialog,strahl:(ox,oz,dx,dz,y)=>{let b=Infinity;for(const k of kollStuecke){if(k.art!=="wand")continue;if(y!==undefined&&!(k.y0<=y&&k.y1>=y))continue;const t=strahlObb([ox,oz],[dx,dz],k);if(t!==null&&t<b)b=t;}return b;},S,sync,V,get P(){return P;},get sel(){return sel;},get modus(){return modus;},stat:()=>stat,obbs:()=>obbs,wandMeshes:()=>wandMeshes,kollStuecke:()=>kollStuecke,tuerBereiche:()=>tuerBereiche,undo:()=>undoStack.length,proj:(x,y,z)=>proj(x,y,z),render:()=>render(),renderer:()=>renderer,grp:()=>wohnGrp,setzeTexturen,waehle,setzeModus,kollidiere,laufSchritt,bounds:()=>bounds,festMarken:()=>festMarken};
+window.__w3d={offenIds,setzeOffen:v=>{offenIds.clear();if(v)for(const d of platziert())if(kannAuf(d))offenIds.add(d.id);aenderung();},versteckt,blende,ausblendDialog,strahl:(ox,oz,dx,dz,y)=>{let b=Infinity;for(const k of kollStuecke){if(k.art!=="wand")continue;if(y!==undefined&&!(k.y0<=y&&k.y1>=y))continue;const t=strahlObb([ox,oz],[dx,dz],k);if(t!==null&&t<b)b=t;}return b;},S,sync,V,get P(){return P;},get sel(){return sel;},get modus(){return modus;},stat:()=>stat,obbs:()=>obbs,wandMeshes:()=>wandMeshes,kollStuecke:()=>kollStuecke,tuerBereiche:()=>tuerBereiche,undo:()=>undoStack.length,proj:(x,y,z)=>proj(x,y,z),render:()=>render(),renderer:()=>renderer,grp:()=>wohnGrp,setzeTexturen,waehle,setzeModus,kollidiere,laufSchritt,bounds:()=>bounds,festMarken:()=>festMarken};
 start();
 </script>
 <script>
