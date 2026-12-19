@@ -368,8 +368,25 @@ for(const r of [
  {id:"bad-regal",name:"Überbauregal (Idee)",breite:66,tiefe:30,hoehe:76,boden:86,x:183,z:-215,drehung:180,farbe:"#1d1e21",gruppe:"g-wm",modell:"ueberbauregal-66",preis:"19,99 €",link:"https://www.lidl.de/p/livarno-waschmaschinen-ueberbauregal/p100395772",
   notiz:"Waschmaschinen-Überbauregal zum Hinstellen, 66 x 162 x 30 cm, 3 Ablagen (Stand 19.12.2026)."},
  {id:"bad-spiegel",name:"Spiegel (Idee)",breite:50,tiefe:2,hoehe:70,boden:125,x:122.5,z:-200,drehung:180,farbe:"#c9d3d8",modell:"spiegel-50x70",
-  notiz:"Nur ein Spiegel über dem Waschbecken, damit man an die Anschlüsse kommt."}
+  notiz:"Nur ein Spiegel über dem Waschbecken, damit man an die Anschlüsse kommt."},
+ {id:"k-kuehlschrank",name:"Kühlschrank-Hochschrank (Maß offen)",breite:60,tiefe:60,hoehe:200,boden:0,x:30,z:-40,drehung:270,farbe:"#dfe6d3",gruppe:"g-kueche",
+  notiz:"Aus der alten Küche. Steht in der Ecke gegenüber dem Eingang, vor der Steckdose. Maße angenommen, am 25. messen."},
+ {id:"k-unter-30",name:"Unterschrank (Maß offen)",breite:31.4,tiefe:60,hoehe:85,boden:0,x:30,z:-85.7,drehung:270,farbe:"#dfe6d3",gruppe:"g-kueche",
+  notiz:"Restlücke zwischen Kühlschrank und Eckschrank, Maße angenommen."},
+ {id:"k-eck",name:"Eckschrank (Maß offen)",breite:60,tiefe:60,hoehe:85,boden:0,x:30,z:-131.4,drehung:0,farbe:"#d3dbc6",gruppe:"g-kueche",
+  notiz:"Eckschrank aus der alten Küche, Maße angenommen."},
+ {id:"k-spuele",name:"Spülenschrank, Becken ohne Abtropffläche",breite:60,tiefe:60,hoehe:85,boden:0,x:90,z:-131.4,drehung:0,farbe:"#dfe6d3",gruppe:"g-kueche",
+  notiz:"Direkt am Wasseranschluss (85 bis 99 cm ab linker Wand). Maße angenommen."},
+ {id:"k-spuelmaschine",name:"Spülmaschine (Maß offen)",breite:60,tiefe:60,hoehe:85,boden:0,x:150,z:-131.4,drehung:0,farbe:"#e8ece2",gruppe:"g-kueche",
+  notiz:"Neben der Spüle, kurze Schläuche. 45 oder 60 cm breit, am 25. prüfen."},
+ {id:"k-endregal",name:"Offenes Endregal (Maß offen)",breite:38,tiefe:60,hoehe:85,boden:0,x:199,z:-131.4,drehung:0,farbe:"#f1f2ee",gruppe:"g-kueche",
+  notiz:"Offenes Abschlussteil aus der alten Küche, Maße angenommen."},
+ {id:"k-platte-hinten",name:"Arbeitsplatte hinten (neu, Holzoptik)",breite:218,tiefe:60,hoehe:3,boden:85,x:109,z:-131.4,drehung:0,farbe:"#c6a06c",gruppe:"g-kueche",
+  notiz:"Neue Arbeitsplatte in Holzoptik, auf Maß zugeschnitten, mit Ausschnitt fürs Becken."},
+ {id:"k-platte-links",name:"Arbeitsplatte links (neu, Holzoptik)",breite:31.4,tiefe:60,hoehe:3,boden:85,x:30,z:-85.7,drehung:270,farbe:"#c6a06c",gruppe:"g-kueche",
+  notiz:"Neue Arbeitsplatte in Holzoptik, L-Form mit der hinteren Platte."}
 ])S.moebel[r.id]=saeubereMoebel(r,r.id);
+S.gruppen["g-kueche"]=saeubereGruppe({id:"g-kueche",name:"Küche (Entwurf)"},"g-kueche");
 S.gruppen["g-wm"]=saeubereGruppe({id:"g-wm",name:"Waschmaschine mit Regal"},"g-wm");
 S.gruppen["g-bretter"]=saeubereGruppe({id:"g-bretter",name:"Wandbretter"},"g-bretter");
 for(const g of [{id:"g-tv",name:"Fernseher mit Lowboard"},{id:"g-pc",name:"Schreibtisch-Platz"}])S.gruppen[g.id]=saeubereGruppe(g,g.id);
