@@ -371,12 +371,12 @@ for(const r of [
   notiz:"Nur ein Spiegel über dem Waschbecken, damit man an die Anschlüsse kommt."},
  {id:"k-kuehlschrank",name:"Kühlschrank-Hochschrank (Maß offen)",breite:60,tiefe:60,hoehe:200,boden:0,x:30,z:-40,drehung:270,farbe:"#dfe6d3",modell:"k-hochschrank",gruppe:"g-kueche",
   notiz:"Aus der alten Küche. Steht in der Ecke gegenüber dem Eingang, vor der Steckdose. Maße angenommen, am 25. messen."},
- {id:"k-unter-30",name:"Unterschrank (Maß offen)",breite:31.4,tiefe:60,hoehe:85,boden:0,x:30,z:-85.7,drehung:270,farbe:"#dfe6d3",modell:"k-unterschrank",gruppe:"g-kueche",
-  notiz:"Restlücke zwischen Kühlschrank und Eckschrank, Maße angenommen."},
+ {id:"k-unter-30",name:"Schmaler Schrank: Pfand (Idee)",breite:31.4,tiefe:60,hoehe:85,boden:0,x:30,z:-85.7,drehung:270,farbe:"#dfe6d3",modell:"k-unterschrank",gruppe:"g-kueche",
+  notiz:"Restlücke zwischen Kühlschrank und Eckschrank, Maße angenommen. Idee: hier Pfandflaschen und -dosen sammeln, z. B. mit zwei schmalen Behältern oder einem Auszug."},
  {id:"k-eck",name:"Eckschrank (Maß offen)",breite:60,tiefe:60,hoehe:85,boden:0,x:30,z:-131.4,drehung:0,farbe:"#d3dbc6",modell:"k-eck-unten",gruppe:"g-kueche",
   notiz:"Eckschrank aus der alten Küche, Maße angenommen."},
  {id:"k-spuele",name:"Spülenschrank, Becken ohne Abtropffläche",breite:60,tiefe:60,hoehe:85,boden:0,x:90,z:-131.4,drehung:0,farbe:"#dfe6d3",modell:"k-unterschrank",gruppe:"g-kueche",
-  notiz:"Direkt am Wasseranschluss (85 bis 99 cm ab linker Wand). Maße angenommen."},
+  notiz:"Direkt am Wasseranschluss (85 bis 99 cm ab linker Wand). Maße angenommen. Idee: Einbau-Mülltrenner unter der Spüle (Restmüll, Gelber Sack, kleiner Biomüll-Eimer mit Deckel)."},
  {id:"k-spuelmaschine",name:"Spülmaschine (Maß offen)",breite:60,tiefe:60,hoehe:85,boden:0,x:150,z:-131.4,drehung:0,farbe:"#e8ece2",modell:"k-spuelmaschine",gruppe:"g-kueche",
   notiz:"Neben der Spüle, kurze Schläuche. 45 oder 60 cm breit, am 25. prüfen."},
  {id:"k-unter-ende",name:"Unterschrank (Maß offen)",breite:38,tiefe:60,hoehe:85,boden:0,x:199,z:-131.4,drehung:0,farbe:"#dfe6d3",modell:"k-unterschrank",gruppe:"g-kueche",
@@ -399,8 +399,8 @@ for(const r of [
   notiz:"Farbidee: kleine Pflanze auf dem Wandbrett über dem Fernseher."},
  {id:"deko-avocado",name:"Avocado (deine)",breite:45,tiefe:45,hoehe:90,boden:0,x:230,z:316,drehung:0,farbe:"#3f7a3a",modell:"pflanze-gross",gruppe:"g-deko",
   notiz:"Eine deiner Avocado-Pflanzen am Fenster. Die anderen passen z. B. auf die Fensterbank oder neben den Hibiskus."},
- {id:"couchtisch-amelia",name:"Couchtisch Amelia, hochfahrbar zum Essen",breite:90,tiefe:60,hoehe:48,boden:1,x:484,z:180.5,drehung:90,farbe:"#cfae7e",modell:"couchtisch-amelia",preis:"389,36 €",link:"https://www.hoeffner.de/artikel/11329220",
-  notiz:"Vorschlag: Platte ca. 90 x 60 cm, Höhe 48 cm, per Lift auf 67 cm. Wildeiche-Dekor mit Schwarz, Ablageboden, auf Rollen. Kleiner als der HELA (110 x 70). Steht auf dem Teppich (Stand 19.12.2026)."},
+ {id:"couchtisch-woltu",name:"Couchtisch WOLTU Lift-Top, helle Eiche",breite:100,tiefe:50.5,hoehe:53,boden:1,x:480,z:180.5,drehung:90,farbe:"#dcc39a",modell:"couchtisch-woltu",preis:"116,99 €",link:"https://www.kaufland.de/product/566334001/",
+  notiz:"Lift-Top: Platte per Gasfeder hoch und auf 100 x 100,5 cm, Höhe 53 bis 66 cm. 5 feststellbare Rollen. Farbe helle Eiche wählen (Standard ist weiß). Parkplatz zum Wegrollen: Ecke rechts neben dem Sofa vor dem Fenster (Stand 19.12.2026)."},
  {id:"k-platte-hinten",name:"Arbeitsplatte hinten (neu, Holzoptik)",breite:218,tiefe:60,hoehe:3,boden:85,x:109,z:-131.4,drehung:0,farbe:"#c6a06c",modell:"k-platte-218",gruppe:"g-kueche",
   notiz:"Neue Arbeitsplatte in Holzoptik, auf Maß zugeschnitten, mit Ausschnitt fürs Becken."},
  {id:"k-platte-links",name:"Arbeitsplatte links (neu, Holzoptik)",breite:31.4,tiefe:60,hoehe:3,boden:85,x:30,z:-85.7,drehung:270,farbe:"#c6a06c",modell:"k-platte-31",gruppe:"g-kueche",
@@ -1524,6 +1524,16 @@ const MODELLE={
   for(const sx of [-1,1])mTeil(grp,rundBox(3,38,56,.4,90,1),mS,sx*41.5,24,0);
   mTeil(grp,rundBox(80,2,52,.4,90,1),eiche(.95),0,18,0);
   mTeil(grp,rundBox(90,3,60,.8,90,2),eiche(1),0,46.5,0);
+ }},
+ // WOLTU Lift-Top-Couchtisch: 100 x 50,5 x 53 cm, Platte klappt per Gasfeder hoch und auf 100 x 100,5 (66,7 cm). Helle Eiche, 5 Rollen.
+ "couchtisch-woltu":{b:100,t:50.5,h:53,bau(grp){
+  const eiche=f=>mMat(MTX.artisan,"#dcc39a",f),mS=mFarbe("#2a2b2f");
+  mSchatten(grp,100,50.5);
+  for(const [x,z] of [[-45,-20],[45,-20],[-45,20],[45,20],[0,0]])mTeil(grp,new THREE.CylinderGeometry(2.4,2.4,4,12),mS,x,2,z);
+  mTeil(grp,rundBox(100,45,50.5,.8,90,2),eiche(.93),0,26.5,0);
+  mTeil(grp,rundBox(92,20,1,.3,90,1),eiche(.82),0,20,25.4);
+  mTeil(grp,rundBox(100,2.6,50.5,.8,90,2),eiche(1.04),0,51.7,0);
+  mTeil(grp,new THREE.BoxGeometry(100.2,.4,.4),mS,0,50.3,0);
  }}
 };
 function entferneMoebelMesh(e){
