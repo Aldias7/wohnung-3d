@@ -1177,6 +1177,18 @@ function mTeil(grp,geo,mat,x,y,z){const m=new THREE.Mesh(geo,mat);m.position.set
 function mSchatten(grp,b,t){const sm=new THREE.Mesh(new THREE.PlaneGeometry(b+34,t+34),new THREE.MeshBasicMaterial({map:MTX.schatten(),color:0x000000,transparent:true,depthWrite:false}));sm.rotation.x=-Math.PI/2;sm.position.y=.4;sm.renderOrder=1;grp.add(sm);}
 function mSchirm(grp,tex,b,h,x,y,z){const mat=txAn()?new THREE.MeshBasicMaterial({map:tex()}):new THREE.MeshBasicMaterial({color:0x2f4f8f});return mTeil(grp,new THREE.PlaneGeometry(b,h),mat,x,y,z);}
 // Vitrine der Serie CALLAO in beliebiger Höhe: links Glastür (mit oder ohne zwei Schubladen darunter), rechts Lamellentür
+// Hohler Korpus für geöffnete Möbel: Rückwand, Seiten, Deckel, Boden, Einlegeböden (bo) und Kleiderstange (st; "aus" = ausziehbar nach vorne)
+function mHohl(grp,x0,b,y0,h,D,zc,mA,mI,bo,st,art){
+ const xm=x0+b/2,ym=y0+h/2;
+ mTeil(grp,new THREE.BoxGeometry(b,h,1),mI,xm,ym,zc-D/2+.5);
+ for(const x of [x0+.9,x0+b-.9])mTeil(grp,new THREE.BoxGeometry(1.8,h,D),mA,x,ym,zc);
+ for(const y of [y0+.9,y0+h-.9])mTeil(grp,new THREE.BoxGeometry(b-3.6,1.8,D),mA,xm,y,zc);
+ for(const y of (bo||[]))mTeil(grp,new THREE.BoxGeometry(b-3.6,1.6,D-2.5),mI,xm,y,zc-1);
+ if(st){const mM=mFarbe("#c9ccd1"),mB=mFarbe("#8d9096");
+  if(art==="aus"){const k=mTeil(grp,new THREE.CylinderGeometry(.9,.9,D*.8,10),mM,xm,st,zc+2);k.rotation.x=Math.PI/2;for(let i=0;i<4;i++)mTeil(grp,new THREE.BoxGeometry(b*.6,10,.5),mB,xm,st-5.5,zc-D*.25+i*D*.16);}
+  else{const k=mTeil(grp,new THREE.CylinderGeometry(1.1,1.1,b-3.6,10),mM,xm,st,zc);k.rotation.z=Math.PI/2;for(let i=0;i<5;i++)mTeil(grp,new THREE.BoxGeometry(.6,11,D*.7),mB,x0+b*.2+i*b*.15,st-6,zc);}
+ }
+}
 function mVitrine(grp,H,schub){
  const CM=90,eiche=f=>mMat(MTX.artisan,"#c6a06c",f),mE=eiche(1),mI=eiche(.76),mS=mFarbe("#1b1b1d"),IH=H-5.2,ym0=H/2;
  mSchatten(grp,86.4,40.6);
@@ -1185,22 +1197,26 @@ function mVitrine(grp,H,schub){
  mTeil(grp,new THREE.BoxGeometry(82.8,IH,1),mI,0,ym0,-19.2);
  mTeil(grp,new THREE.BoxGeometry(1.8,IH,37),mE,8.9,ym0,-.2);
  let y0=3;
- if(schub){for(let i=0;i<2;i++){mTeil(grp,rundBox(49,19.6,1.8,.2,CM,1),mE,-16.5,12.7+i*20.2,18.1);const k=mTeil(grp,new THREE.SphereGeometry(1.3,12,8),mS,-16.5,12.7+i*20.2,19.5);k.scale.z=.7;}
+ if(schub){if(!moebelOffen)for(let i=0;i<2;i++){mTeil(grp,rundBox(49,19.6,1.8,.2,CM,1),mE,-16.5,12.7+i*20.2,18.1);const k=mTeil(grp,new THREE.SphereGeometry(1.3,12,8),mS,-16.5,12.7+i*20.2,19.5);k.scale.z=.7;}
   mTeil(grp,new THREE.BoxGeometry(49.4,1.8,36),mI,-16.5,43.6,-.8);y0=44.6;}
  const y1=H-2.7,ym=(y0+y1)/2,hh=y1-y0,n=schub?3:3;
  for(let i=1;i<=n;i++)mTeil(grp,new THREE.BoxGeometry(49.4,1.6,33),mE,-16.5,y0+i*hh/(n+1),-2);
+ if(!moebelOffen){
  for(const sx of [-1,1])mTeil(grp,rundBox(5.5,hh,1.8,.2,CM,1,true),mE,-16.5+sx*21.75,ym,18.1);
  for(const y of [y0+2.75,y1-2.75])mTeil(grp,rundBox(38,5.5,1.8,.2,CM,1),mE,-16.5,y,18.1);
  mTeil(grp,new THREE.PlaneGeometry(38,hh-11),new THREE.MeshBasicMaterial({color:0xdfeaf0,transparent:true,opacity:.22,depthWrite:false}),-16.5,ym,18.2).renderOrder=3;
  const kn=mTeil(grp,new THREE.SphereGeometry(1.3,12,8),mS,5.2,ym-8,19.5);kn.scale.z=.7;
  mTeil(grp,new THREE.BoxGeometry(31.6,IH-.2,1.2),mS,25.6,ym0,17.6);
  for(let i=0;i<7;i++)mTeil(grp,rundBox(2,IH-.2,1.4,.25,CM,1,true),mE,11.9+i*4.57,ym0,18.9);
+ }else for(const y of [40,77,114,151])mTeil(grp,new THREE.BoxGeometry(30.6,1.6,33),mE,25.6,y,-2);
 }
 // Küchenfront im Stil der alten Küche: Korpus, Rahmenfront(en) mit erhabenem Feld und Bügelgriff
 function mKFront(grp,B,T,H,art){
  const mK=mFarbe("#cfd8c2"),mF=mFarbe("#dde5d1"),mR=mFarbe("#e6ecdc"),mG=mFarbe("#b9bcc0"),z=T/2;
  const sockel=(art==="unten"||art==="spuel"||art==="hoch")?10:0;
  if(sockel)mTeil(grp,new THREE.BoxGeometry(B,sockel,T-6),mFarbe("#c2cbb5"),0,sockel/2,-3);
+ if(moebelOffen){const bo=art==="hoch"?[34,58,82,106,130,154,178]:art==="haenge"?[24,48]:art==="spuel"?[30,52]:[40,H-15];
+  mHohl(grp,-B/2,B,sockel,H-sockel,T-2,-1,mK,mFarbe("#f3f5f0"),bo,0);return;}
  mTeil(grp,new THREE.BoxGeometry(B,H-sockel,T-2),mK,0,sockel+(H-sockel)/2,-1);
  const tuer=(y0,y1,griffOben)=>{const h=y1-y0-.6,ym=(y0+y1)/2;mTeil(grp,new THREE.BoxGeometry(B-.6,h,1.8),mF,0,ym,z-.9);
   if(art!=="spuel"||y1<H-15)mTeil(grp,new THREE.BoxGeometry(B-10,h-12,.8),mR,0,ym,z+.4);
@@ -1270,10 +1286,14 @@ const MODELLE={
   mTeil(grp,new THREE.BoxGeometry(119,38.2,1),mI,0,21.7,-19.2);
   mTeil(grp,new THREE.BoxGeometry(1.8,38.2,37),mE,18.5,21.7,-.2);
   mTeil(grp,new THREE.BoxGeometry(77,1.8,36),mI,-20.9,22.5,-.8);
+  if(!moebelOffen){
   mTeil(grp,rundBox(76.4,18.6,1.8,.2,CM,1),mE,-20.9,12.3,18.1);
   const kn=mTeil(grp,new THREE.SphereGeometry(1.4,12,8),mS,-20.9,12.3,19.5);kn.scale.z=.7;
   mTeil(grp,new THREE.BoxGeometry(39.6,37.6,1.2),mS,39.4,21.7,17.6);
   for(let i=0;i<9;i++)mTeil(grp,rundBox(2,37.6,1.4,.25,CM,1,true),mE,21.6+i*4.45,21.7,18.9);
+  }else{
+   mTeil(grp,new THREE.BoxGeometry(39,1.6,34),mI,39.4,21.5,-1);
+  }
  }},
  // Fernseher nach Maßen: 124 cm breit, 72 cm hoch, 5 cm dick, steht 3,5 cm hoch auf Füßen (24 cm tief: 8 cm vor und rund 10 cm hinter dem Gerät).
  // Form und Lage der Füße angenommen. Vorne (+z) ist die Bildseite.
@@ -1385,11 +1405,15 @@ const MODELLE={
   const CM=90,eiche=f=>mMat(MTX.artisan,"#c6a06c",f),mE=eiche(1),mI=eiche(.8),mS=mFarbe("#1b1b1d");
   mSchatten(grp,128.5,30);
   // Schrank links: x -64,25 bis -14,25
+  if(!moebelOffen){
   mTeil(grp,rundBox(50,195,28.2,.3,CM,1,true),mE,-39.25,97.5,-.9);
   for(let i=0;i<2;i++){mTeil(grp,rundBox(47,27.6,1.8,.2,CM,1),mE,-39.25,17.6+i*28.4,14.1);const k=mTeil(grp,new THREE.SphereGeometry(1.3,12,8),mS,-39.25,17.6+i*28.4,15.5);k.scale.z=.7;}
   mTeil(grp,rundBox(47,131,1.8,.2,CM,1,true),mE,-39.25,127.5,14.1);
   mTeil(grp,new THREE.PlaneGeometry(34,127),new THREE.MeshBasicMaterial({color:0xc4ced2}),-45.2,127.5,15.05);
   const kn=mTeil(grp,new THREE.SphereGeometry(1.3,12,8),mS,-21.5,120,15.5);kn.scale.z=.7;
+  }else{
+   mHohl(grp,-64.25,50,0,195,28.2,-.9,mE,mI,[61,170],160,"aus");
+  }
   // Schuhregal mit Sitzpolster rechts: x -14,25 bis 64,25, auf kleinen Füßen
   for(const x of [-10,60])mTeil(grp,new THREE.BoxGeometry(3,2,3),mS,x,1,8);
   for(const y of [2.9,50.1])mTeil(grp,rundBox(78.5,1.8,30,.2,CM,1),mE,25,y,0);
@@ -1620,7 +1644,7 @@ const MODELLE={
   const mS=mFarbe("#18191c"),mT=mFarbe("#1d1e21"),mSo=mFarbe("#111214"),mL=mMat(MTX.artisan,"#b98a55",.95);
   mSchatten(grp,150,55);
   mTeil(grp,new THREE.BoxGeometry(146,10,49),mSo,0,5,-1);
-  mTeil(grp,new THREE.BoxGeometry(150,188.5,51),mS,0,104.25,-2);
+  if(!moebelOffen)mTeil(grp,new THREE.BoxGeometry(150,188.5,51),mS,0,104.25,-2);
   // Geöffnet: beide Schiebetüren weggelassen, Einteilung nach dem Produktfoto „geöffnet“: links Fächer, rechts Boden mit Kleiderstange.
   if(!moebelOffen){
    mTeil(grp,rundBox(76,184,1.8,.2,90,1,true),mT,-37,104.25,26.6);
@@ -1628,12 +1652,12 @@ const MODELLE={
    mTeil(grp,rundBox(76,184,1.8,.2,90,1,true),mT,37,104.25,24.6);
    mTeil(grp,new THREE.PlaneGeometry(33,180),new THREE.MeshBasicMaterial({color:0xc4ced2}),18.5,104.25,25.55);
   }else{
-   const mB=new THREE.MeshBasicMaterial({color:0x3b3d42}),mR=new THREE.MeshBasicMaterial({color:0x0c0d0f});
-   mTeil(grp,new THREE.PlaneGeometry(146,184),mR,0,104.25,23.7);
-   mTeil(grp,new THREE.BoxGeometry(1.8,184,.6),mB,0,104.25,24);
-   for(const [x,y] of [[-37,166],[-37,122],[-37,78],[37,166]]){mTeil(grp,new THREE.BoxGeometry(72,1.8,.6),mB,x,y,24);mTeil(grp,new THREE.PlaneGeometry(72,6),new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.3,depthWrite:false}),x,y-3.9,23.85);}
-   const ks=mTeil(grp,new THREE.CylinderGeometry(1.1,1.1,70,10),mFarbe("#c9ccd1"),37,158,24.6);ks.rotation.z=Math.PI/2;
-   for(let i=0;i<5;i++)mTeil(grp,new THREE.BoxGeometry(.6,11,.6),mFarbe("#8d9096"),14+i*11,152,24.6);
+   const mB=mFarbe("#34363b");
+   mHohl(grp,-75,150,10,188.5,51,-2,mS,mFarbe("#222326"),[],0);
+   mTeil(grp,new THREE.BoxGeometry(1.8,184.9,48),mS,0,104.25,-2.5);
+   for(const [x,y] of [[-37.5,166],[-37.5,122],[-37.5,78],[37.5,166]])mTeil(grp,new THREE.BoxGeometry(71.4,1.8,47),mB,x,y,-3);
+   const ks=mTeil(grp,new THREE.CylinderGeometry(1.1,1.1,71.4,10),mFarbe("#c9ccd1"),37.5,158,-2);ks.rotation.z=Math.PI/2;
+   for(let i=0;i<5;i++)mTeil(grp,new THREE.BoxGeometry(.6,11,34),mFarbe("#8d9096"),14+i*11,152,-2);
   }
  }},
  // Schwebetürenschrank MILAN 120, schwarz, zwei Spiegeltüren, 120 x 215 x 64 cm.
@@ -1677,22 +1701,23 @@ const OFFEN={
  "k-unter-30":[{a:"tuer",x0:-30,b:60,y0:10,y1:70,sch:"l",f:"#dde5d1",bo:[40],i:"#cdd3c6",bf:"#f6f8f2"},{a:"schub",x0:-30,b:60,y0:70,y1:85,L:40,f:"#dde5d1",i:"#cdd3c6"}],
  "k-eck":[{a:"tuer",x0:-30,b:60,y0:10,y1:70,sch:"l",f:"#dde5d1",bo:[40],i:"#cdd3c6",bf:"#f6f8f2"},{a:"schub",x0:-30,b:60,y0:70,y1:85,L:40,f:"#dde5d1",i:"#cdd3c6"}],
  "k-unter-ende":[{a:"tuer",x0:-30,b:60,y0:10,y1:70,sch:"r",f:"#dde5d1",bo:[40],i:"#cdd3c6",bf:"#f6f8f2"},{a:"schub",x0:-30,b:60,y0:70,y1:85,L:40,f:"#dde5d1",i:"#cdd3c6"}],
- "k-spuele":[{a:"tuer",x0:-30,b:60,y0:10,y1:73,sch:"l",f:"#dde5d1",i:"#cdd3c6"}],
- "k-spuelmaschine":[{a:"klappe",x0:-30,b:60,y0:10,y1:73,f:"#dde5d1",i:"#b9bec4",bf:"#e4e7ea",bo:[30,52]}],
+ "k-spuele":[{a:"tuer",x0:-30,b:60,y0:10,y1:70,sch:"l",f:"#dde5d1"},{a:"fest",x0:-30,b:60,y0:70,y1:85,f:"#dde5d1"}],
+ "k-spuelmaschine":[{a:"klappe",x0:-30,b:60,y0:10,y1:73,f:"#dde5d1"},{a:"fest",x0:-30,b:60,y0:74,y1:85,f:"#3d4146"}],
  "k-h-links":[{a:"tuer",x0:-30,b:60,y0:0,y1:72,sch:"l",f:"#dde5d1",bo:[24,48],i:"#cdd3c6",bf:"#f6f8f2"}],
  "k-h-1":[{a:"tuer",x0:-30,b:60,y0:0,y1:72,sch:"l",f:"#dde5d1",bo:[24,48],i:"#cdd3c6",bf:"#f6f8f2"}],
  "k-h-2":[{a:"tuer",x0:-30,b:60,y0:0,y1:72,sch:"r",f:"#dde5d1",bo:[24,48],i:"#cdd3c6",bf:"#f6f8f2"}]
 };
 function baueOffen(det,d,mod,liste){
- const zf=mod.t/2,sy=d.hoehe/mod.h,boden=-d.boden/sy+1.6;
+ const zf=mod.t/2,sy=d.hoehe/mod.h,boden=-d.boden/sy+1.6,hohl=d.modell!=="waschmaschine-60";
  const mLoch=new THREE.MeshBasicMaterial({color:0x17181a}),mOr=()=>new THREE.MeshBasicMaterial({color:0xf0a01e,transparent:true,opacity:.36,side:THREE.DoubleSide,depthWrite:false});
  const flach=(pts,y)=>{const pos=[],idx=[];pts.forEach(q=>pos.push(q[0],y,q[1]));for(let i=1;i<pts.length-1;i++)idx.push(0,i,i+1);const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);const m=new THREE.Mesh(g,mOr());m.renderOrder=3;det.add(m);};
  for(const o of liste){
   const h=o.y1-o.y0,ym=(o.y0+o.y1)/2,xm=o.x0+o.b/2,yF=d.boden>20?o.y0-.5:boden;
   const mF=o.glas?new THREE.MeshBasicMaterial({color:0xdfeaf0,transparent:true,opacity:.3,depthWrite:false}):mFarbe(o.f);
-  mTeil(det,new THREE.PlaneGeometry(o.b-.8,h-.8),o.i?new THREE.MeshBasicMaterial({color:o.i}):mLoch,xm,ym,zf+1);
-  for(const y of (o.bo||[])){mTeil(det,new THREE.BoxGeometry(o.b-1.6,1.7,.5),new THREE.MeshBasicMaterial({color:o.bf||"#3a3b3f"}),xm,y,zf+1.3);mTeil(det,new THREE.PlaneGeometry(o.b-1.6,5),new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.16,depthWrite:false}),xm,y-3.3,zf+1.15);}
-  if(o.st){const ks=mTeil(det,new THREE.CylinderGeometry(.9,.9,o.b*.55,10),mFarbe("#c9ccd1"),xm,o.st,zf+1.6);ks.rotation.z=Math.PI/2;for(let i=0;i<4;i++)mTeil(det,new THREE.BoxGeometry(.5,9,.5),mFarbe("#8d9096"),xm-o.b*.2+i*o.b*.13,o.st-5,zf+1.6);}
+  if(o.a==="fest"){mTeil(det,new THREE.BoxGeometry(o.b-.6,h-.6,1.8),mF,xm,ym,zf-.9);continue;}
+  if(!hohl)mTeil(det,new THREE.PlaneGeometry(o.b-.8,h-.8),o.i?new THREE.MeshBasicMaterial({color:o.i}):mLoch,xm,ym,zf+1);
+  if(!hohl)for(const y of (o.bo||[])){mTeil(det,new THREE.BoxGeometry(o.b-1.6,1.7,.5),new THREE.MeshBasicMaterial({color:o.bf||"#3a3b3f"}),xm,y,zf+1.3);mTeil(det,new THREE.PlaneGeometry(o.b-1.6,5),new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.16,depthWrite:false}),xm,y-3.3,zf+1.15);}
+  if(o.st&&!hohl){const ks=mTeil(det,new THREE.CylinderGeometry(.9,.9,o.b*.55,10),mFarbe("#c9ccd1"),xm,o.st,zf+1.6);ks.rotation.z=Math.PI/2;for(let i=0;i<4;i++)mTeil(det,new THREE.BoxGeometry(.5,9,.5),mFarbe("#8d9096"),xm-o.b*.2+i*o.b*.13,o.st-5,zf+1.6);}
   if(o.a==="tuer"){
    const xh=o.sch==="l"?o.x0:o.x0+o.b,sg=o.sch==="l"?1:-1;
    mTeil(det,new THREE.BoxGeometry(1.8,h,o.b),mF,xh-sg*.9,ym,zf+o.b/2).renderOrder=o.glas?3:0;
