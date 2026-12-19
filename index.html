@@ -36,6 +36,15 @@ button{font:inherit;color:inherit}
 a.knopf{display:flex;align-items:center;justify-content:center;text-decoration:none;color:inherit;box-sizing:border-box;text-align:center}
 .mreihe{border-top:1px solid var(--rand);padding:8px 0;display:flex;flex-direction:column;gap:4px}
 .mname{all:unset;font-weight:700;cursor:pointer;padding:4px 0}
+#dbox label.wkr{border-top:1px solid var(--rand);padding:8px 0;display:flex;flex-direction:row;gap:10px;align-items:flex-start;cursor:pointer;font-weight:400}
+#dbox label.wkr input{width:24px;height:24px;min-height:0;flex:0 0 24px;margin:2px 0 0;padding:0}
+.wkr .wkt{flex:1 1 auto;min-width:0}
+.wkr .wkp{flex:0 0 auto;font-weight:700;white-space:nowrap}
+.wkk{font-weight:700;margin-top:10px}
+.wksum{position:sticky;bottom:-12px;background:var(--grund);border-top:2px solid var(--rand);padding:8px 0 4px;display:flex;flex-direction:column;gap:6px}
+.wksum .wkz{display:flex;justify-content:space-between;font-weight:700;font-size:17px}
+.wkshop{border:1px solid var(--rand);border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:6px}
+.wkshop h3{margin:0;font-size:16px;display:flex;justify-content:space-between;gap:8px}
 .preis{font-weight:600}
 .knopf[disabled]{opacity:.45}
 .titel{font-weight:700;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -370,9 +379,9 @@ for(const r of [
   notiz:"Dolle Wandboard Big Boy, Eiche, 115 x 25 x 5 cm, unsichtbare Halterung dabei, trägt 30 kg. Bei Bauhaus bestellbar (Stand 19.12.2026). Ob Massivholz oder Dekor, steht nicht auf der Seite."},
  {id:"wandbrett-2",name:"Wandbrett Eiche 115 (Dolle Big Boy)",breite:115,tiefe:25,hoehe:5,boden:136,x:571.5,preis:"33,80 €",z:298.7,drehung:90,farbe:"#c6a06c",gruppe:"g-bretter",modell:"wandbrett-eiche-120",link:"https://www.bauhaus.info/wandboards/dolle-wandboard-big-boy/p/22873215",
   notiz:"Dolle Wandboard Big Boy, Eiche, 115 x 25 x 5 cm, unsichtbare Halterung dabei, trägt 30 kg. Bei Bauhaus bestellbar (Stand 19.12.2026). Ob Massivholz oder Dekor, steht nicht auf der Seite."},
- {id:"kallax-bett",name:"KALLAX liegend schwarzbraun am Bettende",breite:147,tiefe:39,hoehe:77,boden:0,x:231.5,z:76.65,drehung:270,farbe:"#2a2421",modell:"kallax-liegend",preis:"74,99 €",link:"https://www.ikea.com/de/en/p/kallax-shelving-unit-black-brown-20275885",
+ {id:"kallax-bett",name:"KALLAX liegend schwarzbraun am Bettende",breite:147,tiefe:39,hoehe:77,boden:0,x:231.5,z:76.65,drehung:270,farbe:"#2a2421",modell:"kallax-liegend",preis:"59,99 €",link:"https://www.ikea.com/de/en/p/kallax-shelving-unit-black-brown-20275885",
   notiz:"IKEA KALLAX 77 x 147, liegend als Sideboard, 8 Fächer, steht flach auf dem Boden. Fächer später mit Türen, Schubladen oder Boxen füllen, offene Fächer für Figuren. Preis ohne Einsätze (Stand 19.12.2026)."},
- {id:"flur-schrank",name:"Schwebetürenschrank 150 schwarz mit Lamellen",breite:150,tiefe:55,hoehe:198.5,boden:0,x:378.5,z:-95,drehung:90,farbe:"#18191c",modell:"schrank-lamellen-150",preis:"412,43 €",link:"https://www.moebel-kraft.de/artikel/40133296",
+ {id:"flur-schrank",name:"Schwebetürenschrank 150 schwarz mit Lamellen",breite:150,tiefe:55,hoehe:198.5,boden:0,x:378.5,z:-95,drehung:90,farbe:"#18191c",modell:"schrank-lamellen-150",preis:"705,00 €",link:"https://www.moebel-kraft.de/artikel/40133296",
   notiz:"Möbel Kraft Schwebetürenschrank 150 x 198,5 x 55 cm, Schwarz, eine Tür mit Lamellen in Asteiche, eine mit Spiegel, Sockel 10 cm (Stand 19.12.2026). Steht am Pfeiler, bis zur Wand zum Wohnzimmer bleiben etwa 10 cm. Der Lichtschalter sitzt in diesem Spalt (Lage geschätzt, bitte nachmessen)."},
  {id:"flur-garderobe",name:"Garderoben-Set CALLAO",breite:128.5,tiefe:30,hoehe:195,boden:0,x:243.5,z:-173,drehung:270,farbe:"#c6a06c",modell:"garderobe-callao",preis:"392,99 €",link:"https://www.lomado.de/Garderoben-Set-modern-inkl-Sitzpolster-Eiche-mit-schwarz-CALLAO-161",
   notiz:"Lomado Garderoben-Set CALLAO-161, 128,5 x 195 x 30 cm, mittig an der linken Flurwand (Stand 19.12.2026)."},
@@ -2235,7 +2244,7 @@ function baueDock(){
  if(sel&&sel.ids.some(i=>S.moebel[i])){panelAuswahl(d);return;}
 d.className="lauf";
  d.appendChild(el("div","klein",modus==="3d"?"Mit einem Finger drehen, mit zwei Fingern größer und kleiner machen.":"Mit einem Finger schieben, mit zwei Fingern größer und kleiner machen."));
- d.appendChild(zeile(knopf("Maßband",()=>{if(modus!=="oben")setzeModus("oben");messen={a:null,b:null};baueDock();fordereAn();}),knopf("Möbel",moebelListe),knopf("Mehr …",mehrDialog)));
+ d.appendChild(zeile(knopf("Maßband",()=>{if(modus!=="oben")setzeModus("oben");messen={a:null,b:null};baueDock();fordereAn();}),knopf("Möbel",moebelListe),knopf("Korb",warenkorb),knopf("Mehr …",mehrDialog)));
 }
 function warnTexte(){
  const r=[];if(!sel)return r;
@@ -2411,6 +2420,107 @@ function moebelListe(){
   }
   if(n)b.appendChild(el("div","klein preis","Summe der "+n+" Möbel mit Preis: "+summe.toFixed(2).replace(".",",")+" €"));
   b.appendChild(zeile(knopf("Schließen",schliesseDialog,"haupt")));
+ });
+}
+// ---- Warenkorb: Preisliste zum Auswählen, Summe, Bestellübersicht je Shop (Stand der Preise: 20.12.2026) ----
+const WK_STAND="20.12.2026";
+const WK_SHOPS={
+ lomado:{name:"Lomado",versandText:"Versand frei, Lieferung bis in die Wohnung"},
+ otto:{name:"OTTO",versandText:"Versand kommt dazu, der Betrag steht dort erst im Warenkorb"},
+ kraft:{name:"Möbel Kraft",versand:59.99,versandText:"Spedition 59,99 € pro Bestellung"},
+ masseno:{name:"Masseno",versandText:"Versand frei"},
+ ikea:{name:"IKEA",versandText:"Lieferkosten kommen dazu, der Betrag steht dort erst im Warenkorb"},
+ bauhaus:{name:"Bauhaus",versandText:"Versand steht dort erst im Warenkorb"},
+ beco:{name:"Beco Matratzen",versandText:"Versand frei"},
+ kaufland:{name:"Kaufland",versand:4.9,versandText:"Versand 4,90 €"},
+ elektro:{name:"Elektronikhandel",versandText:"meist versandkostenfrei"},
+ offen:{name:"Noch aussuchen",versandText:""}
+};
+const WK_LISTE=[
+ {k:"Wichtige Möbel"},
+ {id:"bett",name:"Bett CALLAO 140 × 200",preis:517.23,shop:"lomado",liefer:"19–21 Tage",link:"https://www.lomado.de/Bettgestell-140x200-cm-Eiche-Kopfteil-gepolstert-schwarz-CALLAO-161",an:true},
+ {id:"sofa",name:"Sofa Sofnet Wood, schwarz",preis:439,shop:"otto",liefer:"ca. 4 Wochen, bis Bordsteinkante",link:"https://www.otto.de/p/sofnet-schlafsofa-wood-mit-schlaffunktion-und-bettkasten-bettsofa-mit-holzfuesse-und-wellenfeder-S0B7T0PO/?variationId=S0B7T0PO9HY7",an:true},
+ {id:"vitrine",name:"Vitrine CALLAO",preis:353.08,shop:"lomado",liefer:"19–21 Tage",link:"https://www.lomado.de/Vitrine-Eiche-mit-schwarz-CALLAO-161",an:true},
+ {id:"lowboard",name:"TV-Lowboard CALLAO 124",preis:202.34,shop:"lomado",liefer:"19–21 Tage",link:"https://www.lomado.de/TV-Lowboard-124-cm-breit-Eiche-mit-schwarz-CALLAO-161",an:true},
+ {id:"garderobe",name:"Garderoben-Set CALLAO",preis:392.99,shop:"lomado",liefer:"19–21 Tage",link:"https://www.lomado.de/Garderoben-Set-modern-inkl-Sitzpolster-Eiche-mit-schwarz-CALLAO-161",an:true},
+ {id:"schrank-kraft",name:"Flurschrank Möbel Kraft 150, schwarz mit Lamellen",preis:705,shop:"kraft",liefer:"steht nicht auf der Seite, Termin per Anruf",link:"https://www.moebel-kraft.de/artikel/40133296",hinweis:"Ohne Kraft-Karte. Mit Karte 412,43 €. Steht so in der 3D-Ansicht."},
+ {id:"schrank-nata",name:"Flurschrank Masseno NATA 150, schwarz mit Eiche (Alternative)",preis:493.05,shop:"masseno",liefer:"26–28 Werktage",link:"https://masseno.de/schiebeturenschranke/42232-schrank-nata-schwarz-150-5901783546561.html",hinweis:"150 × 205 × 58 cm, 3 Schiebetüren, Spiegel, 4 Schubladen. 3 cm tiefer als der in der 3D-Ansicht."},
+ {k:"Fürs Bett"},
+ {id:"lattenrost",name:"Lattenrost 140 × 200, starr (Beco Royal Duo NV)",preis:95,shop:"beco",liefer:"nicht angegeben",link:"https://beco-matratzen.de/kategorie/lattenroste/nicht-verstellbar/lattenrost-140-x-200-cm-nicht-verstellbar/",hinweis:"Ab-Preis. Erst kaufen, wenn klar ist, dass er ins Bett passt."},
+ {id:"matratze",name:"Matratze 140 × 200",preis:null,shop:"offen",hinweis:"Noch aussuchen."},
+ {k:"Kann später"},
+ {id:"couchtisch",name:"Couchtisch TREND WERK Lift, Eiche Artisan",preis:110,shop:"otto",liefer:"wenige Tage",link:"https://www.otto.de/p/trend-werk-couchtisch-lift-sofatisch-mit-metallfuessen-und-stauraum-92-50-cm-45-65-cm-hoehenverstellbar-verstecktem-fach-offener-ablage-S08KG05P/?variationId=SJNUWNU3FB4X"},
+ {id:"kallax",name:"KALLAX 77 × 147, schwarzbraun",preis:59.99,shop:"ikea",liefer:"nicht angegeben",link:"https://www.ikea.com/de/de/p/kallax-regal-schwarzbraun-20275885/"},
+ {id:"bretter",name:"2 Wandbretter Dolle Big Boy, Eiche 115",preis:67.6,shop:"bauhaus",liefer:"2–5 Arbeitstage",link:"https://www.bauhaus.info/wandboards/dolle-wandboard-big-boy/p/22873215"},
+ {id:"rollos",name:"4 Verdunkelungsrollos, blau",preis:215.6,shop:"kaufland",liefer:"1–2 Wochen",link:"https://www.kaufland.de/product/433192218/",hinweis:"Preis für 120 × 150. Erst nach dem Messen am 16.01. bestellen."},
+ {id:"laeufer",name:"Läufer blau hinter dem Sofa",preis:64.99,shop:"otto",liefer:"nicht geprüft",link:"https://www.otto.de/p/laeufer-sky-rechteckig-hoehe-11-mm-kurzflor-vintage-look-flur-diele-S05BX094/",hinweis:"Ab-Preis, nur ein Beispiel."},
+ {k:"Bad und Haushalt"},
+ {id:"waschmaschine",name:"Waschmaschine",preis:null,shop:"offen",hinweis:"Noch aussuchen."},
+ {id:"badregal",name:"Überbauregal VCM Tubas, schwarz",preis:29.99,shop:"bauhaus",liefer:"3–4 Arbeitstage",link:"https://www.bauhaus.info/waschmaschinenregale/vcm-waschmaschinenregal-tubas/p/29875461"},
+ {id:"waeschestaender",name:"Wäscheständer Leifheit Pegasus 150 Solid Slim",preis:36.09,shop:"otto",liefer:"4–5 Werktage"},
+ {id:"robby",name:"Robby: MOVA E40 Ultra",preis:329,shop:"elektro",liefer:"1–3 Werktage",link:"https://www.guenstiger.de/Produkt/Mova/E40_Ultra.html"}
+];
+const wkEuro=v=>v.toFixed(2).replace(".",",").replace(/\B(?=(\d{3})+(?!\d))/g,".")+" €";
+let wkWahl=null;
+function wkLade(){
+ if(wkWahl)return wkWahl;
+ wkWahl={};for(const a of WK_LISTE)if(a.id)wkWahl[a.id]=!!a.an;
+ try{const r=JSON.parse(localStorage.getItem("wohnung-warenkorb")||"null");if(r&&typeof r==="object")for(const a of WK_LISTE)if(a.id&&typeof r[a.id]==="boolean")wkWahl[a.id]=r[a.id];}catch(e){}
+ return wkWahl;
+}
+function wkMerke(){try{localStorage.setItem("wohnung-warenkorb",JSON.stringify(wkWahl));}catch(e){}}
+function wkGewaehlt(){const w=wkLade();return WK_LISTE.filter(a=>a.id&&w[a.id]&&a.preis!==null);}
+function wkRechne(){
+ const g=wkGewaehlt();let summe=0,versand=0;const shops=[];
+ for(const a of g){summe+=a.preis;if(!shops.includes(a.shop))shops.push(a.shop);}
+ for(const k of shops)versand+=WK_SHOPS[k].versand||0;
+ return {g,summe,versand,shops};
+}
+function warenkorb(){
+ zeigeDialog("Warenkorb",b=>{
+  const w=wkLade();
+  b.appendChild(el("div","klein","Hake an, was du jetzt kaufen willst. Die Summe unten rechnet mit. Preise vom "+WK_STAND+"."));
+  const sumAnz=el("span",""),sumWert=el("span",""),sumKlein=el("div","klein");
+  const neu=()=>{const r=wkRechne();sumAnz.textContent=r.g.length+(r.g.length===1?" Sache":" Sachen");sumWert.textContent=wkEuro(r.summe+r.versand);
+   sumKlein.textContent=r.versand?"Darin "+wkEuro(r.versand)+" fester Versand.":"";};
+  for(const a of WK_LISTE){
+   if(a.k){b.appendChild(el("div","wkk",a.k));continue;}
+   const r=el("label","wkr"),c=el("input");c.type="checkbox";c.checked=!!w[a.id];
+   if(a.preis===null){c.disabled=true;c.checked=false;}
+   c.addEventListener("change",()=>{w[a.id]=c.checked;wkMerke();neu();});
+   const t=el("div","wkt");t.appendChild(el("div","",a.name));
+   if(a.hinweis)t.appendChild(el("div","klein",a.hinweis));
+   r.appendChild(c);r.appendChild(t);r.appendChild(el("div","wkp",a.preis===null?"Preis offen":wkEuro(a.preis)));
+   b.appendChild(r);
+  }
+  const f=el("div","wksum"),z=el("div","wkz");z.appendChild(sumAnz);z.appendChild(sumWert);f.appendChild(z);f.appendChild(sumKlein);
+  f.appendChild(zeile(knopf("Schließen",schliesseDialog),knopf("Kaufen",wkKasse,"haupt")));
+  b.appendChild(f);neu();
+ });
+}
+function wkKasse(){
+ const r=wkRechne();
+ zeigeDialog("Bestellübersicht",b=>{
+  if(!r.g.length){b.appendChild(el("div","klein","Im Warenkorb liegt noch nichts."));b.appendChild(zeile(knopf("Zurück",warenkorb,"haupt")));return;}
+  b.appendChild(el("div","klein","Gebündelt nach Shop. Hier wird nichts bestellt: Der Knopf öffnet nur die Seite im Shop. Preise vom "+WK_STAND+"."));
+  for(const k of r.shops){
+   const sh=WK_SHOPS[k],teile=r.g.filter(a=>a.shop===k);let zw=0;teile.forEach(a=>zw+=a.preis);
+   const box=el("div","wkshop"),h=el("h3","");h.appendChild(el("span","",sh.name));h.appendChild(el("span","",wkEuro(zw+(sh.versand||0))));box.appendChild(h);
+   for(const a of teile){
+    const m=el("div","mreihe");m.appendChild(el("div","preis",a.name+" · "+wkEuro(a.preis)));
+    m.appendChild(el("div","klein","Lieferzeit: "+(a.liefer||"nicht angegeben")));
+    if(a.hinweis)m.appendChild(el("div","klein",a.hinweis));
+    if(a.link)m.appendChild(shopKnopf(a.link));
+    box.appendChild(m);
+   }
+   if(sh.versandText)box.appendChild(el("div","klein",sh.versandText));
+   b.appendChild(box);
+  }
+  const f=el("div","wksum"),z=el("div","wkz");z.appendChild(el("span","","Gesamt"));z.appendChild(el("span","",wkEuro(r.summe+r.versand)));f.appendChild(z);
+  const offen=r.shops.filter(k=>!WK_SHOPS[k].versand&&/kommt dazu|erst im Warenkorb/.test(WK_SHOPS[k].versandText)).map(k=>WK_SHOPS[k].name);
+  f.appendChild(el("div","klein",(r.versand?"Darin "+wkEuro(r.versand)+" fester Versand. ":"")+(offen.length?"Dazu kommt noch der Versand bei "+offen.join(", ")+".":"")));
+  f.appendChild(zeile(knopf("Zurück",warenkorb),knopf("Schließen",schliesseDialog,"haupt")));
+  b.appendChild(f);
  });
 }
 function mehrDialog(){
