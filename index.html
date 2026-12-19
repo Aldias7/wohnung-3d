@@ -357,10 +357,10 @@ for(const r of [
   notiz:"Dolle Wandboard Big Boy, Eiche, 115 x 25 x 5 cm, unsichtbare Halterung dabei, trägt 30 kg. Bei Bauhaus bestellbar (Stand 19.12.2026). Ob Massivholz oder Dekor, steht nicht auf der Seite."},
  {id:"wandbrett-2",name:"Wandbrett Eiche 115 (Dolle Big Boy)",breite:115,tiefe:25,hoehe:5,boden:136,x:571.5,preis:"33,80 €",z:298.7,drehung:90,farbe:"#c6a06c",gruppe:"g-bretter",modell:"wandbrett-eiche-120",link:"https://www.bauhaus.info/wandboards/dolle-wandboard-big-boy/p/22873215",
   notiz:"Dolle Wandboard Big Boy, Eiche, 115 x 25 x 5 cm, unsichtbare Halterung dabei, trägt 30 kg. Bei Bauhaus bestellbar (Stand 19.12.2026). Ob Massivholz oder Dekor, steht nicht auf der Seite."},
- {id:"sideboard-bett",name:"Sideboard CALLAO 142 am Bettende",breite:142.1,tiefe:40.6,hoehe:85.4,boden:0,x:232.3,z:76.65,drehung:270,farbe:"#c6a06c",modell:"sideboard-callao-142",preis:"335,53 €",link:"https://www.lomado.de/Sideboard-142-cm-breit-Eiche-mit-schwarz-CALLAO-161",
-  notiz:"Lomado Sideboard CALLAO-161, 142,1 x 85,4 x 40,6 cm, am Fußende des Betts (Stand 19.12.2026)."},
- {id:"flur-schrank",name:"Schiebetürenschrank 140 schwarz (Vorschlag)",breite:140,tiefe:45,hoehe:242,boden:0,x:383,z:-99.5,drehung:90,farbe:"#1d1e21",modell:"schrank-schiebe-140",preis:"625,00 €",link:"https://de.which.one/p/B0CVQYL2XP",
-  notiz:"Vorschlag: Meble Slupia ZUZA 2, 140 x 242 x 45 cm, in Schwarz, zwei Spiegel-Schiebetüren. Link und Preis gelten für Eiche Artisan; ob es 140 cm in Schwarz gibt, noch prüfen (Stand 19.12.2026)."},
+ {id:"kallax-bett",name:"KALLAX liegend schwarzbraun am Bettende",breite:147,tiefe:39,hoehe:77,boden:0,x:231.5,z:76.65,drehung:270,farbe:"#2a2421",modell:"kallax-liegend",preis:"74,99 €",link:"https://www.ikea.com/de/en/p/kallax-shelving-unit-black-brown-20275885",
+  notiz:"IKEA KALLAX 77 x 147, liegend als Sideboard, 8 Fächer, steht flach auf dem Boden. Fächer später mit Türen, Schubladen oder Boxen füllen, offene Fächer für Figuren. Preis ohne Einsätze (Stand 19.12.2026)."},
+ {id:"flur-schrank",name:"Schwebetürenschrank MILAN 150 schwarz",breite:150,tiefe:64,hoehe:215,boden:0,x:374,z:-95,drehung:90,farbe:"#18191c",modell:"schrank-milan-150",preis:"355,99 €",
+  notiz:"MILAN 150 cm, Schwarz/Schwarz, zwei Spiegeltüren (gesehen bei Kaufland, Händler Hitmoebel24). Höhe und Tiefe wie bei den anderen MILAN-Breiten angenommen (215 x 64). 64 cm tief, im Flur bleiben dann etwa 84 cm zur Garderobe (Stand 19.12.2026)."},
  {id:"flur-garderobe",name:"Garderoben-Set CALLAO",breite:128.5,tiefe:30,hoehe:195,boden:0,x:243.5,z:-173,drehung:270,farbe:"#c6a06c",modell:"garderobe-callao",preis:"392,99 €",link:"https://www.lomado.de/Garderoben-Set-modern-inkl-Sitzpolster-Eiche-mit-schwarz-CALLAO-161",
   notiz:"Lomado Garderoben-Set CALLAO-161, 128,5 x 195 x 30 cm, mittig an der linken Flurwand (Stand 19.12.2026)."},
  {id:"bad-waschmaschine",name:"Waschmaschine (Idee)",breite:60,tiefe:60,hoehe:85,boden:0,x:183,z:-230,drehung:180,farbe:"#f2f2f0",gruppe:"g-wm",modell:"waschmaschine-60",
@@ -1554,6 +1554,24 @@ const MODELLE={
   for(const sx of [-1,1])for(const sz of [-1,1])mTeil(grp,new THREE.CylinderGeometry(1,1,150,8),mM,sx*29,75,sz*29);
   for(const y of [55,95,135])for(let i=0;i<7;i++)mTeil(grp,new THREE.CylinderGeometry(.35,.35,60,6),mL,0,y,-27+i*9).rotation.z=Math.PI/2;
   for(const y of [55,95,135])for(const sz of [-1,1])mTeil(grp,new THREE.BoxGeometry(60,1.4,1.4),mM,0,y,sz*29);
+ }},
+ // IKEA KALLAX liegend, 147 x 77 x 39 cm, schwarzbraun, 4 x 2 Fächer, steht flach auf dem Boden. Vorne (+z) offen.
+ "kallax-liegend":{b:147,t:39,h:77,bau(grp){
+  const mK=mFarbe("#2a2421"),mI=mFarbe("#1c1816");
+  mSchatten(grp,147,39);
+  mTeil(grp,new THREE.BoxGeometry(147,3.8,39),mK,0,1.9,0);mTeil(grp,new THREE.BoxGeometry(147,3.8,39),mK,0,75.1,0);
+  for(const x of [-71.6,71.6])mTeil(grp,new THREE.BoxGeometry(3.8,77,39),mK,x,38.5,0);
+  for(const x of [-34.6,0,34.6])mTeil(grp,new THREE.BoxGeometry(1.6,69.4,38.6),mK,x,38.5,0);
+  mTeil(grp,new THREE.BoxGeometry(139.4,1.6,38.6),mK,0,38.5,0);
+  mTeil(grp,new THREE.BoxGeometry(139.4,69.4,.6),mI,0,38.5,-19.2);
+ }},
+ // Schwebetürenschrank MILAN 150, schwarz, zwei Spiegeltüren, 150 x 215 x 64 cm (Höhe und Tiefe wie die anderen MILAN-Breiten).
+ "schrank-milan-150":{b:150,t:64,h:215,bau(grp){
+  const mS=mFarbe("#18191c"),mE=mFarbe("#1d1e21");
+  mSchatten(grp,150,64);
+  mTeil(grp,new THREE.BoxGeometry(150,215,60),mS,0,107.5,-2);
+  for(const [x,z] of [[-36.5,29.2],[36.5,31]]){mTeil(grp,rundBox(75,209,1.8,.2,90,1,true),mE,x,107.5,z);
+   mTeil(grp,new THREE.PlaneGeometry(71,203),new THREE.MeshBasicMaterial({color:0xc4ced2}),x,107.5,z+.95);}
  }}
 };
 function entferneMoebelMesh(e){
