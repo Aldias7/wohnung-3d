@@ -381,6 +381,14 @@ for(const r of [
   notiz:"Neben der Spüle, kurze Schläuche. 45 oder 60 cm breit, am 25. prüfen."},
  {id:"k-unter-ende",name:"Unterschrank (Maß offen)",breite:38,tiefe:60,hoehe:85,boden:0,x:199,z:-131.4,drehung:0,farbe:"#dfe6d3",modell:"k-unterschrank",gruppe:"g-kueche",
   notiz:"Geschlossener Unterschrank am Ende, unten kein offenes Regal. Maße angenommen."},
+ {id:"pl-fenster-1",name:"Plissee Fenster links (Idee)",breite:100,hoehe:75,boden:152,x:175,z:359.5,gruppe:"g-plissee",modell:"plissee",farbe:"#2c2e33",drehung:180,tiefe:2,link:"https://www.baur.de/p/AKLBB591615369",
+  notiz:"Klemm-Plissee zur Verdunkelung, ohne Bohren, auf den Fensterflügel geklemmt. Größe nach Messung bestellen."},
+ {id:"pl-fenster-2",name:"Plissee Fenster rechts (Idee)",breite:57,hoehe:75,boden:152,x:86,z:359.5,gruppe:"g-plissee",modell:"plissee",farbe:"#2c2e33",drehung:180,tiefe:2,link:"https://www.baur.de/p/AKLBB591615369",
+  notiz:"Klemm-Plissee zur Verdunkelung, ohne Bohren. Größe nach Messung bestellen."},
+ {id:"pl-tuer",name:"Plissee Balkontür (Idee)",breite:88,hoehe:110,boden:115,x:472,z:359.5,gruppe:"g-plissee",modell:"plissee",farbe:"#2c2e33",drehung:180,tiefe:2,link:"https://www.kaufland.de/product/315528502/",
+  notiz:"Klemm-Plissee zur Verdunkelung in Türhöhe, auf den Türflügel geklemmt. Größe nach Messung bestellen."},
+ {id:"pl-fest",name:"Plissee festes Glas (Idee)",breite:50,hoehe:110,boden:115,x:390.5,z:359.5,gruppe:"g-plissee",modell:"plissee",farbe:"#2c2e33",drehung:180,tiefe:2,link:"https://www.kaufland.de/product/315528502/",
+  notiz:"Festes Glasteil: nur wenn sich am Rahmen etwas klemmen lässt, sonst kleben oder Vorhang."},
  {id:"k-platte-hinten",name:"Arbeitsplatte hinten (neu, Holzoptik)",breite:218,tiefe:60,hoehe:3,boden:85,x:109,z:-131.4,drehung:0,farbe:"#c6a06c",modell:"k-platte-218",gruppe:"g-kueche",
   notiz:"Neue Arbeitsplatte in Holzoptik, auf Maß zugeschnitten, mit Ausschnitt fürs Becken."},
  {id:"k-platte-links",name:"Arbeitsplatte links (neu, Holzoptik)",breite:31.4,tiefe:60,hoehe:3,boden:85,x:30,z:-85.7,drehung:270,farbe:"#c6a06c",modell:"k-platte-31",gruppe:"g-kueche",
@@ -396,6 +404,7 @@ for(const r of [
  {id:"k-h-ende",name:"Offenes Hänge-Endregal (Maß offen)",breite:30,tiefe:35,hoehe:72,boden:145,x:175,z:-143.9,drehung:0,farbe:"#f1f2ee",modell:"k-ende-haenge",gruppe:"g-kueche",
   notiz:"Offenes Endstück oben (Foto 4). Hört vor der rechten Wand auf, Maße angenommen."}
 ])S.moebel[r.id]=saeubereMoebel(r,r.id);
+S.gruppen["g-plissee"]=saeubereGruppe({id:"g-plissee",name:"Plissees"},"g-plissee");
 S.gruppen["g-kueche"]=saeubereGruppe({id:"g-kueche",name:"Küche (Entwurf)"},"g-kueche");
 S.gruppen["g-wm"]=saeubereGruppe({id:"g-wm",name:"Waschmaschine mit Regal"},"g-wm");
 S.gruppen["g-bretter"]=saeubereGruppe({id:"g-bretter",name:"Wandbretter"},"g-bretter");
@@ -1100,6 +1109,7 @@ const MTX={
 MTX.stoffSchwarz=MTX.stoff("schwarz","#2a2b30","150,156,170");
 MTX.stoffWeiss=MTX.stoff("weiss","#ebe9e4","255,255,255");
 MTX.stoffBlau=MTX.stoff("blau","#27406f","150,176,226");
+MTX.plisseeTex=()=>{if(TX.plissee)return TX.plissee;const c=document.createElement("canvas");c.width=64;c.height=256;const g=c.getContext("2d");for(let y=0;y<256;y+=8){const v=g.createLinearGradient(0,y,0,y+8);v.addColorStop(0,"#4a4d54");v.addColorStop(.5,"#36383e");v.addColorStop(1,"#2a2c31");g.fillStyle=v;g.fillRect(0,y,64,8);}return TX.plissee=new THREE.CanvasTexture(c);};
 MTX.bildTV=MTX.bild("tv","#0c2a4a","#1f6f8f","#e59a5a");
 // frei gemalte Bilder für Bildschirme und die Mausunterlage
 MTX.leinwand=(name,mal)=>()=>{const n="bild_"+name;if(TX[n])return TX[n];const c=document.createElement("canvas");c.width=480;c.height=270;mal(c.getContext("2d"),480,270);return TX[n]=new THREE.CanvasTexture(c);};
@@ -1441,6 +1451,13 @@ const MODELLE={
   for(const y of [10,35,60]){const sh=new THREE.Shape();sh.moveTo(-17.2,-30);sh.lineTo(19,-30);sh.lineTo(19,0);sh.lineTo(-2,30);sh.lineTo(-17.2,30);sh.closePath();
    const g=new THREE.ExtrudeGeometry(sh,{depth:1.8,bevelEnabled:false});g.rotateX(Math.PI/2);g.translate(0,y+.9,0);grp.add(new THREE.Mesh(g,mK));}
   mTeil(grp,new THREE.BoxGeometry(36,10,40),mS,1,5,-10);
+ }},
+ // Klemm-Plissee zur Verdunkelung, anthrazit, mit Schienen oben und unten. Vorne (+z) zeigt in den Raum.
+ "plissee":{b:100,t:2,h:100,bau(grp){
+  const mS=mFarbe("#2c2e33");
+  mTeil(grp,new THREE.BoxGeometry(100,2.4,2),mS,0,98.8,0);mTeil(grp,new THREE.BoxGeometry(100,2,2),mS,0,1,0);
+  const mat=txAn()?new THREE.MeshLambertMaterial({map:MTX.plisseeTex()}):mFarbe("#3b3d42");
+  mTeil(grp,new THREE.BoxGeometry(99,95.6,.8),mat,0,50,0);
  }}
 };
 function entferneMoebelMesh(e){
