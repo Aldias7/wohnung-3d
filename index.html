@@ -389,6 +389,14 @@ for(const r of [
   notiz:"Verdunkelungsrollo mit Kassette und Seitenschienen auf dem Türflügel, geht beim Öffnen mit. Größe nach Messung."},
  {id:"pl-fest",name:"Rollo festes Glas (Idee)",breite:50,hoehe:215,boden:10,x:390.5,z:357.5,gruppe:"g-plissee",modell:"rollo-kassette",farbe:"#26282c",drehung:180,tiefe:5,link:"https://www.kaufland.de/product/433192218/",
   notiz:"Festes Glasteil: Kassette und Schienen werden auf den Rahmen geklebt. Größe nach Messung."},
+ {id:"deko-teppich",name:"Teppich blau (Idee)",breite:120,tiefe:160,hoehe:1,boden:0,x:480,z:180.5,drehung:0,farbe:"#2f4b7c",modell:"teppich-blau",gruppe:"g-deko",
+  notiz:"Farbidee: flacher blauer Teppich zwischen Sofa und Fernseher, etwa 120 x 160 cm, Kurzflor mit flacher Kante, damit der Saugroboter drüberfährt."},
+ {id:"deko-pflanze-1",name:"Pflanze groß (Idee)",breite:45,tiefe:45,hoehe:110,boden:0,x:558,z:332,drehung:0,farbe:"#3f7a3a",modell:"pflanze-gross",gruppe:"g-deko",
+  notiz:"Farbidee: große Zimmerpflanze in der Ecke neben der Balkontür."},
+ {id:"deko-pflanze-2",name:"Pflanze klein (Idee)",breite:20,tiefe:20,hoehe:25,boden:141.5,x:572,z:320,drehung:0,farbe:"#4b8a45",modell:"pflanze-klein",gruppe:"g-deko",
+  notiz:"Farbidee: kleine Pflanze auf dem Wandbrett."},
+ {id:"deko-pflanze-3",name:"Pflanze klein (Idee)",breite:20,tiefe:20,hoehe:25,boden:141.5,x:572,z:150,drehung:0,farbe:"#4b8a45",modell:"pflanze-klein",gruppe:"g-deko",
+  notiz:"Farbidee: kleine Pflanze auf dem Wandbrett über dem Fernseher."},
  {id:"k-platte-hinten",name:"Arbeitsplatte hinten (neu, Holzoptik)",breite:218,tiefe:60,hoehe:3,boden:85,x:109,z:-131.4,drehung:0,farbe:"#c6a06c",modell:"k-platte-218",gruppe:"g-kueche",
   notiz:"Neue Arbeitsplatte in Holzoptik, auf Maß zugeschnitten, mit Ausschnitt fürs Becken."},
  {id:"k-platte-links",name:"Arbeitsplatte links (neu, Holzoptik)",breite:31.4,tiefe:60,hoehe:3,boden:85,x:30,z:-85.7,drehung:270,farbe:"#c6a06c",modell:"k-platte-31",gruppe:"g-kueche",
@@ -404,6 +412,7 @@ for(const r of [
  {id:"k-h-ende",name:"Offenes Hänge-Endregal (Maß offen)",breite:30,tiefe:35,hoehe:72,boden:145,x:175,z:-143.9,drehung:0,farbe:"#f1f2ee",modell:"k-ende-haenge",gruppe:"g-kueche",
   notiz:"Offenes Endstück oben (Foto 4). Hört vor der rechten Wand auf, Maße angenommen."}
 ])S.moebel[r.id]=saeubereMoebel(r,r.id);
+S.gruppen["g-deko"]=saeubereGruppe({id:"g-deko",name:"Farbe und Deko (Ideen)"},"g-deko");
 S.gruppen["g-plissee"]=saeubereGruppe({id:"g-plissee",name:"Rollos"},"g-plissee");
 S.gruppen["g-kueche"]=saeubereGruppe({id:"g-kueche",name:"Küche (Entwurf)"},"g-kueche");
 S.gruppen["g-wm"]=saeubereGruppe({id:"g-wm",name:"Waschmaschine mit Regal"},"g-wm");
@@ -1196,6 +1205,10 @@ const MODELLE={
   const mKnopf=stoff(.62);
   for(let i=0;i<5;i++){const k=mTeil(rl,new THREE.SphereGeometry(1.7,12,8),mKnopf,-76+i*38,7.5,9.75);k.scale.z=.42;}
   mTeil(grp,new THREE.BoxGeometry(192.6,.5,.5),stoff(.55),0,29.6,42.4);
+  // Deko-Idee: zwei blaue Kissen, ein senffarbenes, eine gefaltete Decke
+  const kis=(x,f,c,rz)=>{const k=mTeil(grp,rundBox(44,42,13,5.5,16,4),mMat(MTX.stoffBlau,c,f),x,63,-14);k.rotation.x=-.18;k.rotation.z=rz;};
+  kis(-74,1,"#27406f",.06);kis(-38,1,"#c9962e",-.05);kis(76,1.08,"#3a5a8f",-.07);
+  mTeil(grp,rundBox(46,5,58,2,16,3),mMat(MTX.stoffBlau,"#8fa6c4",1.1),56,45.8,10);
  }},
  // Lomado Bettgestell CALLAO-161, 140 x 200 cm: Außenmaß 147,3 x 207 x 100 cm, Eiche Artisan mit schwarz gepolstertem Kopfteil.
  // Vorne (+z) ist das Fußende. Rahmenhöhe und Bettzeug geschätzt, Lamellen am Fußende nach der Maßzeichnung; Matratze und Bettzeug gehören nicht zum Bett.
@@ -1469,6 +1482,24 @@ const MODELLE={
   mTeil(grp,new THREE.BoxGeometry(100,2.4,2),mS,0,98.8,0);mTeil(grp,new THREE.BoxGeometry(100,2,2),mS,0,1,0);
   const mat=txAn()?new THREE.MeshLambertMaterial({map:MTX.plisseeTex()}):mFarbe("#3b3d42");
   mTeil(grp,new THREE.BoxGeometry(99,95.6,.8),mat,0,50,0);
+ }},
+ // Deko: flacher Teppich in Blau mit hellem Rand (Robby fährt drüber). Vorne (+z).
+ "teppich-blau":{b:120,t:160,h:1,bau(grp){
+  mTeil(grp,new THREE.BoxGeometry(120,.8,160),mMat(MTX.stoffBlau,"#2f4b7c",1.05),0,.4,0);
+  mTeil(grp,new THREE.BoxGeometry(108,.9,148),mMat(MTX.stoffBlau,"#3d5f96",1.1),0,.45,0);
+  mTeil(grp,new THREE.BoxGeometry(96,1,136),mMat(MTX.stoffBlau,"#2f4b7c",1.05),0,.5,0);
+ }},
+ // Deko: Zimmerpflanze im schwarzen Topf, Höhe über Eintrag skaliert (groß 110 cm, klein 25 cm).
+ "pflanze-gross":{b:45,t:45,h:110,bau(grp){
+  const mT=mFarbe("#1d1e21"),mB=mFarbe("#3f7a3a"),mB2=mFarbe("#2f6630"),mSt=mFarbe("#5a4632");
+  mTeil(grp,new THREE.CylinderGeometry(16,13,32,20),mT,0,16,0);
+  mTeil(grp,new THREE.CylinderGeometry(1.4,1.6,40,8),mSt,0,50,0);
+  for(const [x,y,z,r,m] of [[0,88,0,17,mB],[-9,76,6,13,mB2],[9,72,-6,13,mB],[5,98,7,11,mB2],[-7,99,-6,10,mB],[0,66,0,12,mB2]])mTeil(grp,new THREE.SphereGeometry(r,14,10),m,x,y,z);
+ }},
+ "pflanze-klein":{b:20,t:20,h:25,bau(grp){
+  const mT=mFarbe("#1d1e21"),mB=mFarbe("#4b8a45");
+  mTeil(grp,new THREE.CylinderGeometry(6.5,5.5,11,16),mT,0,5.5,0);
+  for(const [x,y,z,r] of [[0,17,0,7],[-4,14,3,5],[4,15,-3,5],[2,21,2,4]])mTeil(grp,new THREE.SphereGeometry(r,12,8),mB,x,y,z);
  }}
 };
 function entferneMoebelMesh(e){
