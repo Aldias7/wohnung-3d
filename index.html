@@ -407,7 +407,7 @@ for(const r of [
  {id:"waeschestaender",name:"Wäscheständer Leifheit Pegasus 150 Solid Slim (zusammengeklappt)",breite:54.5,tiefe:7,hoehe:94.5,preis:"36,09 €",boden:0,x:556.5,z:17,drehung:0,farbe:"#cfd3d8",modell:"waeschestaender-zu",
   notiz:"Flügel-Wäscheständer, zusammengeklappt in der 32-cm-Lücke zwischen Vitrine und Wand. Zum Trocknen rausholen und im Raum aufstellen, im Winter am besten vor die Heizung und oft stoßlüften. Zusammengeklappt 94,5 x 54,5 x 7 cm, aufgebaut 157 x 55 x 87 cm, 15 m Leine, standfest auch draußen. Schwarze Version (Black) gibt es z. B. bei Otto. Den Stecker vom Verteiler unten an der Steckdose nicht einquetschen."},
  {id:"couchtisch-woltu",name:"Couchtisch WOLTU Lift-Top, helle Eiche",breite:100,tiefe:50.5,hoehe:53,boden:1,x:480,z:180.5,drehung:90,farbe:"#dcc39a",modell:"couchtisch-woltu",preis:"116,99 €",link:"https://www.kaufland.de/product/566334001/",
-  notiz:"Lift-Top: Platte per Gasfeder hoch und auf 100 x 100,5 cm, Höhe 53 bis 66 cm. 5 feststellbare Rollen. Farbe helle Eiche wählen (Standard ist weiß). Parkplatz zum Wegrollen: hochkant an die Rückseite vom Sofa, dort ist der Weg breit genug (Stand 19.12.2026)."},
+  notiz:"Lift-Top: Platte fährt per Gasfeder hoch (53 bis 66 cm) und zum Sofa hin, geöffnet braucht der Tisch etwa 100 x 100,5 cm. Achtung Farbe: „Helle Eiche“ ist auf den Fotos grau-beige und rustikal, passt nicht gut zur Eiche Artisan, Ersatz wird gesucht. 5 feststellbare Rollen. Farbe helle Eiche wählen (Standard ist weiß). Parkplatz zum Wegrollen: hochkant an die Rückseite vom Sofa, dort ist der Weg breit genug (Stand 19.12.2026)."},
  {id:"k-platte-hinten",name:"Arbeitsplatte hinten (neu, Holzoptik)",breite:218,tiefe:60,hoehe:3,boden:85,x:109,z:-131.4,drehung:0,farbe:"#c6a06c",modell:"k-platte-218",gruppe:"g-kueche",
   notiz:"Neue Arbeitsplatte in Holzoptik, auf Maß zugeschnitten, mit Ausschnitt fürs Becken."},
  {id:"k-platte-links",name:"Arbeitsplatte links (neu, Holzoptik)",breite:31.4,tiefe:60,hoehe:3,boden:85,x:30,z:-85.7,drehung:270,farbe:"#c6a06c",modell:"k-platte-31",gruppe:"g-kueche",
@@ -1572,11 +1572,12 @@ const MODELLE={
    mTeil(grp,rundBox(100,2.6,50.5,.8,90,2),eiche(1.04),0,51.7,0);
    mTeil(grp,new THREE.BoxGeometry(100.2,.4,.4),mS,0,50.3,0);
   }else{
-   // Geöffnet (Annahme zur Lage): Platte hochgefahren und nach vorne aufgeklappt, 100 x 100,5 cm, Oberkante 66 cm.
+   // Geöffnet, nach den Produktfotos: Die große Platte fährt an Armen hoch und zum Sofa hin (Oberkante 66 cm, Stellfläche dann etwa 100 x 100,5 cm),
+   // sie wird nicht größer. Daneben hebt sich eine kleine zweite Platte. Lage der kleinen Platte geschätzt.
    mTeil(grp,new THREE.BoxGeometry(94,.4,44.5),mFarbe("#8f7a58"),0,49.3,0);
-   mTeil(grp,new THREE.BoxGeometry(100,1.3,100.5),eiche(1.04),0,65.35,35);
-   mTeil(grp,new THREE.BoxGeometry(100.2,.3,.4),mS,0,64.9,35);
-   for(const sx of [-1,1])for(const [z0,z1] of [[-17,8],[6,31]]){const L=Math.hypot(z1-z0,15.2),st=mTeil(grp,new THREE.BoxGeometry(1.2,2.2,L),mS,sx*46.5,57,(z0+z1)/2);st.rotation.x=-Math.atan2(15.2,z1-z0);}
+   mTeil(grp,rundBox(100,2.6,50.5,.8,90,2),eiche(1.04),0,64.7,50);
+   mTeil(grp,new THREE.BoxGeometry(40,1.6,24),eiche(1),22,57.5,2);
+   for(const sx of [-1,1])for(const [z0,z1] of [[-8,30],[12,50]]){const L=Math.hypot(z1-z0,14),st=mTeil(grp,new THREE.BoxGeometry(1.2,2.2,L),mS,sx*40,56.3,(z0+z1)/2);st.rotation.x=-Math.atan2(14,z1-z0);}
   }
  }},
  // Platz für die Saug-Wisch-Station von Robby, etwa 40 x 45 x 45 cm, mit flacher Auffahrrampe. Vorne (+z) fährt Robby an.
