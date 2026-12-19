@@ -399,8 +399,8 @@ for(const r of [
   notiz:"Farbidee: kleine Pflanze auf dem Wandbrett über dem Fernseher."},
  {id:"deko-avocado",name:"Avocado (deine)",breite:45,tiefe:45,hoehe:90,boden:0,x:230,z:316,drehung:0,farbe:"#3f7a3a",modell:"pflanze-gross",gruppe:"g-deko",
   notiz:"Eine deiner Avocado-Pflanzen am Fenster. Die anderen passen z. B. auf die Fensterbank oder neben den Hibiskus."},
- {id:"couchtisch-hela",name:"Couchtisch HELA, hochfahrbar zum Essen",breite:110,tiefe:70,hoehe:58,boden:1,x:484,z:180.5,drehung:90,farbe:"#c6a06c",modell:"couchtisch-hela",preis:"389,24 €",link:"https://www.baur.de/p/AKLBB1100707155",
-  notiz:"Vorschlag: Platte 110 x 70 cm, Höhe 58 cm, per Lift auf 76 cm (Esshöhe), ausziehbar auf 150 cm. Artisan Eiche mit anthrazit, Säule mit Bodenplatte, keine Rollen. Steht auf dem Teppich (Stand 19.12.2026)."},
+ {id:"couchtisch-amelia",name:"Couchtisch Amelia, hochfahrbar zum Essen",breite:90,tiefe:60,hoehe:48,boden:1,x:484,z:180.5,drehung:90,farbe:"#cfae7e",modell:"couchtisch-amelia",preis:"389,36 €",link:"https://www.hoeffner.de/artikel/11329220",
+  notiz:"Vorschlag: Platte ca. 90 x 60 cm, Höhe 48 cm, per Lift auf 67 cm. Wildeiche-Dekor mit Schwarz, Ablageboden, auf Rollen. Kleiner als der HELA (110 x 70). Steht auf dem Teppich (Stand 19.12.2026)."},
  {id:"k-platte-hinten",name:"Arbeitsplatte hinten (neu, Holzoptik)",breite:218,tiefe:60,hoehe:3,boden:85,x:109,z:-131.4,drehung:0,farbe:"#c6a06c",modell:"k-platte-218",gruppe:"g-kueche",
   notiz:"Neue Arbeitsplatte in Holzoptik, auf Maß zugeschnitten, mit Ausschnitt fürs Becken."},
  {id:"k-platte-links",name:"Arbeitsplatte links (neu, Holzoptik)",breite:31.4,tiefe:60,hoehe:3,boden:85,x:30,z:-85.7,drehung:270,farbe:"#c6a06c",modell:"k-platte-31",gruppe:"g-kueche",
@@ -1514,6 +1514,16 @@ const MODELLE={
   mTeil(grp,rundBox(34,34,26,.6,90,1),mA,0,34,0);
   mTeil(grp,rundBox(110,3.6,70,1.2,90,2),eiche(1),0,56.2,0);
   mTeil(grp,new THREE.BoxGeometry(110.4,.8,70.4),mA,0,54.2,0);
+ }},
+ // Höffner Couchtisch Amelia: Platte ca. 90 x 60, Höhe 48 cm, per Lift bis 67 cm. Wildeiche-Dekor mit Schwarz, Ablageboden, Rollen.
+ "couchtisch-amelia":{b:90,t:60,h:48,bau(grp){
+  const eiche=f=>mMat(MTX.artisan,"#cfae7e",f),mS=mFarbe("#1d1e21");
+  mSchatten(grp,90,60);
+  for(const sx of [-1,1])for(const sz of [-1,1])mTeil(grp,new THREE.CylinderGeometry(2.2,2.2,3,12),mS,sx*36,1.5,sz*22);
+  mTeil(grp,rundBox(86,2.5,56,.6,90,1),mS,0,4.2,0);
+  for(const sx of [-1,1])mTeil(grp,rundBox(3,38,56,.4,90,1),mS,sx*41.5,24,0);
+  mTeil(grp,rundBox(80,2,52,.4,90,1),eiche(.95),0,18,0);
+  mTeil(grp,rundBox(90,3,60,.8,90,2),eiche(1),0,46.5,0);
  }}
 };
 function entferneMoebelMesh(e){
