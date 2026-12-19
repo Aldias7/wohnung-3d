@@ -381,14 +381,14 @@ for(const r of [
   notiz:"Neben der Spüle, kurze Schläuche. 45 oder 60 cm breit, am 25. prüfen."},
  {id:"k-unter-ende",name:"Unterschrank (Maß offen)",breite:38,tiefe:60,hoehe:85,boden:0,x:199,z:-131.4,drehung:0,farbe:"#dfe6d3",modell:"k-unterschrank",gruppe:"g-kueche",
   notiz:"Geschlossener Unterschrank am Ende, unten kein offenes Regal. Maße angenommen."},
- {id:"pl-fenster-1",name:"Plissee Fenster links (Idee)",breite:100,hoehe:75,boden:152,x:175,z:359.5,gruppe:"g-plissee",modell:"plissee",farbe:"#2c2e33",drehung:180,tiefe:2,link:"https://www.baur.de/p/AKLBB591615369",
-  notiz:"Klemm-Plissee zur Verdunkelung, ohne Bohren, auf den Fensterflügel geklemmt. Größe nach Messung bestellen."},
- {id:"pl-fenster-2",name:"Plissee Fenster rechts (Idee)",breite:57,hoehe:75,boden:152,x:86,z:359.5,gruppe:"g-plissee",modell:"plissee",farbe:"#2c2e33",drehung:180,tiefe:2,link:"https://www.baur.de/p/AKLBB591615369",
-  notiz:"Klemm-Plissee zur Verdunkelung, ohne Bohren. Größe nach Messung bestellen."},
- {id:"pl-tuer",name:"Plissee Balkontür (Idee)",breite:88,hoehe:110,boden:115,x:472,z:359.5,gruppe:"g-plissee",modell:"plissee",farbe:"#2c2e33",drehung:180,tiefe:2,link:"https://www.kaufland.de/product/315528502/",
-  notiz:"Klemm-Plissee zur Verdunkelung in Türhöhe, auf den Türflügel geklemmt. Größe nach Messung bestellen."},
- {id:"pl-fest",name:"Plissee festes Glas (Idee)",breite:50,hoehe:110,boden:115,x:390.5,z:359.5,gruppe:"g-plissee",modell:"plissee",farbe:"#2c2e33",drehung:180,tiefe:2,link:"https://www.kaufland.de/product/315528502/",
-  notiz:"Festes Glasteil: nur wenn sich am Rahmen etwas klemmen lässt, sonst kleben oder Vorhang."},
+ {id:"pl-fenster-1",name:"Rollo Fenster links (Idee)",breite:100,hoehe:135,boden:92,x:175,z:357.5,gruppe:"g-plissee",modell:"rollo-kassette",farbe:"#26282c",drehung:180,tiefe:5,link:"https://www.kaufland.de/product/433192218/",
+  notiz:"Verdunkelungsrollo mit Kassette und seitlichen Schienen, auf den Rahmen geklebt. Kein Lichtspalt an den Seiten. Größe nach Messung."},
+ {id:"pl-fenster-2",name:"Rollo Fenster rechts (Idee)",breite:57,hoehe:135,boden:92,x:86,z:357.5,gruppe:"g-plissee",modell:"rollo-kassette",farbe:"#26282c",drehung:180,tiefe:5,link:"https://www.kaufland.de/product/433192218/",
+  notiz:"Verdunkelungsrollo mit Kassette und Seitenschienen, geklebt. Größe nach Messung."},
+ {id:"pl-tuer",name:"Rollo Balkontür (Idee)",breite:88,hoehe:215,boden:10,x:472,z:357.5,gruppe:"g-plissee",modell:"rollo-kassette",farbe:"#26282c",drehung:180,tiefe:5,link:"https://www.kaufland.de/product/433192218/",
+  notiz:"Verdunkelungsrollo mit Kassette und Seitenschienen auf dem Türflügel, geht beim Öffnen mit. Größe nach Messung."},
+ {id:"pl-fest",name:"Rollo festes Glas (Idee)",breite:50,hoehe:215,boden:10,x:390.5,z:357.5,gruppe:"g-plissee",modell:"rollo-kassette",farbe:"#26282c",drehung:180,tiefe:5,link:"https://www.kaufland.de/product/433192218/",
+  notiz:"Festes Glasteil: Kassette und Schienen werden auf den Rahmen geklebt. Größe nach Messung."},
  {id:"k-platte-hinten",name:"Arbeitsplatte hinten (neu, Holzoptik)",breite:218,tiefe:60,hoehe:3,boden:85,x:109,z:-131.4,drehung:0,farbe:"#c6a06c",modell:"k-platte-218",gruppe:"g-kueche",
   notiz:"Neue Arbeitsplatte in Holzoptik, auf Maß zugeschnitten, mit Ausschnitt fürs Becken."},
  {id:"k-platte-links",name:"Arbeitsplatte links (neu, Holzoptik)",breite:31.4,tiefe:60,hoehe:3,boden:85,x:30,z:-85.7,drehung:270,farbe:"#c6a06c",modell:"k-platte-31",gruppe:"g-kueche",
@@ -404,7 +404,7 @@ for(const r of [
  {id:"k-h-ende",name:"Offenes Hänge-Endregal (Maß offen)",breite:30,tiefe:35,hoehe:72,boden:145,x:175,z:-143.9,drehung:0,farbe:"#f1f2ee",modell:"k-ende-haenge",gruppe:"g-kueche",
   notiz:"Offenes Endstück oben (Foto 4). Hört vor der rechten Wand auf, Maße angenommen."}
 ])S.moebel[r.id]=saeubereMoebel(r,r.id);
-S.gruppen["g-plissee"]=saeubereGruppe({id:"g-plissee",name:"Plissees"},"g-plissee");
+S.gruppen["g-plissee"]=saeubereGruppe({id:"g-plissee",name:"Rollos"},"g-plissee");
 S.gruppen["g-kueche"]=saeubereGruppe({id:"g-kueche",name:"Küche (Entwurf)"},"g-kueche");
 S.gruppen["g-wm"]=saeubereGruppe({id:"g-wm",name:"Waschmaschine mit Regal"},"g-wm");
 S.gruppen["g-bretter"]=saeubereGruppe({id:"g-bretter",name:"Wandbretter"},"g-bretter");
@@ -1451,6 +1451,16 @@ const MODELLE={
   for(const y of [10,35,60]){const sh=new THREE.Shape();sh.moveTo(-17.2,-30);sh.lineTo(19,-30);sh.lineTo(19,0);sh.lineTo(-2,30);sh.lineTo(-17.2,30);sh.closePath();
    const g=new THREE.ExtrudeGeometry(sh,{depth:1.8,bevelEnabled:false});g.rotateX(Math.PI/2);g.translate(0,y+.9,0);grp.add(new THREE.Mesh(g,mK));}
   mTeil(grp,new THREE.BoxGeometry(36,10,40),mS,1,5,-10);
+ }},
+ // Verdunkelungsrollo mit Kassette oben und seitlichen Führungsschienen, halb heruntergelassen. Vorne (+z) zeigt in den Raum.
+ "rollo-kassette":{b:100,t:5,h:150,bau(grp){
+  const B=grp.userData&&grp.userData.b||100,H=grp.userData&&grp.userData.h||150;
+  const mS=mFarbe("#26282c"),mT=mFarbe("#33363b");
+  mTeil(grp,new THREE.BoxGeometry(100,7,5),mS,0,146.5,0);
+  for(const x of [-49,49])mTeil(grp,new THREE.BoxGeometry(2,143,2.4),mS,x,71.5,-1);
+  const lang=143*.55;
+  mTeil(grp,new THREE.BoxGeometry(96,lang,.5),mT,0,143-lang/2,-1);
+  mTeil(grp,new THREE.BoxGeometry(96,1.6,1.4),mS,0,143-lang,-1);
  }},
  // Klemm-Plissee zur Verdunkelung, anthrazit, mit Schienen oben und unten. Vorne (+z) zeigt in den Raum.
  "plissee":{b:100,t:2,h:100,bau(grp){
