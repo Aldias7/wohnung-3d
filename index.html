@@ -365,8 +365,8 @@ for(const r of [
   notiz:"Dolle Wandboard Big Boy, Eiche, 115 x 25 x 5 cm, unsichtbare Halterung dabei, trägt 30 kg. Bei Bauhaus bestellbar (Stand 19.12.2026). Ob Massivholz oder Dekor, steht nicht auf der Seite."},
  {id:"kallax-bett",name:"KALLAX liegend schwarzbraun am Bettende",breite:147,tiefe:39,hoehe:77,boden:0,x:231.5,z:76.65,drehung:270,farbe:"#2a2421",modell:"kallax-liegend",preis:"74,99 €",link:"https://www.ikea.com/de/en/p/kallax-shelving-unit-black-brown-20275885",
   notiz:"IKEA KALLAX 77 x 147, liegend als Sideboard, 8 Fächer, steht flach auf dem Boden. Fächer später mit Türen, Schubladen oder Boxen füllen, offene Fächer für Figuren. Preis ohne Einsätze (Stand 19.12.2026)."},
- {id:"flur-schrank",name:"Schwebetürenschrank MILAN 120 schwarz",breite:120,tiefe:64,hoehe:215,boden:0,x:374,z:-110,drehung:90,farbe:"#18191c",modell:"schrank-milan-120",preis:"269,00 €",link:"https://www.moebel.de/p/178c20adffbc93a3f40660b06ad38edf",
-  notiz:"MILAN 120 x 215 x 64 cm, Schwarz/Schwarz mit Spiegeln, bestes Angebot bei imoebel24 (Stand 19.12.2026). Steht am Pfeiler, vor der Wand zum Wohnzimmer bleiben etwa 40 cm frei, damit Lichtschalter und Steckdose erreichbar sind."},
+ {id:"flur-schrank",name:"Schwebetürenschrank 150 schwarz mit Lamellen",breite:150,tiefe:55,hoehe:198.5,boden:0,x:378.5,z:-95,drehung:90,farbe:"#18191c",modell:"schrank-lamellen-150",preis:"412,43 €",link:"https://www.moebel-kraft.de/artikel/40133296",
+  notiz:"Möbel Kraft Schwebetürenschrank 150 x 198,5 x 55 cm, Schwarz, eine Tür mit Lamellen in Asteiche, eine mit Spiegel, Sockel 10 cm (Stand 19.12.2026). Steht am Pfeiler, bis zur Wand zum Wohnzimmer bleiben etwa 10 cm. Der Lichtschalter sitzt in diesem Spalt (Lage geschätzt, bitte nachmessen)."},
  {id:"flur-garderobe",name:"Garderoben-Set CALLAO",breite:128.5,tiefe:30,hoehe:195,boden:0,x:243.5,z:-173,drehung:270,farbe:"#c6a06c",modell:"garderobe-callao",preis:"392,99 €",link:"https://www.lomado.de/Garderoben-Set-modern-inkl-Sitzpolster-Eiche-mit-schwarz-CALLAO-161",
   notiz:"Lomado Garderoben-Set CALLAO-161, 128,5 x 195 x 30 cm, mittig an der linken Flurwand (Stand 19.12.2026)."},
  {id:"bad-waschmaschine",name:"Waschmaschine auf Schwingungsdämpfern",breite:60,tiefe:60,hoehe:85,boden:2.4,x:183,z:-230,drehung:180,farbe:"#f2f2f0",gruppe:"g-wm",modell:"waschmaschine-60",
@@ -1588,6 +1588,18 @@ const MODELLE={
   mTeil(grp,new THREE.BoxGeometry(150,215,60),mS,0,107.5,-2);
   for(const [x,z] of [[-36.5,29.2],[36.5,31]]){mTeil(grp,rundBox(75,209,1.8,.2,90,1,true),mE,x,107.5,z);
    mTeil(grp,new THREE.PlaneGeometry(71,203),new THREE.MeshBasicMaterial({color:0xc4ced2}),x,107.5,z+.95);}
+ }},
+ // Schwebetürenschrank von Möbel Kraft, 150 x 198,5 x 55 cm: schwarz, linke Tür mit senkrechten Lamellen in Asteiche,
+ // rechte Tür mit Spiegelstreifen links und schwarzer Fläche rechts, zurückgesetzter schwarzer Sockel 10 cm.
+ "schrank-lamellen-150":{b:150,t:55,h:198.5,bau(grp){
+  const mS=mFarbe("#18191c"),mT=mFarbe("#1d1e21"),mSo=mFarbe("#111214"),mL=mMat(MTX.artisan,"#b98a55",.95);
+  mSchatten(grp,150,55);
+  mTeil(grp,new THREE.BoxGeometry(146,10,49),mSo,0,5,-1);
+  mTeil(grp,new THREE.BoxGeometry(150,188.5,51),mS,0,104.25,-2);
+  mTeil(grp,rundBox(76,184,1.8,.2,90,1,true),mT,-37,104.25,26.6);
+  for(let i=0;i<12;i++)mTeil(grp,new THREE.BoxGeometry(3.3,184,1.4),mL,-72.2+i*6.3,104.25,27.9);
+  mTeil(grp,rundBox(76,184,1.8,.2,90,1,true),mT,37,104.25,24.6);
+  mTeil(grp,new THREE.PlaneGeometry(33,180),new THREE.MeshBasicMaterial({color:0xc4ced2}),18.5,104.25,25.55);
  }},
  // Schwebetürenschrank MILAN 120, schwarz, zwei Spiegeltüren, 120 x 215 x 64 cm.
  "schrank-milan-120":{b:120,t:64,h:215,bau(grp){
