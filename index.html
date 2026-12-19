@@ -44,6 +44,11 @@ a.knopf{display:flex;align-items:center;justify-content:center;text-decoration:n
 .warn{font-size:14px;font-weight:600;padding:4px 8px;border-radius:8px}
 .warn.rot{background:#fbe3e3;color:#8a1f1f}.warn.gelb{background:#fdf0cf;color:#6a4b00}
 #zurueck{position:absolute;left:8px;top:8px;z-index:3;min-height:44px}
+#aus{position:absolute;right:8px;top:8px;z-index:3;min-height:44px;background:rgba(255,255,255,.92)}
+#aus.an{background:#dbe9f7;border-color:var(--ak)}
+.kopfzeile{display:flex;align-items:center;gap:6px}.kopfzeile .kopftext{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.kopfzeile .knopf{flex:none;min-height:42px;padding:4px 10px}
+.reihe.wahl{cursor:pointer}.reihe.wahl.eng{min-height:46px}.reihe.wahl.weg .txt{color:#8a8a8a;text-decoration:line-through}
+.fuss{position:sticky;bottom:-12px;background:var(--grund);padding:6px 0 12px;margin-bottom:-12px}
 #hinweis{position:absolute;left:8px;right:8px;top:60px;z-index:4;background:#fdf0cf;border:1px solid #d9b95a;border-radius:10px;padding:8px 10px;font-size:14px}
 #toast{position:absolute;left:8px;right:8px;top:58px;z-index:5;background:#2b2f36;color:#fff;border-radius:10px;padding:6px 6px 6px 12px;display:flex;align-items:center;gap:8px}
 #toast span{flex:1;font-size:15px}
@@ -94,6 +99,7 @@ a.knopf{display:flex;align-items:center;justify-content:center;text-decoration:n
  <div id="buehne">
   <canvas id="gl"></canvas><canvas id="ov"></canvas>
   <button id="zurueck" class="knopf" hidden>↶ Rückgängig</button>
+  <button id="aus" class="knopf" type="button">Möbel ausblenden</button>
   <div id="hinweis" hidden></div>
   <div id="warn" hidden></div>
   <div id="stick" hidden><div id="knob"></div></div>
@@ -1038,6 +1044,14 @@ function render(){
 }
 
 const mMesh={};let obbs={},stat={};
+// Ausgeblendete Möbel: nur unsichtbar (nicht gespeichert, nicht verschoben). Gilt bis zum Neuladen der Seite.
+const versteckt=new Set();
+const anzahlVersteckt=()=>platziert().filter(d=>versteckt.has(d.id)).length;
+function blende(ids,aus){
+ for(const id of ids){if(aus&&S.moebel[id])versteckt.add(id);else versteckt.delete(id);}
+ if(sel&&sel.ids.some(i=>versteckt.has(i)))sel=null;
+}
+function zeigeAus(){const n=anzahlVersteckt(),b=$("aus");b.textContent=n?n+" ausgeblendet":"Möbel ausblenden";b.classList.toggle("an",n>0);}
 const platziert=()=>Object.values(S.moebel).filter(d=>!d.abgelegt);
 function obbVon(d){const a=d.drehung*D2R;return{cx:d.x,cz:d.z,ux:Math.cos(a),uz:Math.sin(a),hx:d.breite/2,hz:d.tiefe/2,y0:d.boden,y1:d.boden+d.hoehe};}
 function ecken(o){const r=[];for(const [a,b] of [[-1,-1],[1,-1],[1,1],[-1,1]])r.push([o.cx+o.ux*a*o.hx-o.uz*b*o.hz,o.cz+o.uz*a*o.hx+o.ux*b*o.hz]);return r;}
@@ -1623,7 +1637,7 @@ function syncMoebelMeshes(){
    const kl=new THREE.LineSegments(new THREE.EdgesGeometry(g),new THREE.LineBasicMaterial({color:0x333333}));m.add(kl);m.userData.moebel=id;moebelGrp.add(m);e=mMesh[id]={mesh:m,sig,kante:kl,det:null};
    if(mod){const det=new THREE.Group();det.position.y=-d.hoehe/2;det.scale.set(d.breite/mod.b,d.hoehe/mod.h,d.tiefe/mod.t);mod.bau(det);m.add(det);m.renderOrder=2;e.det=det;}
   }
-  e.mesh.position.set(d.x,d.boden+d.hoehe/2,d.z);e.mesh.rotation.y=-d.drehung*D2R;
+  e.mesh.position.set(d.x,d.boden+d.hoehe/2,d.z);e.mesh.rotation.y=-d.drehung*D2R;e.mesh.visible=!versteckt.has(id);
   const st=stat[id]||{},rot=st.wand||st.moebel,gew=!!(sel&&sel.ids.includes(id)),c=new THREE.Color(d.farbe);if(rot)c.lerp(new THREE.Color(0xe03c3c),e.det?1:0.6);e.mesh.material.color.copy(c);
   e.kante.material.color.set(gew?0x1d4ed8:(rot?0x8a1f1f:0x333333));
   if(e.det){e.mesh.material.opacity=rot?.38:0;e.kante.visible=!!(rot||gew);}
@@ -1720,7 +1734,7 @@ function zeichneOverlay(){
  if(S.einst.masse){
   for(const r of raumMarken){
    const wc=proj(r.x,0,r.z);if(!wc.ok||(modus!=="oben"&&!frei(r.x,2,r.z)))continue;
-   if(Object.values(obbs).some(o=>{const b=aabb(o);return b.maxx>r.x-70&&b.minx<r.x+70&&b.maxz>r.z-24&&b.minz<r.z+24;}))continue;
+   if(Object.keys(obbs).some(i=>{if(versteckt.has(i))return false;const b=aabb(obbs[i]);return b.maxx>r.x-70&&b.minx<r.x+70&&b.maxz>r.z-24&&b.minz<r.z+24;}))continue;
    const gr=modus==="oben"?13:14;beschrifte(r.name,wc.x,wc.y-8,gr,"#333");beschrifte(Math.round(r.b)+" × "+Math.round(r.t)+" cm",wc.x,wc.y+9,gr-1,"#555");
   }
   if(modus!=="laufen"&&P.raumhoeheGeschaetzt){beschrifte("Raumhöhe "+Math.round(P.raumhoehe)+" cm (geschätzt)",W/2,H-12,12,"#666");}
@@ -1738,7 +1752,7 @@ function zeichneOverlay(){
  for(const f of (S.einst.namen?festMarken:[])){const p=proj(f.x,f.y+1,f.z);if(!p.ok||(modus!=="oben"&&!frei(f.x,f.y+1,f.z)))continue;if(modus==="laufen"||(modus==="oben"&&V.scale<0.8))continue;beschrifte(f.name,p.x,p.y,11,"#666");}
  // Möbel-Beschriftung
  for(const d of (S.einst.namen?platziert():[])){
-  const o=obbs[d.id];if(!o)continue;const top=d.boden+d.hoehe;
+  const o=obbs[d.id];if(!o||versteckt.has(d.id))continue;const top=d.boden+d.hoehe;
   const c=proj(d.x,top,d.z);if(!c.ok)continue;if(modus!=="oben"&&!frei(d.x,top+1,d.z))continue;
   let mnx=1e9,mxx=-1e9;for(const [x,z] of ecken(o)){const p=proj(x,top,z);mnx=Math.min(mnx,p.x);mxx=Math.max(mxx,p.x);}
   const maxW=modus==="oben"?Math.max(36,mxx-mnx-6):150;
@@ -1778,7 +1792,7 @@ function zeichneOverlay(){
 let undoStack=[];
 function buche(ein){if(!ein.length)return;undoStack.push(ein);if(undoStack.length>60)undoStack.shift();zeigeUndo();}
 function zeigeUndo(){$("zurueck").hidden=undoStack.length===0||modus==="laufen";}
-function aenderung(){berechne();syncMoebelMeshes();baueDock();aktualisiereWarnung();statusZeigen();zeigeUndo();fordereAn();}
+function aenderung(){berechne();syncMoebelMeshes();baueDock();aktualisiereWarnung();statusZeigen();zeigeUndo();zeigeAus();fordereAn();}
 function leicht(){berechne();syncMoebelMeshes();aktualisiereWarnung();fordereAn();}
 function nachFremdaenderung(){if(sel){sel.ids=sel.ids.filter(i=>S.moebel[i]&&!S.moebel[i].abgelegt);if(!sel.ids.length)sel=null;else if(!sel.ids.includes(sel.haupt))sel.haupt=sel.ids[0];}aenderung();}
 function pruefeAufgeschoben(){if(sync.remote.moebel)mergeSammlung("moebel");if(sync.remote.gruppen)mergeSammlung("gruppen");}
@@ -1901,7 +1915,7 @@ function ndc(cx,cy){const r=ov.getBoundingClientRect();return new THREE.Vector2(
 function weltPunkt(cx,cy,y){rc.setFromCamera(ndc(cx,cy),cam);rc.near=0;rc.far=1e6;const p=new THREE.Vector3();return rc.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0,1,0),-(y||0)),p)?p:null;}
 function pickMoebel(cx,cy){
  rc.setFromCamera(ndc(cx,cy),cam);rc.near=0;rc.far=1e6;
- const ziele=[...wandMeshes.filter(m=>m.visible),...Object.values(mMesh).map(e=>e.mesh)];
+ const ziele=[...wandMeshes.filter(m=>m.visible),...Object.values(mMesh).map(e=>e.mesh).filter(m=>m.visible)];
  const h=rc.intersectObjects(ziele,false);
  for(const x of h){if(x.object.userData.moebel)return{id:x.object.userData.moebel,pt:x.point};if(modus==="3d")return null;}
  return null;
@@ -1924,7 +1938,7 @@ function snapMess(cx,cy,wp){
  const kand=[];
  for(const k of kollStuecke)if(k.nur!=="lauf"&&!k.teil)for(const e of ecken(k))kand.push(e);
  for(const e of polyEcken)kand.push(e);
- for(const id in obbs)for(const e of ecken(obbs[id]))kand.push(e);
+ for(const id in obbs)if(!versteckt.has(id))for(const e of ecken(obbs[id]))kand.push(e);
  for(const e of kand){const p=proj(e[0],0,e[1]),d=Math.hypot(p.x-(cx-ov.getBoundingClientRect().left),p.y-(cy-ov.getBoundingClientRect().top));if(d<bd){bd=d;best=e;}}
  return best||[wp.x,wp.z];
 }
@@ -2105,8 +2119,9 @@ function haltGedrueckt(b,dx,dz){
 }
 function panelAuswahl(d){
  const h=S.moebel[sel.haupt],gr=sel.gruppe&&S.gruppen[sel.gruppe];
- d.appendChild(el("div","titel",(gr&&!sel.einzeln?"Gruppe „"+gr.name+"“ ("+sel.ids.length+" Teile)":h.name)));
- const mt=el("div","klein nowrap",massText(h));mt.id="masstext";d.appendChild(mt);
+ const kz=el("div","kopfzeile"),kt=el("div","kopftext");kz.appendChild(kt);kt.appendChild(el("div","titel",(gr&&!sel.einzeln?"Gruppe „"+gr.name+"“ ("+sel.ids.length+" Teile)":h.name)));
+ kz.appendChild(knopf("Ausblenden",()=>{if(!sel)return;const n=sel.ids.length;blende(sel.ids,true);aenderung();zeigeToast(n>1?n+" Teile ausgeblendet":"Ausgeblendet","Alle zeigen",()=>{versteckt.clear();aenderung();});}));d.appendChild(kz);
+ const mt=el("div","klein nowrap",massText(h));mt.id="masstext";kt.appendChild(mt);
  if(gr&&!sel.einzeln)mt.textContent="Gewählt: "+h.name+" · "+massText(h);
  if(h.preis||h.link){const z=[];if(h.preis)z.push(el("div","klein preis","Preis: "+h.preis));if(h.link)z.push(shopKnopf(h.link));d.appendChild(zeile(...z));}
  d.appendChild(zeile(knopf("Drehen 90°",()=>dreheAuswahl(90)),knopf("↺ 15°",()=>dreheAuswahl(-15)),knopf("↻ 15°",()=>dreheAuswahl(15))));
@@ -2208,8 +2223,36 @@ function listeDialog(tab,vorgewaehlt){
   b.appendChild(zeile(knopf("Schließen",schliesseDialog,"haupt")));
  });
 }
+function ausblendDialog(){
+ zeigeDialog("Möbel ausblenden",b=>{
+  b.appendChild(el("div","klein","Ohne Haken ist ein Möbel unsichtbar, zum Beispiel um Steckdosen und Anschlüsse dahinter zu sehen. Es bleibt an seinem Platz und in der Möbelliste. Nach dem Neuladen der Seite ist wieder alles da."));
+  const alle=platziert(),boxen=[];
+  const frisch=()=>{for(const x of boxen){const n=x.ids.filter(i=>versteckt.has(i)).length;x.c.checked=n===0;x.c.indeterminate=n>0&&n<x.ids.length;x.r.classList.toggle("weg",n===x.ids.length);}berechne();syncMoebelMeshes();zeigeAus();fordereAn();};
+  b.appendChild(zeile(knopf("Alle ausblenden",()=>{blende(alle.map(m=>m.id),true);frisch();}),knopf("Alle zeigen",()=>{versteckt.clear();frisch();})));
+  const liste=el("div","liste");b.appendChild(liste);
+  const reihe=(name,unter,ids,eng)=>{
+   const r=el("div","reihe wahl"+(eng?" eng":"")),c=document.createElement("input");c.type="checkbox";c.className="pruef";c.setAttribute("aria-label","sichtbar: "+name);r.appendChild(c);
+   const t=el("div","txt");t.appendChild(el("b","",name));if(unter)t.appendChild(el("span","klein",unter));r.appendChild(t);
+   r.addEventListener("click",e=>{if(e.target!==c)c.checked=!c.checked;blende(ids,!c.checked);frisch();});
+   boxen.push({c,r,ids});liste.appendChild(r);
+  };
+  const einheiten=[];
+  for(const g of Object.values(S.gruppen)){const mem=alle.filter(m=>m.gruppe===g.id);if(mem.length)einheiten.push({name:g.name,mem});}
+  for(const m of alle)if(!m.gruppe||!S.gruppen[m.gruppe])einheiten.push({name:m.name,m});
+  einheiten.sort((x,y)=>x.name.localeCompare(y.name,"de"));
+  if(!einheiten.length)liste.appendChild(el("div","klein","Noch keine Möbel in der Wohnung."));
+  for(const u of einheiten){
+   if(u.m)reihe(u.m.name,"",[u.m.id],false);
+   else{reihe("Gruppe: "+u.name,u.mem.length+" Teile",u.mem.map(m=>m.id),false);for(const m of u.mem)reihe(m.name,"",[m.id],true);}
+  }
+  frisch();
+  const f=zeile(knopf("Fertig",schliesseDialog,"haupt"));f.classList.add("fuss");b.appendChild(f);
+ });
+}
+$("aus").addEventListener("click",ausblendDialog);
 function zeigeAuf(id){
  const d=S.moebel[id];if(!d)return;if(modus==="laufen")setzeModus("oben");
+ for(const m of Object.values(S.moebel))if(m.id===id||(d.gruppe&&m.gruppe===d.gruppe))versteckt.delete(m.id);
  V.cx=d.x;V.cz=d.z;V.tx=d.x;V.tz=d.z;waehle(id,false);
 }
 function shopKnopf(link){const a=el("a","knopf","Im Shop ansehen ↗");a.href=link;a.target="_blank";a.rel="noopener noreferrer";return a;}
@@ -2257,7 +2300,7 @@ function start(){
  setzePlan(PLAN_EINGEBAUT,"eingebaut");
  setzeModus("3d");passeAn();
 }
-window.__w3d={strahl:(ox,oz,dx,dz,y)=>{let b=Infinity;for(const k of kollStuecke){if(k.art!=="wand")continue;if(y!==undefined&&!(k.y0<=y&&k.y1>=y))continue;const t=strahlObb([ox,oz],[dx,dz],k);if(t!==null&&t<b)b=t;}return b;},S,sync,V,get P(){return P;},get sel(){return sel;},get modus(){return modus;},stat:()=>stat,obbs:()=>obbs,wandMeshes:()=>wandMeshes,kollStuecke:()=>kollStuecke,tuerBereiche:()=>tuerBereiche,undo:()=>undoStack.length,proj:(x,y,z)=>proj(x,y,z),render:()=>render(),renderer:()=>renderer,grp:()=>wohnGrp,setzeTexturen,waehle,setzeModus,kollidiere,laufSchritt,bounds:()=>bounds,festMarken:()=>festMarken};
+window.__w3d={versteckt,blende,ausblendDialog,strahl:(ox,oz,dx,dz,y)=>{let b=Infinity;for(const k of kollStuecke){if(k.art!=="wand")continue;if(y!==undefined&&!(k.y0<=y&&k.y1>=y))continue;const t=strahlObb([ox,oz],[dx,dz],k);if(t!==null&&t<b)b=t;}return b;},S,sync,V,get P(){return P;},get sel(){return sel;},get modus(){return modus;},stat:()=>stat,obbs:()=>obbs,wandMeshes:()=>wandMeshes,kollStuecke:()=>kollStuecke,tuerBereiche:()=>tuerBereiche,undo:()=>undoStack.length,proj:(x,y,z)=>proj(x,y,z),render:()=>render(),renderer:()=>renderer,grp:()=>wohnGrp,setzeTexturen,waehle,setzeModus,kollidiere,laufSchritt,bounds:()=>bounds,festMarken:()=>festMarken};
 start();
 </script>
 <script>
