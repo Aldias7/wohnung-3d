@@ -362,8 +362,15 @@ for(const r of [
  {id:"flur-schrank",name:"Schiebetürenschrank 140 (Vorschlag)",breite:140,tiefe:45,hoehe:242,boden:0,x:383,z:-99.5,drehung:90,farbe:"#c6a06c",modell:"schrank-schiebe-140",preis:"625,00 €",link:"https://de.which.one/p/B0CVQYL2XP",
   notiz:"Vorschlag: Meble Slupia ZUZA 2, 140 x 242 x 45 cm, Eiche Artisan, Schiebetüren mit Spiegel. Aussehen nur angedeutet (Stand 19.12.2026)."},
  {id:"flur-garderobe",name:"Garderoben-Set CALLAO",breite:128.5,tiefe:30,hoehe:195,boden:0,x:243.5,z:-173,drehung:270,farbe:"#c6a06c",modell:"garderobe-callao",preis:"392,99 €",link:"https://www.lomado.de/Garderoben-Set-modern-inkl-Sitzpolster-Eiche-mit-schwarz-CALLAO-161",
-  notiz:"Lomado Garderoben-Set CALLAO-161, 128,5 x 195 x 30 cm, mittig an der linken Flurwand (Stand 19.12.2026)."}
+  notiz:"Lomado Garderoben-Set CALLAO-161, 128,5 x 195 x 30 cm, mittig an der linken Flurwand (Stand 19.12.2026)."},
+ {id:"bad-waschmaschine",name:"Waschmaschine (Idee)",breite:60,tiefe:60,hoehe:85,boden:0,x:183,z:-230,drehung:180,farbe:"#f2f2f0",gruppe:"g-wm",modell:"waschmaschine-60",
+  notiz:"Idee: Waschmaschine im Bad neben dem Waschbecken. Ob dort ein Anschluss ist, muss vor Ort geprüft werden."},
+ {id:"bad-regal",name:"Überbauregal (Idee)",breite:66,tiefe:30,hoehe:76,boden:86,x:183,z:-215,drehung:180,farbe:"#1d1e21",gruppe:"g-wm",modell:"ueberbauregal-66",preis:"19,99 €",link:"https://www.lidl.de/p/livarno-waschmaschinen-ueberbauregal/p100395772",
+  notiz:"Waschmaschinen-Überbauregal zum Hinstellen, 66 x 162 x 30 cm, 3 Ablagen (Stand 19.12.2026)."},
+ {id:"bad-spiegel",name:"Spiegel (Idee)",breite:50,tiefe:2,hoehe:70,boden:125,x:122.5,z:-200,drehung:180,farbe:"#c9d3d8",modell:"spiegel-50x70",
+  notiz:"Nur ein Spiegel über dem Waschbecken, damit man an die Anschlüsse kommt."}
 ])S.moebel[r.id]=saeubereMoebel(r,r.id);
+S.gruppen["g-wm"]=saeubereGruppe({id:"g-wm",name:"Waschmaschine mit Regal"},"g-wm");
 S.gruppen["g-bretter"]=saeubereGruppe({id:"g-bretter",name:"Wandbretter"},"g-bretter");
 for(const g of [{id:"g-tv",name:"Fernseher mit Lowboard"},{id:"g-pc",name:"Schreibtisch-Platz"}])S.gruppen[g.id]=saeubereGruppe(g,g.id);
 function sichere(){try{localStorage.setItem(KEY,JSON.stringify({m:S.moebel,g:S.gruppen,o:S.offen,w:S.weg,wo:S.wegOffen,b:S.bestaetigt,e:S.einst,p:laufPos}));}catch(e){lokalOk=false;}}
@@ -1322,6 +1329,29 @@ const MODELLE={
   for(const [x,z] of [[-34.5,19.6],[34.5,21.4]]){mTeil(grp,rundBox(71,236,1.8,.2,CM,1,true),mE,x,121,z);
    mTeil(grp,new THREE.PlaneGeometry(40,200),new THREE.MeshBasicMaterial({color:0xc4ced2}),x,125,z+.95);
    mTeil(grp,new THREE.BoxGeometry(1.6,236,.8),mFarbe("#8d9197"),x+(x<0?34:-34),121,z+1.1);}
+ }},
+ // Waschmaschine, Standardmaß 60 x 85 x 60 cm, weiß mit runder Tür. Vorne (+z) ist die Tür.
+ "waschmaschine-60":{b:60,t:60,h:85,bau(grp){
+  const mW=mFarbe("#f2f2f0"),mG=mFarbe("#3a3d44");
+  mSchatten(grp,60,60);
+  mTeil(grp,rundBox(60,85,58,1.5,30,2),mW,0,42.5,-1);
+  mTeil(grp,new THREE.BoxGeometry(56,10,.6),mFarbe("#e1e2e4"),0,77,28.3);
+  mTeil(grp,new THREE.BoxGeometry(14,3,.6),mG,14,77,28.7);
+  const r=mTeil(grp,new THREE.TorusGeometry(15,2.2,10,32),mFarbe("#c9ccd1"),0,42,28.4);
+  mTeil(grp,new THREE.CircleGeometry(13,32),new THREE.MeshBasicMaterial({color:0x5b6670}),0,42,28.6);
+ }},
+ // Waschmaschinen-Überbauregal zum Hinstellen (ohne Bohren), 66 x 162 x 30 cm, drei Ablagen oben. Vorne (+z).
+ // Als Möbel zählt nur der obere Teil ab 86 cm (über der Waschmaschine); die Beine reichen im Modell bis zum Boden.
+ "ueberbauregal-66":{b:66,t:30,h:76,bau(grp){
+  const mR=mFarbe("#1d1e21"),mB=mMat(MTX.artisan,"#c6a06c",1);
+  for(const sx of [-1,1])for(const sz of [-1,1])mTeil(grp,new THREE.BoxGeometry(2.5,162,2.5),mR,sx*31.75,-5,sz*13.75);
+  for(const y of [9,39,69])mTeil(grp,rundBox(66,1.8,30,.2,90,1),mB,0,y,0);
+  for(const sx of [-1,1])mTeil(grp,new THREE.BoxGeometry(2.5,2.5,30),mR,sx*31.75,4,0);
+ }},
+ // Spiegel ohne Schrank, 50 x 70 cm, dünn, zum Abnehmen. Vorne (+z).
+ "spiegel-50x70":{b:50,t:2,h:70,bau(grp){
+  mTeil(grp,new THREE.BoxGeometry(50,70,1.4),mFarbe("#1d1e21"),0,35,0);
+  mTeil(grp,new THREE.PlaneGeometry(47,67),new THREE.MeshBasicMaterial({color:0xc9d3d8}),0,35,.75);
  }}
 };
 function entferneMoebelMesh(e){
