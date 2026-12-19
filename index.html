@@ -391,14 +391,8 @@ for(const r of [
   notiz:"Festes Glasteil: Kassette und Schienen werden auf den Rahmen geklebt. Größe nach Messung."},
  {id:"deko-teppich",name:"Teppich blau (Idee)",breite:120,tiefe:160,hoehe:1,boden:0,x:480,z:180.5,drehung:0,farbe:"#2f4b7c",modell:"teppich-blau",gruppe:"g-deko",
   notiz:"Farbidee: flacher blauer Teppich unter dem Couchtisch, etwa 120 x 160 cm, Kurzflor mit flacher Kante, damit der Saugroboter drüberfährt."},
- {id:"deko-pflanze-1",name:"Hibiskus (deiner)",breite:45,tiefe:45,hoehe:110,boden:0,x:558,z:332,drehung:0,farbe:"#3f7a3a",modell:"pflanze-gross",gruppe:"g-deko",
-  notiz:"Dein Hibiskus in der hellen Ecke neben der Balkontür."},
- {id:"deko-pflanze-2",name:"Pflanze klein (neu, Idee)",breite:20,tiefe:20,hoehe:25,boden:141.5,x:572,z:320,drehung:0,farbe:"#4b8a45",modell:"pflanze-klein",gruppe:"g-deko",
-  notiz:"Farbidee: kleine Pflanze auf dem Wandbrett."},
- {id:"deko-pflanze-3",name:"Pflanze klein (neu, Idee)",breite:20,tiefe:20,hoehe:25,boden:141.5,x:572,z:150,drehung:0,farbe:"#4b8a45",modell:"pflanze-klein",gruppe:"g-deko",
-  notiz:"Farbidee: kleine Pflanze auf dem Wandbrett über dem Fernseher."},
- {id:"deko-avocado",name:"Avocado (deine)",breite:45,tiefe:45,hoehe:90,boden:0,x:230,z:316,drehung:0,farbe:"#3f7a3a",modell:"pflanze-gross",gruppe:"g-deko",
-  notiz:"Eine deiner Avocado-Pflanzen am Fenster. Die anderen passen z. B. auf die Fensterbank oder neben den Hibiskus."},
+ {id:"stuhl-gaming",name:"Gaming-Stuhl Secretlab TITAN Evo (Idee: Pokémon Gengar Edition)",breite:70,tiefe:70,hoehe:135,boden:0,x:120,z:258,drehung:90,farbe:"#2a1f38",modell:"gaming-stuhl",link:"https://animecorner.me/secretlab-reveals-pokemon-titan-evo-gaming-chairs-with-pikachu-gengar-and-eevee-editions/",
+  notiz:"Idee für den Schreibtisch: Secretlab TITAN Evo. Zu Overlord, Slime oder SAO gibt es keine Edition, deshalb Pokémon; die Gengar Edition ist dunkel und passt zu den schwarzen Akzenten. Preis nicht in der Summe."},
  {id:"robby-station",name:"Robby-Station (Platz)",breite:40,tiefe:45,hoehe:45,boden:0,x:303,z:338.5,drehung:180,farbe:"#1d1e21",modell:"robby-station",
   notiz:"Platz für die Saug-Wisch-Station an der Steckdose an der Fensterwand (etwa 26 cm neben dem Türrahmen, 20 cm hoch). Davor bleiben 50 cm frei zum Anfahren."},
  {id:"waeschestaender",name:"Wäscheständer Leifheit Pegasus 150 Solid Slim (zusammengeklappt)",breite:54.5,tiefe:7,hoehe:94.5,preis:"36,09 €",boden:0,x:556.5,z:17,drehung:0,farbe:"#cfd3d8",modell:"waeschestaender-zu",
@@ -1587,6 +1581,20 @@ const MODELLE={
   for(const x of [-26,26])mTeil(grp,new THREE.BoxGeometry(2,105,2),mM,x,52.5,0);
   for(const y of [3,102])mTeil(grp,new THREE.BoxGeometry(54,2,2),mM,0,y,0);
   for(let i=0;i<12;i++)mTeil(grp,new THREE.BoxGeometry(50,.6,.6),mL,0,12+i*7.5,(i%2?1.5:-1.5));
+ }},
+ // Gaming-Stuhl, schlicht angedeutet: dunkler Bezug mit violetten Akzenten, Fünfstern-Fuß mit Rollen. Vorne (+z) ist die Sitzseite.
+ "gaming-stuhl":{b:70,t:70,h:135,bau(grp){
+  const mB=mFarbe("#1f1a2a"),mA=mFarbe("#5b3a8c"),mM=mFarbe("#2b2b2f");
+  for(let i=0;i<5;i++){const a=i*Math.PI*2/5,arm=mTeil(grp,new THREE.BoxGeometry(32,3,5),mM,Math.cos(a)*16,6,Math.sin(a)*16);arm.rotation.y=-a;
+   mTeil(grp,new THREE.SphereGeometry(3,10,8),mM,Math.cos(a)*31,3,Math.sin(a)*31);}
+  mTeil(grp,new THREE.CylinderGeometry(3,3,36,12),mM,0,24,0);
+  mTeil(grp,rundBox(54,10,52,4,16,3),mB,0,47,2);
+  const rl=new THREE.Group();rl.position.set(0,90,-24);rl.rotation.x=-.12;grp.add(rl);
+  mTeil(rl,rundBox(52,82,12,5,16,3),mB,0,0,0);
+  mTeil(rl,new THREE.BoxGeometry(4,70,12.4),mA,-18,0,0);mTeil(rl,new THREE.BoxGeometry(4,70,12.4),mA,18,0,0);
+  mTeil(rl,rundBox(26,12,8,3,16,2),mA,0,30,6);
+  for(const sx of [-1,1])mTeil(grp,rundBox(6,4,24,1.5,16,2),mM,sx*31,66,4);
+  for(const sx of [-1,1])mTeil(grp,new THREE.BoxGeometry(3,14,3),mM,sx*31,57,4);
  }}
 };
 function entferneMoebelMesh(e){
