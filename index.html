@@ -403,13 +403,13 @@ for(const r of [
   notiz:"Neben der Spüle, kurze Schläuche. 45 oder 60 cm breit, am 25. prüfen."},
  {id:"k-unter-ende",name:"Unterschrank (Maß offen)",breite:38,tiefe:60,hoehe:85,boden:0,x:199,z:-131.4,drehung:0,farbe:"#dfe6d3",modell:"k-unterschrank",gruppe:"g-kueche",
   notiz:"Geschlossener Unterschrank am Ende, unten kein offenes Regal. Maße angenommen."},
- {id:"pl-fenster-1",name:"Rollo dunkelblau Fenster links (Idee)",breite:100,hoehe:135,boden:92,x:175,z:357.5,gruppe:"g-plissee",modell:"rollo-kassette",farbe:"#1c2a45",drehung:180,tiefe:5,link:"https://www.kaufland.de/product/433192218/",
+ {id:"pl-fenster-1",name:"Rollo anthrazit Fenster links (Idee)",breite:100,hoehe:135,boden:92,x:175,z:357.5,gruppe:"g-plissee",modell:"rollo-kassette",farbe:"#2b2d31",drehung:180,tiefe:5,link:"https://www.kaufland.de/product/433192218/",
   notiz:"Verdunkelungsrollo mit Kassette und seitlichen Schienen, auf den Rahmen geklebt. Kein Lichtspalt an den Seiten. Größe nach Messung."},
- {id:"pl-fenster-2",name:"Rollo dunkelblau Fenster rechts (Idee)",breite:57,hoehe:135,boden:92,x:86,z:357.5,gruppe:"g-plissee",modell:"rollo-kassette",farbe:"#1c2a45",drehung:180,tiefe:5,link:"https://www.kaufland.de/product/433192218/",
+ {id:"pl-fenster-2",name:"Rollo anthrazit Fenster rechts (Idee)",breite:57,hoehe:135,boden:92,x:86,z:357.5,gruppe:"g-plissee",modell:"rollo-kassette",farbe:"#2b2d31",drehung:180,tiefe:5,link:"https://www.kaufland.de/product/433192218/",
   notiz:"Verdunkelungsrollo mit Kassette und Seitenschienen, geklebt. Größe nach Messung."},
- {id:"pl-tuer",name:"Rollo dunkelblau Balkontür (Idee)",breite:88,hoehe:215,boden:10,x:472,z:357.5,gruppe:"g-plissee",modell:"rollo-kassette",farbe:"#1c2a45",drehung:180,tiefe:5,link:"https://www.kaufland.de/product/433192218/",
+ {id:"pl-tuer",name:"Rollo anthrazit Balkontür (Idee)",breite:88,hoehe:215,boden:10,x:472,z:357.5,gruppe:"g-plissee",modell:"rollo-kassette",farbe:"#2b2d31",drehung:180,tiefe:5,link:"https://www.kaufland.de/product/433192218/",
   notiz:"Verdunkelungsrollo mit Kassette und Seitenschienen auf dem Türflügel, geht beim Öffnen mit. Größe nach Messung."},
- {id:"pl-fest",name:"Rollo dunkelblau festes Glas (Idee)",breite:50,hoehe:215,boden:10,x:390.5,z:357.5,gruppe:"g-plissee",modell:"rollo-kassette",farbe:"#1c2a45",drehung:180,tiefe:5,link:"https://www.kaufland.de/product/433192218/",
+ {id:"pl-fest",name:"Rollo anthrazit festes Glas (Idee)",breite:50,hoehe:215,boden:10,x:390.5,z:357.5,gruppe:"g-plissee",modell:"rollo-kassette",farbe:"#2b2d31",drehung:180,tiefe:5,link:"https://www.kaufland.de/product/433192218/",
   notiz:"Festes Glasteil: Kassette und Schienen werden auf den Rahmen geklebt. Größe nach Messung."},
  {id:"deko-teppich",name:"Teppich blau (Idee)",breite:120,tiefe:160,hoehe:1,boden:0,x:480,z:180.5,drehung:0,farbe:"#2f4b7c",modell:"teppich-blau",gruppe:"g-deko",
   notiz:"Farbidee: flacher blauer Teppich unter dem Couchtisch, etwa 120 x 160 cm, Kurzflor mit flacher Kante, damit der Saugroboter drüberfährt."},
@@ -1560,7 +1560,7 @@ const MODELLE={
  // Verdunkelungsrollo mit Kassette oben und seitlichen Führungsschienen, halb heruntergelassen. Vorne (+z) zeigt in den Raum.
  "rollo-kassette":{b:100,t:5,h:150,bau(grp){
   const B=grp.userData&&grp.userData.b||100,H=grp.userData&&grp.userData.h||150;
-  const mS=mFarbe("#1c2a45"),mT=mFarbe("#243a63");
+  const mS=mFarbe("#2b2d31"),mT=mFarbe("#3c3f45");
   mTeil(grp,new THREE.BoxGeometry(100,7,5),mS,0,146.5,0);
   for(const x of [-49,49])mTeil(grp,new THREE.BoxGeometry(2,143,2.4),mS,x,71.5,-1);
   const lang=143*.55;
@@ -2491,7 +2491,7 @@ const WK_LISTE=[
  {id:"couchtisch",name:"Couchtisch TREND WERK Lift, Eiche Artisan",preis:110,shop:"otto",liefer:"wenige Tage",link:"https://www.otto.de/p/trend-werk-couchtisch-lift-sofatisch-mit-metallfuessen-und-stauraum-92-50-cm-45-65-cm-hoehenverstellbar-verstecktem-fach-offener-ablage-S08KG05P/?variationId=SJNUWNU3FB4X"},
  {id:"kallax",name:"KALLAX 77 × 147, schwarzbraun",preis:59.99,shop:"ikea",liefer:"nicht angegeben",link:"https://www.ikea.com/de/de/p/kallax-regal-schwarzbraun-20275885/"},
  {id:"bretter",name:"2 Wandbretter Dolle Big Boy, Eiche 115",preis:67.6,shop:"bauhaus",liefer:"2–5 Arbeitstage",link:"https://www.bauhaus.info/wandboards/dolle-wandboard-big-boy/p/22873215"},
- {id:"rollos",name:"4 Verdunkelungsrollos, blau",preis:215.6,shop:"kaufland",liefer:"1–2 Wochen",link:"https://www.kaufland.de/product/433192218/",hinweis:"Preis für 120 × 150. Erst nach dem Messen am 16.01. bestellen."},
+ {id:"rollos",name:"4 Verdunkelungsrollos, anthrazit",preis:215.6,shop:"kaufland",liefer:"1–2 Wochen",link:"https://www.kaufland.de/product/433192218/",hinweis:"Preis für 120 × 150. Erst nach dem Messen am 16.01. bestellen."},
  {id:"laeufer",name:"Läufer blau hinter dem Sofa",preis:64.99,shop:"otto",liefer:"nicht geprüft",link:"https://www.otto.de/p/laeufer-sky-rechteckig-hoehe-11-mm-kurzflor-vintage-look-flur-diele-S05BX094/",hinweis:"Ab-Preis, nur ein Beispiel."},
  {k:"Bad und Haushalt"},
  {id:"waschmaschine",name:"Waschmaschine Hisense WF3S8043BB3, schwarz",preis:339,shop:"hok",liefer:"auf Lager; der Shop hat vom 21.12. bis 03.01. Betriebsferien",link:"https://www.homeofkitchen.shop/haushaltsgeraete/Hisense-Gorenje/Hisense-Markenshop/Hisense-Waeschepflege/WF3S8043BB3.html",hinweis:"8 kg, Energieklasse A, 1400 U/min, 59,5 × 84,5 × 51 cm, 5 Jahre Garantie."},
