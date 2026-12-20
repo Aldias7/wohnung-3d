@@ -381,7 +381,7 @@ for(const r of [
   notiz:"Dolle Wandboard Big Boy, Eiche, 115 x 25 x 5 cm, unsichtbare Halterung dabei, trägt 30 kg. Bei Bauhaus bestellbar (Stand 19.12.2026). Ob Massivholz oder Dekor, steht nicht auf der Seite."},
  {id:"kallax-bett",name:"KALLAX liegend schwarzbraun am Bettende",breite:147,tiefe:39,hoehe:77,boden:0,x:231.5,z:76.65,drehung:270,farbe:"#2a2421",modell:"kallax-liegend",preis:"59,99 €",link:"https://www.ikea.com/de/en/p/kallax-shelving-unit-black-brown-20275885",
   notiz:"IKEA KALLAX 77 x 147, liegend als Sideboard, 8 Fächer, steht flach auf dem Boden. Fächer später mit Türen, Schubladen oder Boxen füllen, offene Fächer für Figuren. Preis ohne Einsätze (Stand 19.12.2026)."},
- {id:"flur-schrank",name:"Schwebetürenschrank NATA 150 schwarz mit Eiche",breite:150,tiefe:58,hoehe:205,boden:0,x:377,z:-95,drehung:90,farbe:"#18191c",modell:"schrank-nata-150",preis:"493,05 €",link:"https://masseno.de/schiebeturenschranke/42232-schrank-nata-schwarz-150-5901783546561.html",
+ {id:"flur-schrank",name:"Schwebetürenschrank NATA 150, Eiche Artisan, schwarze Beschläge",breite:150,tiefe:58,hoehe:205,boden:0,x:377,z:-95,drehung:90,farbe:"#18191c",modell:"schrank-nata-150",preis:"493,05 €",link:"https://masseno.de/products/schrank-nata?variant=68319243108654",
   notiz:"Möbel Kraft Schwebetürenschrank 150 x 198,5 x 55 cm, Schwarz, eine Tür mit Lamellen in Asteiche, eine mit Spiegel, Sockel 10 cm (Stand 19.12.2026). Steht am Pfeiler, bis zur Wand zum Wohnzimmer bleiben etwa 10 cm. Der Lichtschalter sitzt in diesem Spalt (Lage geschätzt, bitte nachmessen)."},
  {id:"flur-garderobe",name:"Garderoben-Set CALLAO",breite:128.5,tiefe:30,hoehe:195,boden:0,x:243.5,z:-173,drehung:270,farbe:"#c6a06c",modell:"garderobe-callao",preis:"392,99 €",link:"https://www.lomado.de/Garderoben-Set-modern-inkl-Sitzpolster-Eiche-mit-schwarz-CALLAO-161",
   notiz:"Lomado Garderoben-Set CALLAO-161, 128,5 x 195 x 30 cm, mittig an der linken Flurwand (Stand 19.12.2026)."},
@@ -1693,19 +1693,19 @@ const MODELLE={
   }
  }},
  // Schwebetürenschrank Masseno NATA 150, 150 x 205 x 58 cm, nach dem Produktfoto: schwarzer Korpus mit Sockel,
- // drei Schiebetüren in silbernen Alu-Rahmen: links und rechts Eiche mit vier waagerechten Silberleisten, in der Mitte Spiegel.
+ // Variante Eiche Artisan mit schwarzen Beschlägen: drei Schiebetüren in schwarzen Rahmen, links und rechts Eiche mit vier waagerechten schwarzen Leisten, in der Mitte Spiegel.
  // Innen laut Shop eine Kleiderstange und vier Schubladen; die genaue Aufteilung zeigt die Seite nicht (hier angenommen).
  "schrank-nata-150":{b:150,t:58,h:205,bau(grp){
-  const mS=mFarbe("#18191c"),mSo=mFarbe("#111214"),mL=mMat(MTX.artisan,"#b98a55",.95),mAl=mFarbe("#c9ccd1");
+  const mS=mFarbe("#18191c"),mSo=mFarbe("#111214"),mL=mMat(MTX.artisan,"#b98a55",.95),mAl=mFarbe("#c9ccd1"),mR=mFarbe("#16171a");
   mSchatten(grp,150,58);
   mTeil(grp,new THREE.BoxGeometry(150,8,56),mSo,0,4,-1);
   if(!moebelOffen){
    mTeil(grp,new THREE.BoxGeometry(150,197,54),mS,0,106.5,-2);
    for(const [x,z,sp] of [[-48.5,27.4,0],[0,25.6,1],[48.5,27.4,0]]){
-    mTeil(grp,rundBox(49,189,1.6,.2,90,1,true),mAl,x,106.5,z);
+    mTeil(grp,rundBox(49,189,1.6,.2,90,1,true),mR,x,106.5,z);
     if(sp)mTeil(grp,new THREE.PlaneGeometry(45,185),new THREE.MeshBasicMaterial({color:0xc4ced2}),x,106.5,z+.85);
     else{mTeil(grp,new THREE.BoxGeometry(45,185,.6),mL,x,106.5,z+.75);
-     for(let i=1;i<5;i++)mTeil(grp,new THREE.BoxGeometry(45,.8,.3),mAl,x,14+i*37,z+1.15);}
+     for(let i=1;i<5;i++)mTeil(grp,new THREE.BoxGeometry(45,.8,.3),mR,x,14+i*37,z+1.15);}
    }
   }else{
    const mB=mFarbe("#34363b");
@@ -2470,7 +2470,7 @@ const WK_LISTE=[
  {id:"lowboard",name:"TV-Lowboard CALLAO 124",preis:202.34,shop:"lomado",liefer:"19–21 Tage",link:"https://www.lomado.de/TV-Lowboard-124-cm-breit-Eiche-mit-schwarz-CALLAO-161",an:true},
  {id:"garderobe",name:"Garderoben-Set CALLAO",preis:392.99,shop:"lomado",liefer:"19–21 Tage",link:"https://www.lomado.de/Garderoben-Set-modern-inkl-Sitzpolster-Eiche-mit-schwarz-CALLAO-161",an:true},
  {id:"schrank-kraft",name:"Flurschrank Möbel Kraft 150, schwarz mit Lamellen (Alternative)",preis:705,shop:"kraft",liefer:"steht nicht auf der Seite, Termin per Anruf",link:"https://www.moebel-kraft.de/artikel/40133296",hinweis:"Ohne Kraft-Karte. Mit Karte 412,43 €. 150 × 198,5 × 55 cm."},
- {id:"schrank-nata",name:"Flurschrank Masseno NATA 150, schwarz mit Eiche",preis:493.05,shop:"masseno",liefer:"26–28 Werktage",link:"https://masseno.de/schiebeturenschranke/42232-schrank-nata-schwarz-150-5901783546561.html",hinweis:"150 × 205 × 58 cm, 3 Schiebetüren, Spiegel, 4 Schubladen. Steht so in der 3D-Ansicht."},
+ {id:"schrank-nata",name:"Flurschrank Masseno NATA 150, Eiche Artisan, schwarze Beschläge",preis:493.05,shop:"masseno",liefer:"26–28 Werktage",link:"https://masseno.de/products/schrank-nata?variant=68319243108654",hinweis:"150 × 205 × 58 cm, 3 Schiebetüren, Spiegel, 4 Schubladen. Steht so in der 3D-Ansicht."},
  {k:"Fürs Bett"},
  {id:"lattenrost",name:"Lattenrost 140 × 200, starr (Beco Royal Duo NV)",preis:95,shop:"beco",liefer:"nicht angegeben",link:"https://beco-matratzen.de/kategorie/lattenroste/nicht-verstellbar/lattenrost-140-x-200-cm-nicht-verstellbar/",hinweis:"Ab-Preis. Erst kaufen, wenn klar ist, dass er ins Bett passt."},
  {id:"matratze",name:"Matratze 140 × 200",preis:null,shop:"offen",hinweis:"Noch aussuchen."},
