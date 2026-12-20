@@ -385,7 +385,7 @@ for(const r of [
   notiz:"Möbel Kraft Schwebetürenschrank 150 x 198,5 x 55 cm, Schwarz, eine Tür mit Lamellen in Asteiche, eine mit Spiegel, Sockel 10 cm (Stand 19.12.2026). Steht am Pfeiler, bis zur Wand zum Wohnzimmer bleiben etwa 10 cm. Der Lichtschalter sitzt in diesem Spalt (Lage geschätzt, bitte nachmessen)."},
  {id:"flur-garderobe",name:"Garderoben-Set CALLAO",breite:128.5,tiefe:30,hoehe:195,boden:0,x:243.5,z:-173,drehung:270,farbe:"#c6a06c",modell:"garderobe-callao",preis:"392,99 €",link:"https://www.lomado.de/Garderoben-Set-modern-inkl-Sitzpolster-Eiche-mit-schwarz-CALLAO-161",
   notiz:"Lomado Garderoben-Set CALLAO-161, 128,5 x 195 x 30 cm, mittig an der linken Flurwand (Stand 19.12.2026)."},
- {id:"bad-waschmaschine",name:"Waschmaschine auf Schwingungsdämpfern",breite:60,tiefe:60,hoehe:85,boden:2.4,x:183,z:-230,drehung:180,farbe:"#f2f2f0",gruppe:"g-wm",modell:"waschmaschine-60",
+ {id:"bad-waschmaschine",name:"Waschmaschine Hisense WF3S8043BB3, schwarz",breite:59.5,tiefe:51,hoehe:84.5,boden:2.4,x:183,z:-230,drehung:180,farbe:"#2a2b2f",gruppe:"g-wm",modell:"waschmaschine-hisense",preis:"339,00 €",link:"https://www.homeofkitchen.shop/haushaltsgeraete/Hisense-Gorenje/Hisense-Markenshop/Hisense-Waeschepflege/WF3S8043BB3.html",
   notiz:"Waschmaschine im Bad neben dem Waschbecken, Frischwasser vorhanden, Siphon muss getauscht werden. Steht auf 4 McFilter Schwingungsdämpfern (6,5 cm Durchmesser, 2,4 cm hoch, schwarz, Amazon B0CS3CN3WG)."},
  {id:"bad-regal",name:"Überbauregal VCM Tubas schwarz",breite:67.5,tiefe:25,hoehe:72,boden:88,x:184.25,z:-211.5,drehung:180,farbe:"#1b1c1f",gruppe:"g-wm",modell:"ueberbauregal-tubas",preis:"29,99 €",link:"https://www.bauhaus.info/waschmaschinenregale/vcm-waschmaschinenregal-tubas/p/29875461",
   notiz:"Ganz schwarzes Metallregal über der Waschmaschine, 67,5 x 160 x 25 cm, passt zum schwarzen Spiegelrahmen. Die Nische ist laut Plan 69 cm breit: vor dem Kauf nachmessen, es muss mindestens 68 cm frei sein (Stand 19.12.2026)."},
@@ -1475,6 +1475,18 @@ const MODELLE={
   const r=mTeil(grp,new THREE.TorusGeometry(15,2.2,10,32),mFarbe("#c9ccd1"),0,42,28.4);
   mTeil(grp,new THREE.CircleGeometry(13,32),new THREE.MeshBasicMaterial({color:0x5b6670}),0,42,28.6);
  }},
+ // Hisense WF3S8043BB3, 59,5 x 84,5 x 51 cm, nach dem Produktfoto: mattschwarzer Korpus, schwarze Blende mit Chrom-Drehknopf, schwarzer Türring.
+ "waschmaschine-hisense":{b:59.5,t:51,h:84.5,bau(grp){
+  const mK=mFarbe("#2a2b2f"),mD=mFarbe("#131416"),mC=mFarbe("#c9ccd1");
+  mSchatten(grp,59.5,51);
+  mTeil(grp,rundBox(59.5,84.5,49,1.5,30,2),mK,0,42.25,-1);
+  mTeil(grp,new THREE.BoxGeometry(56,10,.6),mD,0,77,23.8);
+  mTeil(grp,new THREE.BoxGeometry(14,5,.4),mFarbe("#1c1d20"),-19,77,24.2);
+  const kn=mTeil(grp,new THREE.CylinderGeometry(2.6,2.6,1.6,20),mC,0,77,24.6);kn.rotation.x=Math.PI/2;
+  mTeil(grp,new THREE.BoxGeometry(11,4,.4),mFarbe("#3d4a55"),15,77,24.2);
+  mTeil(grp,new THREE.TorusGeometry(17,3.2,10,36),mD,0,40,24);
+  mTeil(grp,new THREE.CircleGeometry(14,32),new THREE.MeshBasicMaterial({color:0x4a535c}),0,40,24.3);
+ }},
  // Waschmaschinen-Überbauregal zum Hinstellen (ohne Bohren), 66 x 162 x 30 cm, drei Ablagen oben. Vorne (+z).
  // Als Möbel zählt nur der obere Teil ab 86 cm (über der Waschmaschine); die Beine reichen im Modell bis zum Boden.
  "ueberbauregal-66":{b:63,t:25,h:76,bau(grp){
@@ -2459,6 +2471,7 @@ const WK_SHOPS={
  bauhaus:{name:"Bauhaus",versandText:"Versand steht dort erst im Warenkorb"},
  beco:{name:"Beco Matratzen",versandText:"Versand frei"},
  kaufland:{name:"Kaufland",versand:4.9,versandText:"Versand 4,90 €"},
+ hok:{name:"Home of Kitchen",versandText:"Spedition kommt dazu, der Betrag steht dort erst im Warenkorb"},
  elektro:{name:"Elektronikhandel",versandText:"meist versandkostenfrei"},
  offen:{name:"Noch aussuchen",versandText:""}
 };
@@ -2481,7 +2494,7 @@ const WK_LISTE=[
  {id:"rollos",name:"4 Verdunkelungsrollos, blau",preis:215.6,shop:"kaufland",liefer:"1–2 Wochen",link:"https://www.kaufland.de/product/433192218/",hinweis:"Preis für 120 × 150. Erst nach dem Messen am 16.01. bestellen."},
  {id:"laeufer",name:"Läufer blau hinter dem Sofa",preis:64.99,shop:"otto",liefer:"nicht geprüft",link:"https://www.otto.de/p/laeufer-sky-rechteckig-hoehe-11-mm-kurzflor-vintage-look-flur-diele-S05BX094/",hinweis:"Ab-Preis, nur ein Beispiel."},
  {k:"Bad und Haushalt"},
- {id:"waschmaschine",name:"Waschmaschine",preis:null,shop:"offen",hinweis:"Noch aussuchen."},
+ {id:"waschmaschine",name:"Waschmaschine Hisense WF3S8043BB3, schwarz",preis:339,shop:"hok",liefer:"auf Lager; der Shop hat vom 21.12. bis 03.01. Betriebsferien",link:"https://www.homeofkitchen.shop/haushaltsgeraete/Hisense-Gorenje/Hisense-Markenshop/Hisense-Waeschepflege/WF3S8043BB3.html",hinweis:"8 kg, Energieklasse A, 1400 U/min, 59,5 × 84,5 × 51 cm, 5 Jahre Garantie."},
  {id:"badregal",name:"Überbauregal VCM Tubas, schwarz",preis:29.99,shop:"bauhaus",liefer:"3–4 Arbeitstage",link:"https://www.bauhaus.info/waschmaschinenregale/vcm-waschmaschinenregal-tubas/p/29875461"},
  {id:"waeschestaender",name:"Wäscheständer Leifheit Pegasus 150 Solid Slim",preis:36.09,shop:"otto",liefer:"4–5 Werktage"},
  {id:"robby",name:"Robby: MOVA E40 Ultra",preis:329,shop:"elektro",liefer:"1–3 Werktage",link:"https://www.guenstiger.de/Produkt/Mova/E40_Ultra.html"}
