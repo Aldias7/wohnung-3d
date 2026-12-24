@@ -342,7 +342,7 @@ const S={moebel:{},gruppen:{},offen:{},weg:{},wegOffen:{},bestaetigt:{},einst:{n
 let moebelOffen=false;
 // Einzeln geöffnete Möbel (Antippen öffnet und schließt). moebelOffen gilt nur während des Baus eines Modells.
 const offenIds=new Set();
-const OFFEN_MODELLE=["sofa-ablage-liege","tvwand-merax","couchtisch-rund","garderobe-bank-100","bett-muskel-140","bett-muskel-140-gedreht","bett-joel-140","bett-callao-140","couchtisch-trendwerk","couchtisch-woltu","schrank-lamellen-150","schrank-nata-150"];
+const OFFEN_MODELLE=["sofa-ablage-liege","tvwand-merax","couchtisch-rund","couchtisch-mossora","garderobe-bank-100","bett-muskel-140","bett-muskel-140-gedreht","bett-joel-140","bett-callao-140","couchtisch-trendwerk","couchtisch-woltu","schrank-lamellen-150","schrank-nata-150"];
 const kannAuf=d=>!!d&&!d.abgelegt&&(Object.prototype.hasOwnProperty.call(OFFEN,d.id)||OFFEN_MODELLE.includes(d.modell));
 let laufPos=null,lokalOk=true;
 (function laden(){
@@ -363,13 +363,13 @@ for(const r of [
   notiz:"Gehört zum Schlafsofa. Klappt hoch, darunter ist Stauraum."},
  {id:"bett-muskel",name:"Stauraumbett Muskel 140 x 200",breite:170,tiefe:219,hoehe:91,boden:0,x:87,z:111.5,drehung:0,farbe:"#4b4a4f",modell:"bett-muskel-140-gedreht",preis:"390,30 €",link:"https://www.amazon.de/dp/B0HRYRJJXP",
   notiz:"Amazon, Marke Muskel, 219 x 170 x 91 cm, grauer Stoff mit Walnussoptik, Lattenrost dabei, ohne Matratze. Liegefläche klappt am Fußende hoch, Kopfteil mit LED und USB, links oder rechts montierbar. Steht mit dem Kopf an der Türwand, hinter der offenen Zimmertür. Würfelfächer und Fußende sind frei (Stand 24.12.2026)."},
- {id:"tvwand-merax",name:"TV-Wand Merax, Eiche/Schwarz",breite:180,tiefe:30,hoehe:45,boden:0,x:566,z:216,drehung:90,farbe:"#c6a06c",gruppe:"g-tv",modell:"tvwand-merax",preis:"136,90 €",link:"https://www.amazon.de/dp/B0HSCKX6CV",
-  notiz:"Amazon, 180 x 30 x 170 cm. Der Fernseher steht einfach auf dem Lowboard (bis 45 kg). Regalpaneel und Wandbrett werden an der Wand festgeschraubt. Warmes Licht unter dem Wandbrett, per App steuerbar."},
- {id:"tvwand-paneel",name:"TV-Wand Merax: Regalpaneel",breite:40,tiefe:20,hoehe:125,boden:45,x:571,z:146,drehung:90,farbe:"#c6a06c",gruppe:"g-tv",modell:"tvwand-merax-paneel",
-  notiz:"Gehört zur TV-Wand, wird an der Wand festgeschraubt."},
- {id:"tvwand-brett",name:"TV-Wand Merax: Wandbrett mit Licht",breite:140,tiefe:20,hoehe:2.4,boden:152.6,x:571,z:236,drehung:90,farbe:"#1c1c1f",gruppe:"g-tv",modell:"tvwand-merax-brett",
-  notiz:"Gehört zur TV-Wand, wird an der Wand festgeschraubt. Unten warmes Licht."},
- {id:"fernseher",name:"Fernseher (124 x 72 cm)",breite:124,tiefe:24,hoehe:75.5,boden:45,x:566,z:236,drehung:90,farbe:"#131416",gruppe:"g-tv",modell:"tv-124",
+ {id:"besta-tvbank",name:"IKEA BESTÅ TV-Bank, Nussbaum",breite:180,tiefe:42,hoehe:38,boden:0,x:558,z:266,drehung:90,farbe:"#825a3b",gruppe:"g-tv",modell:"besta-180-nuss",preis:"145,00 €",link:"https://www.ikea.com/de/de/p/besta-tv-bank-mit-tueren-schwarzbraun-lappviken-braun-nussbaumnachbildung-s09612171/",
+  notiz:"180 x 42 x 38 cm, Korpus schwarzbraun, drei Nussbaumtüren, ohne Beine. 5 cm von der Wand, wegen der Steckdosen dahinter. Laut IKEA an der Wand verankern."},
+ {id:"billy-1",name:"BILLY/OXBERG Glastür, Nussbaum (1)",breite:40,tiefe:30,hoehe:202,boden:0,x:567,z:106,drehung:90,farbe:"#8b6241",gruppe:"g-billy",modell:"billy-oxberg-nuss",preis:"84,99 €",link:"https://www.ikea.com/de/de/p/billy-oxberg-buecherregal-mit-glastuer-braun-nussbaumnachbildung-klarglas-s09581829/",
+  notiz:"40 x 30 x 202 cm, für die Figuren, weit weg vom Fenster. Wandverankerung nötig. Zum Öffnen der Tür den Schreibtischstuhl wegschieben."},
+ {id:"billy-2",name:"BILLY/OXBERG Glastür, Nussbaum (2)",breite:40,tiefe:30,hoehe:202,boden:0,x:567,z:146,drehung:90,farbe:"#8b6241",gruppe:"g-billy",modell:"billy-oxberg-nuss",preis:"84,99 €",link:"https://www.ikea.com/de/de/p/billy-oxberg-buecherregal-mit-glastuer-braun-nussbaumnachbildung-klarglas-s09581829/",
+  notiz:"40 x 30 x 202 cm, steht direkt neben der ersten Vitrine. Wandverankerung nötig."},
+ {id:"fernseher",name:"Fernseher (124 x 72 cm)",breite:124,tiefe:24,hoehe:75.5,boden:38,x:558,z:266,drehung:90,farbe:"#131416",gruppe:"g-tv",modell:"tv-124",
   notiz:"Maße wie angegeben: 124 breit, 72 hoch, 5 dick, Füße 3,5 hoch und 24 tief. Form der Füße angenommen."},
  {id:"schreibtisch",name:"Schreibtisch (160 x 80)",breite:160,tiefe:80,hoehe:75,boden:0,x:502,z:44,drehung:0,farbe:"#1f2024",gruppe:"g-pc",modell:"schreibtisch-160",
   notiz:"Nach Foto: schwarze Platte 160 x 80 cm. Höhe und Gestell angenommen. Steht in der Ecke neben der Zimmertür, Steckdose direkt daneben. Die Heizung bleibt frei."},
@@ -425,8 +425,8 @@ for(const r of [
   notiz:"Platz für die Saug-Wisch-Station an der Fensterwand, neben der Heizung. Kabel an der Wand entlang zur Steckdose (etwa 26 cm neben dem Balkontür-Rahmen, 20 cm hoch, rund 60 cm entfernt). Davor bleiben 50 cm frei zum Anfahren."},
  {id:"waeschestaender",name:"Wäscheständer Leifheit Pegasus 150 Solid Slim (zusammengeklappt)",breite:54.5,tiefe:7,hoehe:94.5,preis:"36,09 €",boden:0,x:7,z:300,drehung:90,farbe:"#cfd3d8",modell:"waeschestaender-zu",
   notiz:"Flügel-Wäscheständer, zusammengeklappt an der linken Wand neben dem Fenster. Zum Trocknen rausholen und im Raum aufstellen, im Winter am besten vor die Heizung und oft stoßlüften. Zusammengeklappt 94,5 x 54,5 x 7 cm, aufgebaut 157 x 55 x 87 cm, 15 m Leine, standfest auch draußen. Schwarze Version (Black) gibt es z. B. bei Otto. Den Stecker vom Verteiler unten an der Steckdose nicht einquetschen."},
- {id:"couchtisch-rund",name:"Couchtisch rund mit Hubplatte",breite:68,tiefe:68,hoehe:48.5,boden:0,x:402,z:264,drehung:270,farbe:"#c6a06c",modell:"couchtisch-rund",preis:"124,99 €",link:"https://www.amazon.de/dp/B0G473HFXQ",
-  notiz:"Amazon (Mossora), 68 cm rund, Platte hebt von 48 auf 64 cm. Geheimfach unter der Platte, dazu zwei Fächer hinter einer Schiebetür. Keine Rollen, steht bis zum Boden."},
+ {id:"couchtisch-mossora",name:"Couchtisch Mossora rund mit Liftplatte",breite:68,tiefe:68,hoehe:48,boden:0,x:402,z:264,drehung:270,farbe:"#825a3b",modell:"couchtisch-mossora",preis:"119,99 €",link:"https://www.amazon.de/dp/B0G46TN9KJ",
+  notiz:"Amazon, 68 cm rund, 48 cm hoch, Platte hebt auf 64 cm. Trommelsockel bis zum Boden, Schiebetür mit schwarzem Griff, keine Rollen."},
  {id:"k-platte-hinten",name:"Arbeitsplatte hinten (neu, Holzoptik)",breite:218,tiefe:60,hoehe:3,boden:85,x:109,z:-131.4,drehung:0,farbe:"#c6a06c",modell:"k-platte-218",gruppe:"g-kueche",
   notiz:"Neue Arbeitsplatte in Holzoptik, auf Maß zugeschnitten, mit Ausschnitt fürs Becken."},
  {id:"k-platte-links",name:"Arbeitsplatte links (neu, Holzoptik)",breite:31.4,tiefe:60,hoehe:3,boden:85,x:30,z:-85.7,drehung:270,farbe:"#c6a06c",modell:"k-platte-31",gruppe:"g-kueche",
@@ -447,7 +447,7 @@ S.gruppen["g-plissee"]=saeubereGruppe({id:"g-plissee",name:"Rollos"},"g-plissee"
 S.gruppen["g-kueche"]=saeubereGruppe({id:"g-kueche",name:"Küche (Entwurf)"},"g-kueche");
 S.gruppen["g-wm"]=saeubereGruppe({id:"g-wm",name:"Waschmaschine mit Regal"},"g-wm");
 S.gruppen["g-bretter"]=saeubereGruppe({id:"g-bretter",name:"Wandboard und Regalpaneel"},"g-bretter");
-for(const g of [{id:"g-tv",name:"Fernseher mit TV-Wand"},{id:"g-sofa",name:"Schlafsofa"},{id:"g-pc",name:"Schreibtisch-Platz"}])S.gruppen[g.id]=saeubereGruppe(g,g.id);
+for(const g of [{id:"g-tv",name:"Fernseher mit TV-Bank"},{id:"g-billy",name:"Zwei BILLY-Vitrinen"},{id:"g-sofa",name:"Schlafsofa"},{id:"g-pc",name:"Schreibtisch-Platz"}])S.gruppen[g.id]=saeubereGruppe(g,g.id);
 function sichere(){try{localStorage.setItem(KEY,JSON.stringify({m:S.moebel,g:S.gruppen,o:S.offen,w:S.weg,wo:S.wegOffen,b:S.bestaetigt,e:S.einst,p:laufPos}));}catch(e){lokalOk=false;}}
 
 
@@ -1149,6 +1149,15 @@ const MTX={
   for(let i=0;i<520;i++){const y=r()*k.ph,l=50+r()*330,x=r()*k.pw;g.fillStyle=r()<.62?"rgba(104,70,36,"+(.07+r()*.15)+")":"rgba(246,222,178,"+(.05+r()*.1)+")";for(const dx of [0,-k.pw])g.fillRect(x+dx,y,l,.7+r()*1.5);}
   for(let i=0;i<9;i++){const x=r()*k.pw,y=r()*k.ph,a=3+r()*5,l=14+r()*40;for(const dx of [0,-k.pw,k.pw]){g.fillStyle="rgba(70,45,24,.55)";g.beginPath();g.ellipse(x+dx,y,a*1.7,a,0,0,7);g.fill();g.fillStyle="rgba(38,24,14,.8)";g.beginPath();g.ellipse(x+dx,y,a*.8,a*.45,0,0,7);g.fill();g.fillStyle="rgba(48,30,16,.6)";g.fillRect(x+dx-l/2,y-.6,l,1.3);}}
   korn(k,7);}),
+ // Nussbaum (IKEA-Nachbildung nach Produktfoto): warmes Mittelbraun, ruhige feine Maserung in Längsrichtung (u)
+ nussbaum:()=>txBau("nussbaum",512,512,90,90,k=>{const g=k.g,r=k.r;k.rect(0,0,90,90,"#825a3b");
+  for(let i=0;i<40;i++){const y=r()*k.ph,h=5+r()*24;g.fillStyle=r()<.5?"rgba(70,42,22,"+(.05+r()*.08)+")":"rgba(176,132,92,"+(.05+r()*.08)+")";for(const dy of [0,-k.ph])g.fillRect(0,y+dy,k.pw,h);}
+  for(let i=0;i<700;i++){const y=r()*k.ph,l=40+r()*300,x=r()*k.pw;g.fillStyle=r()<.6?"rgba(52,30,14,"+(.08+r()*.15)+")":"rgba(190,148,106,"+(.05+r()*.1)+")";for(const dx of [0,-k.pw])g.fillRect(x+dx,y,l,.6+r()*1.2);}
+  korn(k,7);}),
+ // Schwarzbraun (BESTÅ-Korpus): fast schwarz mit schwacher Maserung
+ schwarzbraun:()=>txBau("schwarzbraun",512,256,90,45,k=>{const g=k.g,r=k.r;k.rect(0,0,90,45,"#2b2523");
+  for(let i=0;i<420;i++){const y=r()*k.ph,l=40+r()*280,x=r()*k.pw;g.fillStyle=r()<.55?"rgba(0,0,0,"+(.12+r()*.2)+")":"rgba(140,118,104,"+(.04+r()*.07)+")";for(const dx of [0,-k.pw])g.fillRect(x+dx,y,l,.6+r()*1.1);}
+  korn(k,6);}),
  // weicher Schatten auf dem Boden unter dem Möbel
  schatten:()=>{if(TX.schatten)return TX.schatten;const c=document.createElement("canvas");c.width=c.height=128;const g=c.getContext("2d"),im=g.createImageData(128,128);
   for(let y=0;y<128;y++)for(let x=0;x<128;x++){const u=Math.min(x,127-x)/26,w=Math.min(y,127-y)/26,a=Math.min(1,u)*Math.min(1,w),s=a*a*(3-2*a);im.data[(y*128+x)*4+3]=Math.round(s*110);}
@@ -1345,6 +1354,52 @@ const MODELLE={
   const dy=O?14:0,dz=O?12:0;
   if(O)for(const x of [-14,14])for(const z of [-6,8]){const b=mTeil(grp,new THREE.BoxGeometry(1.4,19,1.4),mS,x,54,z+3);b.rotation.x=.65;}
   mTeil(grp,new THREE.CylinderGeometry(34,34,2.4,56),mE,0,47.3+dy,dz);
+ }},
+ // IKEA BESTÅ TV-Bank, 180 x 42 x 38 cm, nach Produktfoto: Korpus schwarzbraun, drei Nussbaumtüren ohne Griffe (Drücken zum Öffnen),
+ // steht direkt auf dem Boden, Kabelausschnitt hinten in der Deckplatte. Türen 2 cm vor dem Korpus. Vorne ist +z.
+ "besta-180-nuss":{b:180,t:42,h:38,bau(grp){
+  const CM=90,mK=mMat(MTX.schwarzbraun,"#2b2523",1),mI=mMat(MTX.schwarzbraun,"#2b2523",.75),mN=mMat(MTX.nussbaum,"#825a3b",1.04);
+  mSchatten(grp,180,42);
+  for(const y of [1,37])mTeil(grp,rundBox(180,2,40,.2,CM,1),mK,0,y,-1);
+  for(const x of [-89,-30,30,89])mTeil(grp,rundBox(2,34,40,.2,CM,1),mK,x,19,-1);
+  mTeil(grp,new THREE.BoxGeometry(178,34,.6),mI,0,19,-20.4);
+  if(moebelOffen)for(const x of [-59.5,0,59.5])mTeil(grp,new THREE.BoxGeometry(56.5,1.4,37),mK,x,19,-2);
+  else for(const x of [-60,0,60])mTeil(grp,rundBox(59.6,37.6,2,.2,CM,1,true),mN,x,19,20);
+  mTeil(grp,new THREE.BoxGeometry(14,.2,4),mFarbe("#0b0a0a"),0,38,-16);
+ }},
+ // IKEA BILLY mit OXBERG-Glastür, 40 x 30 x 202 cm, nach Produktfoto: Nussbaum, Sockel 8 cm bis zum Boden, Glastür mit Rahmen und
+ // Mittelsprosse, runder Holzknopf rechts, fünf Böden. Höhen der Böden aus dem Foto abgelesen (ungefähr).
+ "billy-oxberg-nuss":{b:40,t:30,h:202,bau(grp){
+  const CM=90,n=f=>mMat(MTX.nussbaum,"#825a3b",f),mN=n(1.1),mI=n(.82),mB=n(1);
+  mSchatten(grp,40,30);
+  for(const x of [-19.1,19.1])mTeil(grp,rundBox(1.8,202,28,.2,CM,1,true),mN,x,101,-1);
+  mTeil(grp,rundBox(36.4,1.8,28,.2,CM,1),mN,0,201.1,-1);
+  mTeil(grp,rundBox(36.4,8,1.6,.2,CM,1),mN,0,4,11.6);
+  mTeil(grp,new THREE.BoxGeometry(36.4,192,.6),mI,0,105,-14.4);
+  mTeil(grp,rundBox(36.4,1.8,26.6,.2,CM,1),mB,0,8.9,-.8);
+  for(const y of [43,76,107,141,171])mTeil(grp,rundBox(36.4,1.8,26,.2,CM,1),mB,0,y,-1);
+  if(moebelOffen)return;
+  for(const x of [-18,18])mTeil(grp,rundBox(3.8,193.6,2,.2,CM,1,true),mN,x,105,14);
+  for(const [y,h] of [[10.2,4],[106.5,5],[199.9,3.8]])mTeil(grp,rundBox(32.2,h,2,.2,CM,1),mN,0,y,14);
+  const glas=new THREE.MeshBasicMaterial({color:0xdfeaf0,transparent:true,opacity:.1,depthWrite:false});
+  for(const [y0,y1] of [[12.2,104],[109,198]]){mTeil(grp,new THREE.PlaneGeometry(32.2,y1-y0),glas,0,(y0+y1)/2,14).renderOrder=3;
+   const sp=mTeil(grp,new THREE.PlaneGeometry(3,(y1-y0)*.92),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.09,depthWrite:false}),-8,(y0+y1)/2,14.1);sp.rotation.z=-.06;sp.renderOrder=4;}
+  mTeil(grp,new THREE.SphereGeometry(1.2,14,10),mMat(MTX.nussbaum,"#a57a52",1.45),17.6,106.5,15.8);
+ }},
+ // Amazon Mossora runder Couchtisch mit Liftplatte (B0G46TN9KJ), nach Maßbild: Platte 68, Korpus 58, 48 hoch, Platte hebt auf 64 cm.
+ // Trommelsockel bis zum Boden, senkrechte Lamellen, Schiebetür mit schwarzem Griff, ein Zwischenboden.
+ "couchtisch-mossora":{b:68,t:68,h:48,bau(grp){
+  const mE=mMat(MTX.nussbaum,"#825a3b",.98),mL=mMat(MTX.nussbaum,"#825a3b",.9),mI=mMat(MTX.nussbaum,"#825a3b",.62),mS=mFarbe("#17171a"),O=moebelOffen,n=60;
+  const offen=a=>O&&Math.abs(a-Math.PI/2)<.8;
+  mSchatten(grp,62,62);
+  mTeil(grp,new THREE.CylinderGeometry(31,31,2.6,56),mE,0,1.3,0);mTeil(grp,new THREE.CylinderGeometry(29,29,1.8,56),mE,0,44.7,0);
+  mTeil(grp,new THREE.CylinderGeometry(27,27,1.6,48),mE,0,29,0);
+  for(let i=0;i<n;i++){const a=i/n*Math.PI*2;if(offen(a))continue;mTeil(grp,new THREE.CylinderGeometry(1.5,1.5,41.4,8),mL,Math.cos(a)*27.8,23.2,Math.sin(a)*27.8);}
+  mTeil(grp,new THREE.CylinderGeometry(27.6,27.6,41.4,48,1,true,O?.8:0,O?Math.PI*2-1.6:Math.PI*2),mI,0,23.2,0);
+  const ga=Math.PI/2+(O?1.05:.62),gr=mTeil(grp,rundBox(1.8,12,1.6,.5,20,2),mS,Math.cos(ga)*29.6,24,Math.sin(ga)*29.6);gr.rotation.y=Math.PI/2-ga;
+  const dy=O?16:0,dz=O?-10:0;
+  if(O){mTeil(grp,new THREE.BoxGeometry(34,.3,35.6),mS,0,45.8,0);for(const x of [-16,16])for(const z of [-6,6]){const b=mTeil(grp,new THREE.BoxGeometry(1.2,21,1.2),mS,x,53,z-4);b.rotation.x=-.6;}}
+  mTeil(grp,new THREE.CylinderGeometry(34,34,2.4,64),mE,0,46.8+dy,dz);
  }},
  // Amazon Kompaktgarderobe (B0FXV5VKCV), 100 x 38 x 185 cm nach Maßbild: links Haken über gepolsterter Bank mit Schuhfach (60 breit, 40 hoch), rechts Schränkchen 81,5 hoch mit Spiegel darüber.
  "garderobe-bank-100":{b:100,t:38,h:185,bau(grp){
@@ -1993,6 +2048,9 @@ const MODELLE={
 // Geöffnete Möbel: Türen (a:"tuer", sch = Scharnierseite l/r), Schubladen (a:"schub", L = Auszug) und Klappen (a:"klappe")
 // in Modellmaßen: x quer, y ab Unterkante, vorne ist +z. Scharnierseiten und Auszüge sind Annahmen, solange nichts anderes bekannt ist.
 const OFFEN={
+ "besta-tvbank":[{a:"tuer",x0:-90,b:60,y0:.2,y1:37.8,sch:"l",f:"#825a3b"},{a:"tuer",x0:-30,b:60,y0:.2,y1:37.8,sch:"l",f:"#825a3b"},{a:"tuer",x0:30,b:60,y0:.2,y1:37.8,sch:"r",f:"#825a3b"}],
+ "billy-1":[{a:"tuer",x0:-20,b:40,y0:8,y1:202,sch:"l",f:"#8b6241",glas:true}],
+ "billy-2":[{a:"tuer",x0:-20,b:40,y0:8,y1:202,sch:"l",f:"#8b6241",glas:true}],
  "lowboard-avignon":[{a:"tuer",x0:-92.3,b:37.8,y0:12.4,y1:49.8,sch:"l",f:"#c6a06c",i:"#8f7650",bf:"#d2ae78"},{a:"tuer",x0:-54.1,b:37.8,y0:12.4,y1:49.8,sch:"r",f:"#c6a06c",i:"#8f7650",bf:"#d2ae78"},{a:"tuer",x0:55.1,b:36.4,y0:12.4,y1:49.8,sch:"r",f:"#c6a06c",i:"#8f7650",bf:"#d2ae78"}],
  "vitrine-avignon":[{a:"tuer",x0:-30.7,b:41.4,y0:12.3,y1:126.6,sch:"l",f:"#c6a06c",i:"#8f7650",bf:"#d2ae78"}],
  "flur-garderobe":[{a:"tuer",x0:.3,b:43.8,y0:40,y1:188,sch:"r",f:"#c6a06c",i:"#8f7650",bf:"#d2ae78"},{a:"klappe",x0:-43.7,b:43.4,y0:3.7,y1:39.1,f:"#c6a06c"}],
@@ -2715,13 +2773,14 @@ const WK_LISTE=[
  {k:"Wichtige Möbel (günstige Auswahl)"},
  {id:"n-bett-muskel",name:"Stauraumbett Muskel 140 × 200, grau/Walnussoptik",preis:390.3,shop:"amazon",liefer:"5.–7. Januar",link:"https://www.amazon.de/dp/B0HRYRJJXP",hinweis:"219 × 170 × 91 cm, Lattenrost dabei. Am 24.12. gab es zusätzlich einen 5-%-Coupon bis 31.12.",an:true},
  {id:"n-sofa-ablage",name:"Schlafsofa Cord schwarz mit Ablage",preis:476,shop:"amazonx",liefer:"siehe Produktseite",link:"https://www.amazon.de/dp/B0HRDZCJ51",hinweis:"202 × 142 × 81 cm, Stauraum, USB. Noch keine Bewertungen.",an:true},
- {id:"n-tvwand",name:"TV-Wand Merax, Eiche/Schwarz",preis:136.9,shop:"amazonx",liefer:"siehe Produktseite",link:"https://www.amazon.de/dp/B0HSCKX6CV",hinweis:"180 × 30 × 170 cm.",an:true},
+ {id:"n-besta",name:"IKEA BESTÅ TV-Bank, schwarzbraun/Nussbaum",preis:145,shop:"ikea",liefer:"nicht geprüft",link:"https://www.ikea.com/de/de/p/besta-tv-bank-mit-tueren-schwarzbraun-lappviken-braun-nussbaumnachbildung-s09612171/",hinweis:"180 × 42 × 38 cm.",an:true},
+ {id:"n-billy",name:"2 × IKEA BILLY/OXBERG mit Glastür, Nussbaum",preis:169.98,shop:"ikea",liefer:"nicht geprüft",link:"https://www.ikea.com/de/de/p/billy-oxberg-buecherregal-mit-glastuer-braun-nussbaumnachbildung-klarglas-s09581829/",hinweis:"Je 40 × 30 × 202 cm, 84,99 € das Stück.",an:true},
  {id:"n-garderobe-bank",name:"Garderobe mit Sitzbank und Spiegel",preis:180.97,shop:"amazonx",liefer:"siehe Produktseite",link:"https://www.amazon.de/dp/B0FXV5VKCV",hinweis:"100 × 38 × 185 cm. Am 24.12. war nur noch 1 Stück da.",an:true},
  {id:"n-schrank",name:"Flurschrank Dalia 150, schwarz mit Lamellen und Spiegel",preis:369.51,shop:"sconto",liefer:"ca. 4–7 Tage",link:"https://www.sconto.de/artikel/40133296",hinweis:"150 × 198,5 × 55 cm. Online zum SparClub-Preis.",an:true},
  {k:"Fürs Bett"},
  {id:"matratze-bodyguard",name:"Matratze bett1 BODYGUARD 140 × 200, mittelfest/fester",preis:369,shop:"bett1",liefer:"5–7 Werktage",link:"https://www.bett1.de/produkte/bodyguard-anti-kartell-matratze-140x200",hinweis:"18,5 cm hoch, ca. 19 kg. Zum Wenden, 100 Nächte Probeschlafen. Preis vom 23.12.2026.",an:true},
  {k:"Kann später"},
- {id:"couchtisch-rund",name:"Couchtisch rund mit Hubplatte",preis:124.99,shop:"amazonx",liefer:"siehe Produktseite",link:"https://www.amazon.de/dp/B0G473HFXQ",hinweis:"68 cm rund, 48 bis 64 cm hoch."},
+ {id:"n-couchtisch-mossora",name:"Couchtisch Mossora rund mit Liftplatte",preis:119.99,shop:"amazonx",liefer:"siehe Produktseite",link:"https://www.amazon.de/dp/B0G46TN9KJ",hinweis:"68 cm rund, 48 bis 64 cm hoch."},
  {id:"kallax",name:"KALLAX 77 × 147, schwarzbraun",preis:59.99,shop:"ikea",liefer:"nicht angegeben",link:"https://www.ikea.com/de/de/p/kallax-regal-schwarzbraun-20275885/"},
  {id:"rollos",name:"4 Verdunkelungsrollos, anthrazit",preis:215.6,shop:"kaufland",liefer:"1–2 Wochen",link:"https://www.kaufland.de/product/433192218/",hinweis:"Preis für 120 × 150. Erst nach dem Messen am 16.01. bestellen."},
  {id:"laeufer",name:"Läufer blau neben dem Bett",preis:64.99,shop:"otto",liefer:"nicht geprüft",link:"https://www.otto.de/p/laeufer-sky-rechteckig-hoehe-11-mm-kurzflor-vintage-look-flur-diele-S05BX094/",hinweis:"Ab-Preis, nur ein Beispiel."},
