@@ -342,7 +342,7 @@ const S={moebel:{},gruppen:{},offen:{},weg:{},wegOffen:{},bestaetigt:{},einst:{n
 let moebelOffen=false;
 // Einzeln geöffnete Möbel (Antippen öffnet und schließt). moebelOffen gilt nur während des Baus eines Modells.
 const offenIds=new Set();
-const OFFEN_MODELLE=["sofa-ablage-liege","tvwand-merax","couchtisch-rund","couchtisch-mossora","garderobe-bank-100","bett-muskel-140","bett-muskel-140-gedreht","bett-joel-140","bett-callao-140","couchtisch-trendwerk","couchtisch-woltu","schrank-lamellen-150","schrank-nata-150"];
+const OFFEN_MODELLE=["bett-interbeds","sofa-ablage-liege","tvwand-merax","couchtisch-rund","couchtisch-mossora","garderobe-bank-100","bett-muskel-140","bett-muskel-140-gedreht","bett-joel-140","bett-callao-140","couchtisch-trendwerk","couchtisch-woltu","schrank-lamellen-150","schrank-nata-150"];
 const kannAuf=d=>!!d&&!d.abgelegt&&(Object.prototype.hasOwnProperty.call(OFFEN,d.id)||OFFEN_MODELLE.includes(d.modell));
 let laufPos=null,lokalOk=true;
 (function laden(){
@@ -357,32 +357,42 @@ let laufPos=null,lokalOk=true;
 })();
 S.moebel={};S.gruppen={};S.offen={};S.weg={};S.wegOffen={};S.bestaetigt={};
 for(const r of [
- {id:"sofa-ablage",name:"Schlafsofa Cord schwarz mit Ablage",breite:202,tiefe:84,hoehe:81,boden:0,x:290,z:251,drehung:270,farbe:"#26272c",gruppe:"g-sofa",modell:"sofa-ablage",preis:"476,00 €",link:"https://www.amazon.de/dp/B0HRDZCJ51",
-  notiz:"Amazon, 202 x 84 cm (am Liegeteil 142 tief), 81 cm hoch, schwarzer Cord, Ablage in der Rückenlehne, Stauraum, USB. Steckdosen an der Fensterwand liegen am Sofaende. Noch keine Bewertungen."},
- {id:"sofa-ablage-liege",name:"Liegeteil vom Schlafsofa",breite:64,tiefe:58,hoehe:43,boden:0,x:361,z:194,drehung:270,farbe:"#26272c",gruppe:"g-sofa",modell:"sofa-ablage-liege",
-  notiz:"Gehört zum Schlafsofa. Klappt hoch, darunter ist Stauraum."},
- {id:"bett-muskel",name:"Stauraumbett Muskel 140 x 200",breite:170,tiefe:219,hoehe:91,boden:0,x:87,z:111.5,drehung:0,farbe:"#4b4a4f",modell:"bett-muskel-140-gedreht",preis:"390,30 €",link:"https://www.amazon.de/dp/B0HRYRJJXP",
-  notiz:"Amazon, Marke Muskel, 219 x 170 x 91 cm, grauer Stoff mit Walnussoptik, Lattenrost dabei, ohne Matratze. Liegefläche klappt am Fußende hoch, Kopfteil mit LED und USB, links oder rechts montierbar. Steht mit dem Kopf an der Türwand, hinter der offenen Zimmertür. Würfelfächer und Fußende sind frei (Stand 24.12.2026)."},
- {id:"besta-tvbank",name:"IKEA BESTÅ TV-Bank 120, Nussbaum",breite:120,tiefe:42,hoehe:48,boden:0,x:558,z:286,drehung:90,farbe:"#825a3b",gruppe:"g-tv",modell:"besta-120-nuss",preis:"130,00 €",link:"https://www.ikea.com/de/de/p/besta-tv-bank-mit-tueren-schwarzbraun-lappviken-stubbarp-braun-nussbaumnachbildung-s39612103/",
-  notiz:"120 x 42 x 48 cm auf Stubbarp-Beinen (10 cm, angenommen), 5 cm vor der Wand. Laut IKEA höchstens 16 kg Fernseher, Gewicht prüfen. An der Wand verankern."},
- {id:"billy-1",name:"BILLY/OXBERG Glastür, Nussbaum (1)",breite:40,tiefe:30,hoehe:202,boden:0,x:17,z:260,drehung:270,farbe:"#8b6241",gruppe:"g-billy",modell:"billy-oxberg-nuss",preis:"84,99 €",link:"https://www.ikea.com/de/de/p/billy-oxberg-buecherregal-mit-glastuer-braun-nussbaumnachbildung-klarglas-s09581829/",
-  notiz:"40 x 30 x 202 cm, an der Bettwand. Mittags direkte Sonne möglich: Rollo schließen oder UV-Folie auf das Glas. Wandverankerung nötig."},
- {id:"billy-2",name:"BILLY/OXBERG Glastür, Nussbaum (2)",breite:40,tiefe:30,hoehe:202,boden:0,x:17,z:300,drehung:270,farbe:"#8b6241",gruppe:"g-billy",modell:"billy-oxberg-nuss",preis:"84,99 €",link:"https://www.ikea.com/de/de/p/billy-oxberg-buecherregal-mit-glastuer-braun-nussbaumnachbildung-klarglas-s09581829/",
-  notiz:"40 x 30 x 202 cm, steht direkt neben der ersten Vitrine. Wandverankerung nötig."},
- {id:"fernseher",name:"Fernseher (124 x 72 cm)",breite:124,tiefe:24,hoehe:75.5,boden:48,x:558,z:286,drehung:90,farbe:"#131416",gruppe:"g-tv",modell:"tv-124",
+ {id:"bett-interbeds",name:"Polsterbett Interbeds mit Bettkasten",breite:151,tiefe:213,hoehe:78.5,boden:0,x:106.5,z:75.5,drehung:270,farbe:"#4a4c52",modell:"bett-interbeds",preis:"329,00 €",link:"https://www.amazon.de/dp/B0GNT13MD3",
+  notiz:"151 x 213 x 78,5 cm, Graphit, Sockel bis zum Boden. Liegefläche klappt am Fußende hoch. Matratze extra. Lieferung laut Seite 14. bis 16.01. Versand 19 €."},
+ {id:"besta-180",name:"IKEA BESTÅ TV-Bank 180, Nussbaum",breite:180,tiefe:42,hoehe:38,boden:0,x:21,z:250,drehung:270,farbe:"#825a3b",gruppe:"g-tv",modell:"besta-180-nuss",preis:"145,00 €",link:"https://www.ikea.com/de/de/p/besta-tv-bank-mit-tueren-schwarzbraun-lappviken-braun-nussbaumnachbildung-s09612171/",
+  notiz:"180 x 42 x 38 cm, schwarzbraun mit Nussbaum-Front, auf dem Boden. Laut IKEA höchstens 30 kg Fernseher. An der Wand verankern."},
+ {id:"sofa-saltmyran",name:"IKEA SALTMYRAN 2er-Sofa, blau",breite:147,tiefe:79,hoehe:80,boden:0,x:309.5,z:281.5,drehung:90,farbe:"#7b90a5",modell:"sofa-saltmyran",preis:"229,00 €",link:"https://www.ikea.com/de/de/p/saltmyran-2er-sofa-oereryd-blau-40618533/",
+  notiz:"147 x 79 cm, Sitzhöhe 43, schwarze Füße 14 cm. Helles Graublau. Höhe 80 cm angenommen, steht nicht in der Quelle."},
+ {id:"tisch-fisolo",name:"Couchtisch Fisolo rund, Nussbaum",breite:40,tiefe:40,hoehe:45,boden:0,x:225,z:285,drehung:0,farbe:"#5a4030",modell:"tisch-fisolo",preis:"69,15 €",link:"https://www.sconto.de/artikel/40323435",
+  notiz:"40 cm rund, 45 cm hoch, Säule bis zum Boden, bis 15 kg. Versand 5,99 €. Variante vor dem Bestellen prüfen."},
+ {id:"lack-1",name:"IKEA LACK Wandregal Nussbaum (1)",breite:110,tiefe:26,hoehe:5,boden:120,x:296,z:348,drehung:180,farbe:"#825a3b",gruppe:"g-regal",modell:"wandregal-lack",preis:"12,99 €",link:"https://www.ikea.com/de/de/p/lack-wandregal-braun-nussbaumnachbildung-70653327/",
+  notiz:"110 x 26 x 5 cm an der Fensterwand, Unterkante 120 cm. Figuren nur angedeutet. Traglast und Wand prüfen."},
+ {id:"lack-2",name:"IKEA LACK Wandregal Nussbaum (2)",breite:110,tiefe:26,hoehe:5,boden:155,x:296,z:348,drehung:180,farbe:"#825a3b",gruppe:"g-regal",modell:"wandregal-lack",preis:"12,99 €",link:"https://www.ikea.com/de/de/p/lack-wandregal-braun-nussbaumnachbildung-70653327/",
+  notiz:"110 x 26 x 5 cm an der Fensterwand, Unterkante 155 cm. Figuren nur angedeutet. Traglast und Wand prüfen."},
+ {id:"lack-3",name:"IKEA LACK Wandregal Nussbaum (3)",breite:110,tiefe:26,hoehe:5,boden:190,x:296,z:348,drehung:180,farbe:"#825a3b",gruppe:"g-regal",modell:"wandregal-lack",preis:"12,99 €",link:"https://www.ikea.com/de/de/p/lack-wandregal-braun-nussbaumnachbildung-70653327/",
+  notiz:"110 x 26 x 5 cm an der Fensterwand, Unterkante 190 cm. Figuren nur angedeutet. Traglast und Wand prüfen."},
+ {id:"hocker-kjuge",name:"IKEA KJUGE Hocker, dunkelgrau",breite:38,tiefe:38,hoehe:33,boden:0,x:250,z:326,drehung:0,farbe:"#2c2d31",modell:"hocker-kjuge",preis:"9,99 €",link:"https://www.ikea.com/de/de/p/kjuge-hocker-mit-aufbewahrung-knisa-dunkelgrau-90531900/",
+  notiz:"38 cm, sechseckig, 33 cm hoch, mit Aufbewahrung. Steht am Fensterende vor dem Sofa, auch als Fußablage."},
+ {id:"lampe-bogen",name:"Bogenlampe schwarz",breite:30,tiefe:30,hoehe:204,boden:0,x:366,z:280,drehung:90,farbe:"#17181a",modell:"bogenlampe",preis:"48,60 €",link:"https://www.amazon.de/dp/B0F1FP9J5Z",
+  notiz:"Fuß 30 x 30 cm, 204 cm hoch, Schirm über dem Sofa. Leuchtmittel extra. Form nach Produktfoto."},
+ {id:"teppich-vaexelfel",name:"IKEA VÄXELFEL Teppich blau 160 x 230",breite:230,tiefe:160,hoehe:1.5,boden:0,x:165,z:265,drehung:0,farbe:"#5f8f99",modell:"teppich-vaexelfel",preis:"59,99 €",link:"https://www.ikea.com/de/de/p/vaexelfel-teppich-kurzflor-blau-20638706/",
+  notiz:"160 x 230 cm, Kurzflor mit Wellenmuster. Auf dem Foto eher petrolblau."},
+ {id:"fernseher",name:"Fernseher (124 x 72 cm)",breite:124,tiefe:24,hoehe:75.5,boden:38,x:21,z:250,drehung:270,farbe:"#131416",gruppe:"g-tv",modell:"tv-124",
   notiz:"Maße wie angegeben: 124 breit, 72 hoch, 5 dick, Füße 3,5 hoch und 24 tief. Form der Füße angenommen."},
- {id:"schreibtisch",name:"Schreibtisch (160 x 80)",breite:160,tiefe:80,hoehe:75,boden:0,x:542,z:84,drehung:90,farbe:"#1f2024",gruppe:"g-pc",modell:"schreibtisch-160",
-  notiz:"Schwarze Platte 160 x 80 cm, Höhe und Gestell angenommen. Quer in der Ecke neben der Zimmertür: Fenster seitlich. Daneben Platz, um hinter den PC zu kommen."},
- {id:"monitor-links",name:"Monitor links (32 Zoll angenommen)",breite:71.4,tiefe:20,hoehe:56,boden:75,x:566,z:40,drehung:90,farbe:"#151618",gruppe:"g-pc",modell:"monitor-32",
+ {id:"schreibtisch",name:"Schreibtisch (160 x 80)",breite:160,tiefe:80,hoehe:75,boden:0,x:544,z:150,drehung:90,farbe:"#1f2024",gruppe:"g-pc",modell:"schreibtisch-160",
+  notiz:"Schwarze Platte 160 x 80 cm, Höhe und Gestell angenommen. An der rechten Wand, Fenster seitlich. An der Türwandseite 70 cm Platz, um an den PC zu kommen."},
+ {id:"monitor-links",name:"Monitor links (32 Zoll angenommen)",breite:71.4,tiefe:20,hoehe:56,boden:75,x:566,z:129,drehung:90,farbe:"#151618",gruppe:"g-pc",modell:"monitor-32",
   notiz:"Nach Foto, Größe angenommen."},
- {id:"monitor-rechts",name:"Monitor rechts, gebogen (27 Zoll angenommen)",breite:61,tiefe:22,hoehe:53,boden:75,x:561,z:109,drehung:108,farbe:"#151618",gruppe:"g-pc",modell:"monitor-27-gebogen",
+ {id:"monitor-rechts",name:"Monitor rechts, gebogen (27 Zoll angenommen)",breite:61,tiefe:22,hoehe:53,boden:75,x:561,z:199,drehung:108,farbe:"#151618",gruppe:"g-pc",modell:"monitor-27-gebogen",
   notiz:"Nach Foto, Größe angenommen. Etwas zum Sitzplatz eingedreht."},
- {id:"pc",name:"PC",breite:22,tiefe:46,hoehe:48,boden:75,x:558,z:153,drehung:90,farbe:"#141518",gruppe:"g-pc",modell:"pc-tower",
-  notiz:"Nach Foto, Größe angenommen. Am Tischende Richtung Fenster, von dort kommt man an die Kabel."},
- {id:"flur-schrank",name:"Schwebetürenschrank Dalia 150, schwarz",breite:150,tiefe:55,hoehe:198.5,boden:0,x:378.5,z:-95,drehung:90,farbe:"#18191c",modell:"schrank-lamellen-150",preis:"369,51 €",link:"https://www.sconto.de/artikel/40133296",
-  notiz:"Sconto Schwebetürenschrank Dalia, 150 x 198,5 x 55 cm, Schwarz, eine Tür mit Lamellen in Asteiche, eine mit Spiegel, 4 Böden und eine Kleiderstange, Sockel 10 cm. Online zum SparClub-Preis. Steht am Pfeiler, bis zur Wand zum Wohnzimmer bleiben etwa 10 cm. Lage des Lichtschalters nachmessen (Stand 24.12.2026)."},
- {id:"flur-garderobe",name:"Garderobe mit Sitzbank und Spiegel",breite:100,tiefe:38,hoehe:185,boden:0,x:247.5,z:-173,drehung:270,farbe:"#c6a06c",modell:"garderobe-bank-100",preis:"180,97 €",link:"https://www.amazon.de/dp/B0FXV5VKCV",
-  notiz:"Amazon, 100 x 38 x 185 cm. Gepolsterte Sitzbank mit Schuhfach, Haken, Hutablage, Spiegel und kleines Schränkchen. Eichenoptik mit Schwarz."},
+ {id:"pc",name:"PC",breite:22,tiefe:46,hoehe:48,boden:75,x:558,z:82,drehung:90,farbe:"#141518",gruppe:"g-pc",modell:"pc-tower",
+  notiz:"Nach Foto, Größe angenommen. Am Tischende Richtung Türwand, von dort kommt man an die Kabel."},
+ {id:"flur-brimnes",name:"IKEA BRIMNES Kleiderschrank, schwarz",breite:117,tiefe:50,hoehe:190,boden:0,x:381,z:-109,drehung:90,farbe:"#1c1c1e",modell:"schrank-brimnes",preis:"129,00 €",link:"https://www.ikea.com/de/de/p/brimnes-kleiderschrank-3-tuerig-schwarz-60407577/",
+  notiz:"117 x 50 x 190 cm, 3 Türen, eine mit Spiegel. An der Wand befestigen. Lage des Lichtschalters nachmessen."},
+ {id:"flur-vasagle",name:"VASAGLE Garderobe mit Sitzbank",breite:80.4,tiefe:30,hoehe:181.6,boden:0,x:243,z:-173,drehung:270,farbe:"#6b4a33",modell:"garderobe-vasagle",preis:"67,99 €",link:"https://www.amazon.de/dp/B0CLS1429R",
+  notiz:"80,4 x 30 x 181,6 cm, Bank, 2 Stoffschubladen, 2 Schuhroste, Haken, Hutablage. Offenes Gestell, nichts für den Saugroboter."},
+ {id:"flur-nissedal",name:"IKEA NISSEDAL Spiegel, schwarz",breite:40,tiefe:3,hoehe:150,boden:30,x:229.5,z:-108,drehung:270,farbe:"#141416",modell:"spiegel-nissedal",preis:"29,99 €",link:"https://www.ikea.com/de/de/p/nissedal-spiegel-schwarz-30320321/",
+  notiz:"40 x 150 cm zwischen Garderobe und Küchenöffnung, Unterkante 30 cm."},
  {id:"bad-waschmaschine",name:"Waschmaschine Hisense WF3S8043BB3, schwarz",breite:59.5,tiefe:51,hoehe:84.5,boden:2.4,x:183,z:-230,drehung:180,farbe:"#2a2b2f",gruppe:"g-wm",modell:"waschmaschine-hisense",preis:"339,00 €",link:"https://www.homeofkitchen.shop/haushaltsgeraete/Hisense-Gorenje/Hisense-Markenshop/Hisense-Waeschepflege/WF3S8043BB3.html",
   notiz:"Waschmaschine im Bad neben dem Waschbecken, Frischwasser vorhanden, Siphon muss getauscht werden. Steht auf 4 McFilter Schwingungsdämpfern (6,5 cm Durchmesser, 2,4 cm hoch, schwarz, Amazon B0CS3CN3WG)."},
  {id:"bad-regal",name:"Überbauregal VCM Tubas schwarz",breite:67.5,tiefe:25,hoehe:72,boden:88,x:184.25,z:-211.5,drehung:180,farbe:"#1b1c1f",gruppe:"g-wm",modell:"ueberbauregal-tubas",preis:"29,99 €",link:"https://www.bauhaus.info/waschmaschinenregale/vcm-waschmaschinenregal-tubas/p/29875461",
@@ -409,7 +419,7 @@ for(const r of [
   notiz:"Verdunkelungsrollo mit Kassette und Seitenschienen auf dem Türflügel, geht beim Öffnen mit. Größe nach Messung."},
  {id:"pl-fest",name:"Rollo anthrazit festes Glas (Idee)",breite:50,hoehe:215,boden:10,x:390.5,z:357.5,gruppe:"g-plissee",modell:"rollo-kassette",farbe:"#2b2d31",drehung:180,tiefe:5,link:"https://www.kaufland.de/product/433192218/",
   notiz:"Festes Glasteil: Kassette und Schienen werden auf den Rahmen geklebt. Größe nach Messung."},
- {id:"p-gross",name:"Pflanze am Fenster (Idee)",breite:45,tiefe:45,hoehe:110,boden:0,x:210,z:320,drehung:0,farbe:"#3f6b3a",modell:"pflanze-gross",gruppe:"g-deko",
+ {id:"p-gross",name:"Pflanze am Fenster (Idee)",breite:45,tiefe:45,hoehe:110,boden:0,x:389,z:330,drehung:0,farbe:"#3f6b3a",modell:"pflanze-gross",gruppe:"g-deko",
   notiz:"Platz für eigene Pflanzen, am Fenster neben dem Sofaende."},
  {id:"p-klein-1",name:"Pflanze auf dem Fensterbrett (Idee)",breite:11,tiefe:11,hoehe:20,boden:90,x:85,z:349,drehung:0,farbe:"#3f6b3a",modell:"pflanze-klein",gruppe:"g-deko",
   notiz:"Platz für eigene Pflanzen, Fensterplatz mit viel Licht."},
@@ -417,16 +427,12 @@ for(const r of [
   notiz:"Platz für eigene Pflanzen, Fensterplatz mit viel Licht."},
  {id:"p-klein-3",name:"Pflanze auf dem Fensterbrett (Idee)",breite:11,tiefe:11,hoehe:20,boden:90,x:205,z:349,drehung:0,farbe:"#3f6b3a",modell:"pflanze-klein",gruppe:"g-deko",
   notiz:"Platz für eigene Pflanzen, Fensterplatz mit viel Licht."},
- {id:"deko-laeufer",name:"Läufer blau neben dem Bett (Idee)",breite:65,tiefe:200,hoehe:1,boden:0,x:210.5,z:195,drehung:0,farbe:"#2f4b7c",modell:"teppich-blau",gruppe:"g-deko",
-  notiz:"Idee: Läufer 65 x 200 cm im Gang zwischen Bett und Sofarücken (Gang 76 cm breit). Liegt neben dem Sofa, nicht darunter. Kein bestimmtes Produkt."},
- {id:"stuhl-gaming",name:"Gaming-Stuhl Secretlab TITAN Evo (Idee: Pokémon Gengar Edition)",breite:70,tiefe:70,hoehe:135,boden:0,x:465,z:60,drehung:270,farbe:"#2a1f38",modell:"gaming-stuhl",link:"https://animecorner.me/secretlab-reveals-pokemon-titan-evo-gaming-chairs-with-pikachu-gengar-and-eevee-editions/",
+ {id:"stuhl-gaming",name:"Gaming-Stuhl Secretlab TITAN Evo (Idee: Pokémon Gengar Edition)",breite:70,tiefe:70,hoehe:135,boden:0,x:465,z:150,drehung:270,farbe:"#2a1f38",modell:"gaming-stuhl",link:"https://animecorner.me/secretlab-reveals-pokemon-titan-evo-gaming-chairs-with-pikachu-gengar-and-eevee-editions/",
   notiz:"Idee für den Schreibtisch: Secretlab TITAN Evo. Zu Overlord, Slime oder SAO gibt es keine Edition, deshalb Pokémon; die Gengar Edition ist dunkel und passt zu den schwarzen Akzenten. Preis nicht in der Summe."},
- {id:"robby-station",name:"Robby-Station (Platz)",breite:40,tiefe:45,hoehe:45,boden:0,x:366,z:28.5,drehung:0,farbe:"#1d1e21",modell:"robby-station",
+ {id:"robby-station",name:"Robby-Station (Platz)",breite:40,tiefe:45,hoehe:45,boden:0,x:384,z:22.5,drehung:0,farbe:"#1d1e21",modell:"robby-station",
   notiz:"Saug-Wisch-Station an der Türwand neben der Zimmertür, Steckdose direkt dahinter. Davor bleiben über 50 cm frei zum Anfahren."},
- {id:"waeschestaender",name:"Wäscheständer Leifheit Pegasus 150 Solid Slim (zusammengeklappt)",breite:54.5,tiefe:7,hoehe:94.5,preis:"36,09 €",boden:0,x:201,z:5.5,drehung:0,farbe:"#cfd3d8",modell:"waeschestaender-zu",
-  notiz:"Flügel-Wäscheständer, zusammengeklappt an der Türwand hinter der offenen Zimmertür. Zum Trocknen im Raum aufstellen. 94,5 x 54,5 x 7 cm, aufgebaut 157 x 55 x 87 cm."},
- {id:"couchtisch-mossora",name:"Couchtisch Mossora rund mit Liftplatte",breite:68,tiefe:68,hoehe:48,boden:0,x:400,z:276,drehung:270,farbe:"#825a3b",modell:"couchtisch-mossora",preis:"119,99 €",link:"https://www.amazon.de/dp/B0G46TN9KJ",
-  notiz:"Amazon, 68 cm rund, 48 cm hoch, Platte hebt auf 64 cm. Trommelsockel bis zum Boden, Schiebetür mit schwarzem Griff, keine Rollen."},
+ {id:"waeschestaender",name:"Wäscheständer Leifheit Pegasus 150 Solid Slim (zusammengeklappt)",breite:54.5,tiefe:7,hoehe:94.5,preis:"36,09 €",boden:0,x:455,z:4,drehung:0,farbe:"#cfd3d8",modell:"waeschestaender-zu",
+  notiz:"Flügel-Wäscheständer, zusammengeklappt an der Türwand hinter dem PC-Platz. Zum Trocknen aufstellen. 94,5 x 54,5 x 7 cm, aufgebaut 157 x 55 x 87 cm."},
  {id:"k-platte-hinten",name:"Arbeitsplatte hinten (neu, Holzoptik)",breite:218,tiefe:60,hoehe:3,boden:85,x:109,z:-131.4,drehung:0,farbe:"#c6a06c",modell:"k-platte-218",gruppe:"g-kueche",
   notiz:"Neue Arbeitsplatte in Holzoptik, auf Maß zugeschnitten, mit Ausschnitt fürs Becken."},
  {id:"k-platte-links",name:"Arbeitsplatte links (neu, Holzoptik)",breite:31.4,tiefe:60,hoehe:3,boden:85,x:30,z:-85.7,drehung:270,farbe:"#c6a06c",modell:"k-platte-31",gruppe:"g-kueche",
@@ -447,7 +453,7 @@ S.gruppen["g-plissee"]=saeubereGruppe({id:"g-plissee",name:"Rollos"},"g-plissee"
 S.gruppen["g-kueche"]=saeubereGruppe({id:"g-kueche",name:"Küche (Entwurf)"},"g-kueche");
 S.gruppen["g-wm"]=saeubereGruppe({id:"g-wm",name:"Waschmaschine mit Regal"},"g-wm");
 S.gruppen["g-bretter"]=saeubereGruppe({id:"g-bretter",name:"Wandboard und Regalpaneel"},"g-bretter");
-for(const g of [{id:"g-tv",name:"Fernseher mit TV-Bank"},{id:"g-billy",name:"Zwei BILLY-Vitrinen"},{id:"g-sofa",name:"Schlafsofa"},{id:"g-pc",name:"Schreibtisch-Platz"}])S.gruppen[g.id]=saeubereGruppe(g,g.id);
+for(const g of [{id:"g-tv",name:"Fernseher mit TV-Bank"},{id:"g-regal",name:"Drei Wandregale"},{id:"g-pc",name:"Schreibtisch-Platz"}])S.gruppen[g.id]=saeubereGruppe(g,g.id);
 function sichere(){try{localStorage.setItem(KEY,JSON.stringify({m:S.moebel,g:S.gruppen,o:S.offen,w:S.weg,wo:S.wegOffen,b:S.bestaetigt,e:S.einst,p:laufPos}));}catch(e){lokalOk=false;}}
 
 
@@ -596,6 +602,7 @@ const TXDEF={
 const TXPAR={putz:{},glatt:{},badwand:{u0z:-359},kfliese:{v0:83.5,u0z:-161.4},laminat:{},laminatx:{swap:true},kboden:{u0z:-161.4},bboden:{u0z:-359},rippen:{},osb:{}};
 function txMat(n){
  if(TXM[n])return TXM[n];
+ if(n==="akzent"){const p=txMat("putz"),m=p.clone();m.color=new THREE.Color("#8797ad");m.userData=Object.assign({},p.userData);return TXM[n]=m;}
  if(n==="laminatx"){const m=new THREE.MeshLambertMaterial({map:TXDEF.laminat()});m.userData=Object.assign({u0x:0,u0z:0,v0:0},TXPAR[n]);return TXM[n]=m;}
  if(TXDEF[n]){const m=new THREE.MeshLambertMaterial({map:TXDEF[n]()});m.userData=Object.assign({u0x:0,u0z:0,v0:0},TXPAR[n]);return TXM[n]=m;}
  const F={weiss2:0xf2f2f0,schwelle:0xd9d9d6,decke:0xf3f3f1,kabel:0x3a3a3a,weiss:0xf6f6f4,chrom:0xc4c8cc,dunkel:0x2b2b2b,glasmatt:0xbcc3c8,ablage:0xc9ccd0,brett:0xf4f2ec,sockelgrau:0x8f8b86,wanne:0xf3f3f1};
@@ -637,7 +644,7 @@ function texturiere(m,wahl){
   ge.setIndex(neu);ge.clearGroups();gr2.forEach(g=>ge.addGroup(g.start,g.count,g.materialIndex));m.material=eins.length===1?eins[0]:eins;if(eins.length===1)ge.clearGroups();return;}
  m.material=mats;
 }
-const wandWahl=(raum,n,gi,m)=>m&&m.userData.endeWeg&&gi<2&&m.userData.endeWeg[gi]?txMat("unsichtbar"):Math.abs(n.y)>.5?M.wand:(WANDMAT[raum]?txMat(WANDMAT[raum]):M.wand);
+const wandWahl=(raum,n,gi,m)=>m&&m.userData.endeWeg&&gi<2&&m.userData.endeWeg[gi]?txMat("unsichtbar"):Math.abs(n.y)>.5?M.wand:raum==="wohnen"&&n.x>.9&&m&&m.userData.cx<0?txMat("akzent"):(WANDMAT[raum]?txMat(WANDMAT[raum]):M.wand);
 const einMat=name=>()=>txMat(name);
 
 function anWand(w,ab,y,b,h,t,mat,vor){const th=-Math.atan2(w.u[1],w.u[0]),px=w.von[0]+w.u[0]*ab-w.f[0]*((vor||0)+t/2),pz=w.von[1]+w.u[1]*ab-w.f[1]*((vor||0)+t/2);const m=boxMesh(px,y,pz,b,h,t,th,mat,false);wohnGrp.add(m);return m;}
@@ -1109,7 +1116,7 @@ function berechne(){
  for(const id of ids){
   const o=obbs[id],st={wand:false,moebel:false,tueren:[]};
   for(const k of kollStuecke){if(k.nur==="lauf")continue;if(hoeheUeberlappt(o,k)&&obbTreffer(o,k,0.4)){st.wand=true;break;}}
-  for(const j of ids){if(j===id)continue;const q=obbs[j];if(hoeheUeberlappt(o,q)&&obbTreffer(o,q,0.4)){st.moebel=true;break;}}
+  for(const j of ids){if(j===id)continue;const q=obbs[j];if(o.y1<=2||q.y1<=2)continue;if(hoeheUeberlappt(o,q)&&obbTreffer(o,q,0.4)){st.moebel=true;break;}}
   for(const tb of tuerBereiche)if(tuerKonflikt(o,tb))st.tueren.push(tb.name);
   stat[id]=st;
  }
@@ -1357,6 +1364,108 @@ const MODELLE={
  }},
  // IKEA BESTÅ TV-Bank mit Stubbarp-Beinen, 120 x 42 x 48 cm, nach Produktfoto: Korpus schwarzbraun (38 hoch), zwei Nussbaumtüren ohne
  // Griffe, vier eckige schwarze Beine (10 cm, aus Gesamt- und Korpushöhe gerechnet, Stellung angenommen), Kabelausschnitt hinten. Vorne ist +z.
+ "besta-180-nuss":{b:180,t:42,h:38,bau(grp){
+  const CM=90,mK=mMat(MTX.schwarzbraun,"#2b2523",1),mI=mMat(MTX.schwarzbraun,"#2b2523",.75),mN=mMat(MTX.nussbaum,"#825a3b",1.04);
+  mSchatten(grp,180,42);
+  for(const y of [1,37])mTeil(grp,rundBox(180,2,40,.2,CM,1),mK,0,y,-1);
+  for(const x of [-89,-30,30,89])mTeil(grp,rundBox(2,34,40,.2,CM,1),mK,x,19,-1);
+  mTeil(grp,new THREE.BoxGeometry(178,34,.6),mI,0,19,-20.4);
+  if(moebelOffen)for(const x of [-59.5,0,59.5])mTeil(grp,new THREE.BoxGeometry(56.5,1.4,37),mK,x,19,-2);
+  else for(const x of [-60,0,60])mTeil(grp,rundBox(59.6,37.6,2,.2,CM,1,true),mN,x,19,20);
+  mTeil(grp,new THREE.BoxGeometry(14,.2,4),mFarbe("#0b0a0a"),0,38,-16);
+ }},
+ // Polsterbett Interbeds, 151 x 213 x 78,5 cm: Graphit, Sockel bis zum Boden, Kopfteil hinten. Offen: Liegefläche am Fußende hochgeklappt.
+ "bett-interbeds":{b:151,t:213,h:78.5,bau(grp){
+  const mG=mFarbe("#4a4c52"),mG2=mFarbe("#55575e"),mM=mFarbe("#e9e7e2"),mD=mMat(MTX.stoffBlau,"#27406f",1),mK=mMat(MTX.stoffBlau,"#3d5f96",1.1),mW=mFarbe("#f2f1ee"),mH=mFarbe("#1a1a1c");
+  mSchatten(grp,151,213);
+  mTeil(grp,rundBox(151,78.5,9,3,20,3),mG,0,39.25,-102);
+  for(const x of [-72,72])mTeil(grp,rundBox(7,32,204,2.5,16,3),mG2,x,16,4.5);
+  mTeil(grp,rundBox(151,32,7,2.5,16,3),mG2,0,16,103);
+  mTeil(grp,new THREE.BoxGeometry(137,.6,197),mH,0,moebelOffen?6:30,2);
+  const lf=new THREE.Group();lf.position.set(0,32,-96);grp.add(lf);if(moebelOffen)lf.rotation.x=-.55;
+  mTeil(lf,rundBox(140,15,197,4,30,3),mM,0,3,98);
+  mTeil(lf,rundBox(144,7,140,3,30,3),mD,0,13,129);
+  mTeil(lf,rundBox(144,8,22,3,20,3),mK,0,14,62);
+  for(const x of [-35,35])mTeil(lf,rundBox(60,13,38,6,20,4),x<0?mW:mD,x,16,23);
+ }},
+ // IKEA SALTMYRAN 2er, 147 x 79 cm: helles Graublau, schmale runde Armlehnen, schlanke schwarze Metallfüße 14 cm.
+ "sofa-saltmyran":{b:147,t:79,h:80,bau(grp){
+  const t=MTX.stoff("saltmyran","#7b90a5","205,220,235"),m=f=>mMat(t,"#7b90a5",f),mS=mFarbe("#141416");
+  mSchatten(grp,147,79);
+  mTeil(grp,rundBox(123,20,77,3,20,3),m(.95),0,24,0);
+  mTeil(grp,rundBox(122,11,62,4,20,4),m(1.06),0,39.5,7);
+  const r=mTeil(grp,rundBox(127,44,16,6,20,4),m(1),0,57,-29);r.rotation.x=-.09;
+  for(const x of [-67,67]){mTeil(grp,rundBox(13,46,79,5.5,20,4),m(1),x,37,0);
+   for(const z of [-34,34]){const f=mTeil(grp,new THREE.CylinderGeometry(1.4,1.1,15,10),mS,x*.99,7.5,z);f.rotation.x=z>0?-.1:.1;}}
+ }},
+ // Couchtisch Fisolo: runde Säule, Tablettplatte 40 cm, mattes dunkles Nussbaum.
+ "tisch-fisolo":{b:40,t:40,h:45,bau(grp){
+  const n=f=>mMat(MTX.nussbaum,"#5a4030",f);
+  mSchatten(grp,30,30);
+  mTeil(grp,new THREE.CylinderGeometry(13.5,13.5,40,36),n(.72),0,20,0);
+  mTeil(grp,new THREE.CylinderGeometry(20,20,3,44),n(.78),0,41.5,0);
+  const r=mTeil(grp,new THREE.TorusGeometry(19,1,10,44),n(.66),0,44,0);r.rotation.x=Math.PI/2;
+ }},
+ // IKEA LACK Wandregal 110 x 26 x 5, Nussbaum; kleine Klötzchen deuten Figuren an.
+ "wandregal-lack":{b:110,t:26,h:5,bau(grp){
+  mTeil(grp,rundBox(110,5,26,.3,90,1),mMat(MTX.nussbaum,"#825a3b",1.02),0,2.5,0);
+  const F=[[-42,13,"#1e1f23"],[-26,18,"#27406f"],[-6,11,"#d9b48a"],[18,16,"#7a2f2f"],[36,12,"#3d5f96"]];
+  for(const [x,h,c] of F){const mt=mFarbe(c);mTeil(grp,new THREE.CylinderGeometry(3,4,h*.6,12),mt,x,5+h*.3,0);mTeil(grp,new THREE.SphereGeometry(h*.2,12,10),mt,x,5+h*.6+h*.18,0);}
+ }},
+ // IKEA KJUGE: sechseckiger Stoffhocker, sehr dunkles Grau.
+ "hocker-kjuge":{b:38,t:38,h:33,bau(grp){
+  mSchatten(grp,34,34);
+  mTeil(grp,new THREE.CylinderGeometry(18,18,29,6),mFarbe("#2c2d31"),0,14.5,0);
+  mTeil(grp,new THREE.CylinderGeometry(19,19,4,6),mFarbe("#383a40"),0,31,0);
+ }},
+ // Bogenlampe: schwarzer Fuß 30 cm, Bogen nach vorn (+z), Halbkugelschirm innen warm.
+ "bogenlampe":{b:30,t:30,h:204,bau(grp){
+  const mS=mFarbe("#17181a"),V=(y,z)=>new THREE.Vector3(0,y,z);
+  mSchatten(grp,30,30);
+  mTeil(grp,new THREE.CylinderGeometry(15,15,3,32),mS,0,1.5,0);
+  mTeil(grp,new THREE.CylinderGeometry(1.4,1.4,108,12),mS,0,57,0);
+  mTeil(grp,new THREE.TubeGeometry(new THREE.CubicBezierCurve3(V(110,0),V(226,0),V(222,42),V(178,56)),32,1,8,false),mS,0,0,0);
+  mTeil(grp,new THREE.SphereGeometry(16,28,14,0,Math.PI*2,0,Math.PI/2),mS,0,163,57);
+  const l=mTeil(grp,new THREE.CircleGeometry(15,28),new THREE.MeshBasicMaterial({color:0xffdfa6}),0,163.2,57);l.rotation.x=Math.PI/2;
+ }},
+ // IKEA VÄXELFEL 160 x 230, blau mit Wellenrelief.
+ "teppich-vaexelfel":{b:230,t:160,h:1.5,bau(grp){
+  mTeil(grp,new THREE.BoxGeometry(230,1,160),mFarbe("#5f8f99"),0,.5,0);
+  const mW=mFarbe("#6f9ea7");
+  for(let z=-70;z<=70;z+=17.5){const p=[];for(let x=-112;x<=112;x+=8)p.push(new THREE.Vector3(x,1,z+4*Math.sin(x/17+z)));
+   mTeil(grp,new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p),90,.5,5,false),mW,0,0,0);}
+ }},
+ // IKEA BRIMNES Kleiderschrank 3-türig, 117 x 50 x 190: mattschwarz, mittlere Tür mit schmalem Spiegel.
+ "schrank-brimnes":{b:117,t:50,h:190,bau(grp){
+  const mS=mFarbe("#1c1c1e"),mI=mFarbe("#2b2b2e"),mF=mFarbe("#232326"),mSp=mFarbe("#b9c9d3"),mG=mFarbe("#0b0b0c");
+  mSchatten(grp,117,50);
+  for(const x of [-57.5,57.5])mTeil(grp,new THREE.BoxGeometry(2,190,48),mS,x,95,-1);
+  for(const y of [5,189])mTeil(grp,new THREE.BoxGeometry(117,2,48),mS,0,y,-1);
+  mTeil(grp,new THREE.BoxGeometry(113,182,.8),mI,0,97,-24.4);
+  if(moebelOffen){for(const x of [-19.5,19.5])mTeil(grp,new THREE.BoxGeometry(1.8,182,46),mI,x,97,-1);
+   for(const y of [50,95,140])mTeil(grp,new THREE.BoxGeometry(37,1.8,46),mI,-39,y,-1);
+   mTeil(grp,new THREE.CylinderGeometry(1.2,1.2,75,10),mFarbe("#9aa0a6"),19.5,170,0).rotation.z=Math.PI/2;}
+  else{for(const x of [-39,0,39]){mTeil(grp,new THREE.BoxGeometry(38.6,183,1.6),mS,x,97,24);
+    if(x)mTeil(grp,new THREE.BoxGeometry(28,166,.4),mF,x,97,24.9);}
+   mTeil(grp,new THREE.BoxGeometry(14,166,.5),mSp,0,97,25);
+   for(const x of [-23,-16,23])mTeil(grp,new THREE.BoxGeometry(1.6,15,2),mG,x,95,26);}
+ }},
+ // VASAGLE Garderobe 80,4 x 30 x 181,6: schwarzes Vierkantrohr, rotbraunes Holz, Bank, 2 Schubladen, 2 Roste, Haken, Hutablage.
+ "garderobe-vasagle":{b:80.4,t:30,h:181.6,bau(grp){
+  const mS=mFarbe("#18191b"),mH=mMat(MTX.nussbaum,"#7a4f32",1.15),B=(x,y,z,a,b,c,m)=>mTeil(grp,new THREE.BoxGeometry(a,b,c),m,x,y,z);
+  mSchatten(grp,80,30);
+  for(const x of [-39,39]){B(x,89,-13.5,2.4,178,2.4,mS);B(x,25,13.5,2.4,50,2.4,mS);B(x,49,0,2.4,2.4,29,mS);}
+  B(0,48,0,76,3,29,mH);
+  for(const x of [-19,19]){B(x,38,0,36,14,27,mH);B(x,38,14,9,1.4,1,mS);}
+  for(const y of [7,19])for(const z of [-11,-4,4,11])B(0,y,z,76,1,1.2,mS);
+  for(const y of [132,155]){B(0,y,-13,76,9,1.8,mH);for(let x=-30;x<=30;x+=15)B(x,y-4,-9.5,1.6,1.6,6,mS);}
+  B(0,180,-1,80.4,3,29,mH);B(0,170,12,76,1.6,1.6,mS);
+ }},
+ // IKEA NISSEDAL Spiegel 40 x 150, schwarzer Rahmen.
+ "spiegel-nissedal":{b:40,t:3,h:150,bau(grp){
+  mTeil(grp,new THREE.BoxGeometry(40,150,2),mFarbe("#141416"),0,75,-.5);
+  mTeil(grp,new THREE.BoxGeometry(35,145,.4),new THREE.MeshBasicMaterial({color:0xc4d3dc}),0,75,.6);
+ }},
  "besta-120-nuss":{b:120,t:42,h:48,bau(grp){
   const CM=90,mK=mMat(MTX.schwarzbraun,"#2b2523",1),mI=mMat(MTX.schwarzbraun,"#2b2523",.75),mN=mMat(MTX.nussbaum,"#825a3b",1.04),mS=mFarbe("#151416");
   mSchatten(grp,120,42);
@@ -2049,12 +2158,10 @@ const MODELLE={
 // Geöffnete Möbel: Türen (a:"tuer", sch = Scharnierseite l/r), Schubladen (a:"schub", L = Auszug) und Klappen (a:"klappe")
 // in Modellmaßen: x quer, y ab Unterkante, vorne ist +z. Scharnierseiten und Auszüge sind Annahmen, solange nichts anderes bekannt ist.
 const OFFEN={
- "besta-tvbank":[{a:"tuer",x0:-60,b:60,y0:10.2,y1:47.8,sch:"l",f:"#825a3b"},{a:"tuer",x0:0,b:60,y0:10.2,y1:47.8,sch:"r",f:"#825a3b"}],
- "billy-1":[{a:"tuer",x0:-20,b:40,y0:8,y1:202,sch:"l",f:"#8b6241",glas:true}],
- "billy-2":[{a:"tuer",x0:-20,b:40,y0:8,y1:202,sch:"l",f:"#8b6241",glas:true}],
+ "besta-180":[{a:"tuer",x0:-90,b:60,y0:0.2,y1:37.8,sch:"l",f:"#825a3b"},{a:"tuer",x0:-30,b:60,y0:0.2,y1:37.8,sch:"l",f:"#825a3b"},{a:"tuer",x0:30,b:60,y0:0.2,y1:37.8,sch:"r",f:"#825a3b"}],
+ "flur-brimnes":[{a:"tuer",x0:-58.5,b:39,y0:6,y1:188,sch:"l",f:"#1c1c1e"},{a:"tuer",x0:-19.5,b:39,y0:6,y1:188,sch:"l",f:"#1c1c1e"},{a:"tuer",x0:19.5,b:39,y0:6,y1:188,sch:"r",f:"#1c1c1e"}],
  "lowboard-avignon":[{a:"tuer",x0:-92.3,b:37.8,y0:12.4,y1:49.8,sch:"l",f:"#c6a06c",i:"#8f7650",bf:"#d2ae78"},{a:"tuer",x0:-54.1,b:37.8,y0:12.4,y1:49.8,sch:"r",f:"#c6a06c",i:"#8f7650",bf:"#d2ae78"},{a:"tuer",x0:55.1,b:36.4,y0:12.4,y1:49.8,sch:"r",f:"#c6a06c",i:"#8f7650",bf:"#d2ae78"}],
  "vitrine-avignon":[{a:"tuer",x0:-30.7,b:41.4,y0:12.3,y1:126.6,sch:"l",f:"#c6a06c",i:"#8f7650",bf:"#d2ae78"}],
- "flur-garderobe":[{a:"tuer",x0:.3,b:43.8,y0:40,y1:188,sch:"r",f:"#c6a06c",i:"#8f7650",bf:"#d2ae78"},{a:"klappe",x0:-43.7,b:43.4,y0:3.7,y1:39.1,f:"#c6a06c"}],
  "bad-waschmaschine":[{a:"tuer",x0:-17,b:34,y0:25,y1:59,sch:"l",f:"#c9ccd1",i:"#2a2d33"}],
  "k-kuehlschrank":[{a:"tuer",x0:-30,b:60,y0:10,y1:82,sch:"l",f:"#dde5d1",i:"#e9edf0",bf:"#ffffff",bo:[34,58]},{a:"tuer",x0:-30,b:60,y0:82,y1:200,sch:"l",f:"#dde5d1",i:"#e9edf0",bf:"#ffffff",bo:[106,130,154,178]}],
  "k-unter-30":[{a:"tuer",x0:-30,b:60,y0:10,y1:70,sch:"l",f:"#dde5d1",bo:[40],i:"#cdd3c6",bf:"#f6f8f2"},{a:"schub",x0:-30,b:60,y0:70,y1:85,L:40,f:"#dde5d1",i:"#cdd3c6"}],
@@ -2752,6 +2859,8 @@ function moebelListe(){
 // ---- Warenkorb: Preisliste zum Auswählen, Summe, Bestellübersicht je Shop (Stand der Preise: 20.12.2026) ----
 const WK_STAND="20. bis 24.12.2026";
 const WK_SHOPS={
+ amazonbett:{name:"Amazon, Bett (Interbeds)",versand:19,versandText:"Versand 19 €"},
+ scontoklein:{name:"Sconto, Couchtisch (Paketversand)",versand:5.99,versandText:"Versand 5,99 €"},
  amazonx:{name:"Amazon (verschiedene Händler)",versandText:"Versand steht auf der jeweiligen Seite"},
  amazon:{name:"Amazon (Händler CENYIAN)",versandText:"Versand laut Seite gratis (Stand 24.12., Testadresse Berlin)"},
  sconto:{name:"Sconto",versand:59.99,versandText:"Spedition 59,99 € pro Bestellung, bis in die Wohnung. In Dresden-Nickern (Nickerner Weg 8) und Coswig gibt es Filialen, dort nach Abholung fragen."},
@@ -2771,42 +2880,28 @@ const WK_SHOPS={
  offen:{name:"Noch aussuchen",versandText:""}
 };
 const WK_LISTE=[
- {k:"Wichtige Möbel (günstige Auswahl)"},
- {id:"n-bett-muskel",name:"Stauraumbett Muskel 140 × 200, grau/Walnussoptik",preis:390.3,shop:"amazon",liefer:"5.–7. Januar",link:"https://www.amazon.de/dp/B0HRYRJJXP",hinweis:"219 × 170 × 91 cm, Lattenrost dabei. Am 24.12. gab es zusätzlich einen 5-%-Coupon bis 31.12.",an:true},
- {id:"n-sofa-ablage",name:"Schlafsofa Cord schwarz mit Ablage",preis:476,shop:"amazonx",liefer:"siehe Produktseite",link:"https://www.amazon.de/dp/B0HRDZCJ51",hinweis:"202 × 142 × 81 cm, Stauraum, USB. Noch keine Bewertungen.",an:true},
- {id:"n-besta120",name:"IKEA BESTÅ TV-Bank 120, schwarzbraun/Nussbaum",preis:130,shop:"ikea",liefer:"nicht geprüft",link:"https://www.ikea.com/de/de/p/besta-tv-bank-mit-tueren-schwarzbraun-lappviken-stubbarp-braun-nussbaumnachbildung-s39612103/",hinweis:"120 × 42 × 48 cm mit Beinen. Für Fernseher bis 16 kg.",an:true},
- {id:"n-billy",name:"2 × IKEA BILLY/OXBERG mit Glastür, Nussbaum",preis:169.98,shop:"ikea",liefer:"nicht geprüft",link:"https://www.ikea.com/de/de/p/billy-oxberg-buecherregal-mit-glastuer-braun-nussbaumnachbildung-klarglas-s09581829/",hinweis:"Je 40 × 30 × 202 cm, 84,99 € das Stück.",an:true},
- {id:"n-garderobe-bank",name:"Garderobe mit Sitzbank und Spiegel",preis:180.97,shop:"amazonx",liefer:"siehe Produktseite",link:"https://www.amazon.de/dp/B0FXV5VKCV",hinweis:"100 × 38 × 185 cm. Am 24.12. war nur noch 1 Stück da.",an:true},
- {id:"n-schrank",name:"Flurschrank Dalia 150, schwarz mit Lamellen und Spiegel",preis:369.51,shop:"sconto",liefer:"ca. 4–7 Tage",link:"https://www.sconto.de/artikel/40133296",hinweis:"150 × 198,5 × 55 cm. Online zum SparClub-Preis.",an:true},
+ {k:"Wohnzimmer"},
+ {id:"w-bett",name:"Polsterbett Interbeds mit Bettkasten, Graphit",preis:329,shop:"amazonbett",liefer:"14.–16. Januar",link:"https://www.amazon.de/dp/B0GNT13MD3",hinweis:"151 × 213 × 78,5 cm. Matratze extra.",an:true},
+ {id:"w-sofa",name:"IKEA SALTMYRAN 2er-Sofa, blau",preis:229,shop:"ikea",liefer:"nicht geprüft",link:"https://www.ikea.com/de/de/p/saltmyran-2er-sofa-oereryd-blau-40618533/",hinweis:"147 × 79 cm, Füße 14 cm.",an:true},
+ {id:"w-besta",name:"IKEA BESTÅ TV-Bank 180, schwarzbraun/Nussbaum",preis:145,shop:"ikea",liefer:"nicht geprüft",link:"https://www.ikea.com/de/de/p/besta-tv-bank-mit-tueren-schwarzbraun-lappviken-braun-nussbaumnachbildung-s09612171/",hinweis:"180 × 42 × 38 cm. Fernseher bis 30 kg.",an:true},
+ {id:"w-tisch",name:"Couchtisch Fisolo rund, Nussbaum",preis:69.15,shop:"scontoklein",liefer:"nicht geprüft",link:"https://www.sconto.de/artikel/40323435",hinweis:"40 cm rund, 45 cm hoch.",an:true},
+ {id:"w-lack",name:"3 × IKEA LACK Wandregal Nussbaum 110",preis:38.97,shop:"ikea",liefer:"nicht geprüft",link:"https://www.ikea.com/de/de/p/lack-wandregal-braun-nussbaumnachbildung-70653327/",hinweis:"Je 110 × 26 × 5 cm, 12,99 € das Stück.",an:true},
+ {id:"w-hocker",name:"IKEA KJUGE Hocker, dunkelgrau",preis:9.99,shop:"ikea",liefer:"nicht geprüft",link:"https://www.ikea.com/de/de/p/kjuge-hocker-mit-aufbewahrung-knisa-dunkelgrau-90531900/",hinweis:"38 cm, 33 cm hoch, mit Aufbewahrung.",an:true},
+ {id:"w-teppich",name:"IKEA VÄXELFEL Teppich blau 160 × 230",preis:59.99,shop:"ikea",liefer:"nicht geprüft",link:"https://www.ikea.com/de/de/p/vaexelfel-teppich-kurzflor-blau-20638706/",hinweis:"Kurzflor mit Wellenmuster.",an:true},
+ {id:"w-lampe",name:"Bogenlampe schwarz",preis:48.6,shop:"amazonx",liefer:"siehe Produktseite",link:"https://www.amazon.de/dp/B0F1FP9J5Z",hinweis:"204 cm hoch. Leuchtmittel extra.",an:true},
+ {k:"Flur"},
+ {id:"f-brimnes",name:"IKEA BRIMNES Kleiderschrank 3-türig, schwarz",preis:129,shop:"ikea",liefer:"nicht geprüft",link:"https://www.ikea.com/de/de/p/brimnes-kleiderschrank-3-tuerig-schwarz-60407577/",hinweis:"117 × 50 × 190 cm, mit Spiegeltür.",an:true},
+ {id:"f-vasagle",name:"VASAGLE Garderobe mit Sitzbank",preis:67.99,shop:"amazonx",liefer:"siehe Produktseite",link:"https://www.amazon.de/dp/B0CLS1429R",hinweis:"80,4 × 30 × 181,6 cm.",an:true},
+ {id:"f-nissedal",name:"IKEA NISSEDAL Spiegel 40 × 150, schwarz",preis:29.99,shop:"ikea",liefer:"nicht geprüft",link:"https://www.ikea.com/de/de/p/nissedal-spiegel-schwarz-30320321/",hinweis:"Für den Flur.",an:true},
  {k:"Fürs Bett"},
  {id:"matratze-bodyguard",name:"Matratze bett1 BODYGUARD 140 × 200, mittelfest/fester",preis:369,shop:"bett1",liefer:"5–7 Werktage",link:"https://www.bett1.de/produkte/bodyguard-anti-kartell-matratze-140x200",hinweis:"18,5 cm hoch, ca. 19 kg. Zum Wenden, 100 Nächte Probeschlafen. Preis vom 23.12.2026.",an:true},
  {k:"Kann später"},
- {id:"n-couchtisch-mossora",name:"Couchtisch Mossora rund mit Liftplatte",preis:119.99,shop:"amazonx",liefer:"siehe Produktseite",link:"https://www.amazon.de/dp/B0G46TN9KJ",hinweis:"68 cm rund, 48 bis 64 cm hoch."},
- {id:"kallax",name:"KALLAX 77 × 147, schwarzbraun",preis:59.99,shop:"ikea",liefer:"nicht angegeben",link:"https://www.ikea.com/de/de/p/kallax-regal-schwarzbraun-20275885/"},
  {id:"rollos",name:"4 Verdunkelungsrollos, anthrazit",preis:215.6,shop:"kaufland",liefer:"1–2 Wochen",link:"https://www.kaufland.de/product/433192218/",hinweis:"Preis für 120 × 150. Erst nach dem Messen am 16.01. bestellen."},
- {id:"laeufer",name:"Läufer blau neben dem Bett",preis:64.99,shop:"otto",liefer:"nicht geprüft",link:"https://www.otto.de/p/laeufer-sky-rechteckig-hoehe-11-mm-kurzflor-vintage-look-flur-diele-S05BX094/",hinweis:"Ab-Preis, nur ein Beispiel."},
  {k:"Bad und Haushalt"},
  {id:"waschmaschine",name:"Waschmaschine Hisense WF3S8043BB3, schwarz",preis:339,shop:"hok",liefer:"auf Lager; der Shop hat vom 21.12. bis 03.01. Betriebsferien",link:"https://www.homeofkitchen.shop/haushaltsgeraete/Hisense-Gorenje/Hisense-Markenshop/Hisense-Waeschepflege/WF3S8043BB3.html",hinweis:"8 kg, Energieklasse A, 1400 U/min, 59,5 × 84,5 × 51 cm, 5 Jahre Garantie."},
  {id:"badregal",name:"Überbauregal VCM Tubas, schwarz",preis:29.99,shop:"bauhaus",liefer:"3–4 Arbeitstage",link:"https://www.bauhaus.info/waschmaschinenregale/vcm-waschmaschinenregal-tubas/p/29875461"},
  {id:"waeschestaender",name:"Wäscheständer Leifheit Pegasus 150 Solid Slim",preis:36.09,shop:"otto",liefer:"4–5 Werktage"},
- {id:"robby",name:"Robby: MOVA E40 Ultra",preis:329,shop:"elektro",liefer:"1–3 Werktage",link:"https://www.guenstiger.de/Produkt/Mova/E40_Ultra.html"},
- {k:"Günstiger oder anders"},
- {id:"n-sofa",name:"Schlafsofa Nova, schwarz",preis:179,shop:"sconto",liefer:"ca. 4–7 Tage",link:"https://www.sconto.de/artikel/60405185",hinweis:"178 × 100 × 85 cm, Kunstleder, ohne Bettkasten."},
- {id:"n-wohnwand",name:"Wohnwand Avignon: Lowboard, Vitrine, Regalpaneel, Wandboard",preis:219.62,shop:"sconto",liefer:"ca. 4–7 Tage",link:"https://www.sconto.de/artikel/40201942",hinweis:"Online zum SparClub-Preis."},
- {id:"n-garderobe",name:"Garderobe Eiche Artisan 90 mit Spiegel",preis:180,shop:"scontopaket",liefer:"5–6 Wochen",link:"https://www.sconto.de/artikel/40363783",hinweis:"90 × 190 × 33 cm."},
- {id:"couchtisch",name:"Couchtisch TREND WERK Lift, Eiche Artisan",preis:110,shop:"otto",liefer:"wenige Tage",link:"https://www.otto.de/p/trend-werk-couchtisch-lift-sofatisch-mit-metallfuessen-und-stauraum-92-50-cm-45-65-cm-hoehenverstellbar-verstecktem-fach-offener-ablage-S08KG05P/?variationId=SJNUWNU3FB4X"},
- {k:"Anderes Bett zur Auswahl"},
- {id:"b-joel",name:"Bett Joel-Extra 140 × 200, Dunkelgrau/Eiche Artisan",preis:289,shop:"scontobett",liefer:"steht nicht auf der Seite",link:"https://www.sconto.de/artikel/40111276",hinweis:"Zwei Schubkästen, ohne Lattenrost. Laut Shop bis etwa 110 kg belastbar."},
- {id:"b-rost",name:"Rollrost Rolli 140 × 200",preis:33,shop:"poco",liefer:"nicht geprüft",link:"https://www.poco.de/p/rollrost-rolli-natur-liegeflaeche-b-l-ca-140x200cm-509519800",hinweis:"Fürs Bett Joel-Extra nötig, dort ist keiner dabei."},
- {k:"Bisherige Auswahl (teurer)"},
- {id:"alt-bett",name:"Bett CALLAO 140 × 200",preis:517.23,shop:"lomado",liefer:"19–21 Tage",link:"https://www.lomado.de/Bettgestell-140x200-cm-Eiche-Kopfteil-gepolstert-schwarz-CALLAO-161",hinweis:"Lattenrost mit Klappmechanismus ist dabei."},
- {id:"alt-sofa",name:"Sofa Sofnet Wood, schwarz",preis:439,shop:"otto",liefer:"ca. 4 Wochen, bis Bordsteinkante",link:"https://www.otto.de/p/sofnet-schlafsofa-wood-mit-schlaffunktion-und-bettkasten-bettsofa-mit-holzfuesse-und-wellenfeder-S0B7T0PO/?variationId=S0B7T0PO9HY7"},
- {id:"alt-vitrine",name:"Vitrine CALLAO",preis:353.08,shop:"lomado",liefer:"19–21 Tage",link:"https://www.lomado.de/Vitrine-Eiche-mit-schwarz-CALLAO-161"},
- {id:"alt-lowboard",name:"TV-Lowboard CALLAO 124",preis:202.34,shop:"lomado",liefer:"19–21 Tage",link:"https://www.lomado.de/TV-Lowboard-124-cm-breit-Eiche-mit-schwarz-CALLAO-161"},
- {id:"alt-garderobe",name:"Garderoben-Set CALLAO",preis:392.99,shop:"lomado",liefer:"19–21 Tage",link:"https://www.lomado.de/Garderoben-Set-modern-inkl-Sitzpolster-Eiche-mit-schwarz-CALLAO-161"},
- {id:"alt-schrank-kraft",name:"Flurschrank Möbel Kraft 150, schwarz mit Lamellen (Alternative)",preis:705,shop:"kraft",liefer:"steht nicht auf der Seite, Termin per Anruf",link:"https://www.moebel-kraft.de/artikel/40133296",hinweis:"Ohne Kraft-Karte. Mit Karte 412,43 €. 150 × 198,5 × 55 cm."},
- {id:"alt-schrank-nata",name:"Flurschrank Masseno NATA 150, Eiche Artisan, schwarze Beschläge",preis:493.05,shop:"masseno",liefer:"26–28 Werktage",link:"https://masseno.de/products/schrank-nata?variant=68319243108654",hinweis:"150 × 205 × 58 cm, 3 Schiebetüren, Spiegel, 4 Schubladen."},
- {id:"alt-bretter",name:"2 Wandbretter Dolle Big Boy, Eiche 115",preis:67.6,shop:"bauhaus",liefer:"2–5 Arbeitstage",link:"https://www.bauhaus.info/wandboards/dolle-wandboard-big-boy/p/22873215"}
+ {id:"robby",name:"Robby: MOVA E40 Ultra",preis:329,shop:"elektro",liefer:"1–3 Werktage",link:"https://www.guenstiger.de/Produkt/Mova/E40_Ultra.html"}
 ];
 const wkEuro=v=>v.toFixed(2).replace(".",",").replace(/\B(?=(\d{3})+(?!\d))/g,".")+" €";
 let wkWahl=null;
