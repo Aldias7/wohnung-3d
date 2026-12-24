@@ -342,7 +342,7 @@ const S={moebel:{},gruppen:{},offen:{},weg:{},wegOffen:{},bestaetigt:{},einst:{n
 let moebelOffen=false;
 // Einzeln geöffnete Möbel (Antippen öffnet und schließt). moebelOffen gilt nur während des Baus eines Modells.
 const offenIds=new Set();
-const OFFEN_MODELLE=["bett-aogllati","sofa-ablage-liege","tvwand-merax","couchtisch-rund","couchtisch-mossora","garderobe-bank-100","bett-muskel-140","bett-muskel-140-gedreht","bett-joel-140","bett-callao-140","couchtisch-trendwerk","couchtisch-woltu","schrank-lamellen-150","schrank-nata-150"];
+const OFFEN_MODELLE=["sofa-cord","bett-aogllati","sofa-ablage-liege","tvwand-merax","couchtisch-rund","couchtisch-mossora","garderobe-bank-100","bett-muskel-140","bett-muskel-140-gedreht","bett-joel-140","bett-callao-140","couchtisch-trendwerk","couchtisch-woltu","schrank-lamellen-150","schrank-nata-150"];
 const kannAuf=d=>!!d&&!d.abgelegt&&(Object.prototype.hasOwnProperty.call(OFFEN,d.id)||OFFEN_MODELLE.includes(d.modell));
 let laufPos=null,lokalOk=true;
 (function laden(){
@@ -359,11 +359,11 @@ S.moebel={};S.gruppen={};S.offen={};S.weg={};S.wegOffen={};S.bestaetigt={};
 for(const r of [
  {id:"bett-aogllati",name:"AOGLLATI Polsterbett 140 x 200, grau",breite:157.5,tiefe:217,hoehe:88,boden:0,x:108.5,z:78.75,drehung:270,farbe:"#4a4b50",modell:"bett-aogllati",preis:"229,99 €",link:"https://www.amazon.de/dp/B0HQ1LWFSY",
   notiz:"217 x 157,5 x 88 cm (Maßbild), Leinenoptik, Lattenrost, Matratze extra. 4 Schubladen 30 cm tief zur freien Seite, Ablagen an Kopf- und Türwand, LED, USB. Versand 49,99 €."},
- {id:"besta-120",name:"IKEA BESTÅ TV-Bank 120, Nussbaum",breite:120,tiefe:42,hoehe:48,boden:0,x:21,z:277.5,drehung:270,farbe:"#825a3b",gruppe:"g-tv",modell:"besta-120-nuss",preis:"130,00 €",link:"https://www.ikea.com/de/de/p/besta-tv-bank-mit-tueren-schwarzbraun-lappviken-stubbarp-braun-nussbaumnachbildung-s39612103/",
+ {id:"besta-120",name:"IKEA BESTÅ TV-Bank 120, Nussbaum",breite:120,tiefe:42,hoehe:48,boden:0,x:21,z:277,drehung:270,farbe:"#825a3b",gruppe:"g-tv",modell:"besta-120-nuss",preis:"130,00 €",link:"https://www.ikea.com/de/de/p/besta-tv-bank-mit-tueren-schwarzbraun-lappviken-stubbarp-braun-nussbaumnachbildung-s39612103/",
   notiz:"120 x 42 x 48 cm auf Stubbarp-Beinen (10 cm, angenommen). Laut IKEA höchstens 16 kg Fernseher: Gewicht vor dem Kauf prüfen. An der Wand verankern."},
- {id:"sofa-saltmyran",name:"IKEA SALTMYRAN 2er-Sofa, blau",breite:147,tiefe:79,hoehe:80,boden:0,x:314.5,z:277.5,drehung:90,farbe:"#7b90a5",modell:"sofa-saltmyran",preis:"229,00 €",link:"https://www.ikea.com/de/de/p/saltmyran-2er-sofa-oereryd-blau-40618533/",
-  notiz:"147 x 79 cm, Sitzhöhe 43, schwarze Füße 14 cm. Helles Graublau. Höhe 80 cm angenommen, steht nicht in der Quelle."},
- {id:"couchtisch-mossora",name:"Couchtisch Mossora rund mit Liftplatte",breite:68,tiefe:68,hoehe:48,boden:0,x:205,z:277.5,drehung:270,farbe:"#825a3b",modell:"couchtisch-mossora",preis:"119,99 €",link:"https://www.amazon.de/dp/B0G46TN9KJ",
+ {id:"sofa-cord",name:"MeMoreCool Cord-Schlafsofa, schwarz",breite:150,tiefe:90,hoehe:46,boden:0,x:315,z:277,drehung:90,farbe:"#17181a",modell:"sofa-cord",preis:"157,85 €",link:"https://www.amazon.de/dp/B0FWR96QDJ",
+  notiz:"Zu 150 x 90 x 46 cm, aufgeklappt 150 x 180 (ganz flach 203 lang, 15 hoch). Antippen klappt um: dann Tisch und Hocker wegschieben. Hersteller: an einer Wand benutzen. 3,9 Sterne."},
+ {id:"couchtisch-mossora",name:"Couchtisch Mossora rund mit Liftplatte",breite:68,tiefe:68,hoehe:48,boden:0,x:199,z:277,drehung:270,farbe:"#825a3b",modell:"couchtisch-mossora",preis:"119,99 €",link:"https://www.amazon.de/dp/B0G46TN9KJ",
   notiz:"Amazon, 68 cm rund, 48 cm hoch, Platte hebt auf 64 cm. Trommelsockel bis zum Boden, Schiebetür mit schwarzem Griff, keine Rollen."},
  {id:"lack-1",name:"IKEA LACK Wandregal Nussbaum (1)",breite:110,tiefe:26,hoehe:5,boden:120,x:296,z:348,drehung:180,farbe:"#825a3b",gruppe:"g-regal",modell:"wandregal-lack",preis:"12,99 €",link:"https://www.ikea.com/de/de/p/lack-wandregal-braun-nussbaumnachbildung-70653327/",
   notiz:"110 x 26 x 5 cm an der Fensterwand, Unterkante 120 cm. Figuren nur angedeutet. Traglast und Wand prüfen."},
@@ -371,11 +371,11 @@ for(const r of [
   notiz:"110 x 26 x 5 cm an der Fensterwand, Unterkante 155 cm. Figuren nur angedeutet. Traglast und Wand prüfen."},
  {id:"lack-3",name:"IKEA LACK Wandregal Nussbaum (3)",breite:110,tiefe:26,hoehe:5,boden:190,x:296,z:348,drehung:180,farbe:"#825a3b",gruppe:"g-regal",modell:"wandregal-lack",preis:"12,99 €",link:"https://www.ikea.com/de/de/p/lack-wandregal-braun-nussbaumnachbildung-70653327/",
   notiz:"110 x 26 x 5 cm an der Fensterwand, Unterkante 190 cm. Figuren nur angedeutet. Traglast und Wand prüfen."},
- {id:"hocker-kjuge",name:"IKEA KJUGE Hocker, dunkelgrau",breite:38,tiefe:38,hoehe:33,boden:0,x:255,z:331,drehung:0,farbe:"#2c2d31",modell:"hocker-kjuge",preis:"9,99 €",link:"https://www.ikea.com/de/de/p/kjuge-hocker-mit-aufbewahrung-knisa-dunkelgrau-90531900/",
+ {id:"hocker-kjuge",name:"IKEA KJUGE Hocker, dunkelgrau",breite:38,tiefe:38,hoehe:33,boden:0,x:251,z:332,drehung:0,farbe:"#2c2d31",modell:"hocker-kjuge",preis:"9,99 €",link:"https://www.ikea.com/de/de/p/kjuge-hocker-mit-aufbewahrung-knisa-dunkelgrau-90531900/",
   notiz:"38 cm, sechseckig, 33 cm hoch, mit Aufbewahrung. Steht am Fensterende vor dem Sofa, auch als Fußablage."},
  {id:"teppich-vaexelfel",name:"IKEA VÄXELFEL Teppich blau 160 x 230",breite:230,tiefe:160,hoehe:1.5,boden:0,x:170,z:265,drehung:0,farbe:"#5f8f99",modell:"teppich-vaexelfel",preis:"59,99 €",link:"https://www.ikea.com/de/de/p/vaexelfel-teppich-kurzflor-blau-20638706/",
   notiz:"160 x 230 cm, Kurzflor mit Wellenmuster. Auf dem Foto eher petrolblau."},
- {id:"fernseher",name:"Fernseher (124 x 72 cm)",breite:124,tiefe:24,hoehe:75.5,boden:48,x:21,z:277.5,drehung:270,farbe:"#131416",gruppe:"g-tv",modell:"tv-124",
+ {id:"fernseher",name:"Fernseher (124 x 72 cm)",breite:124,tiefe:24,hoehe:75.5,boden:48,x:21,z:277,drehung:270,farbe:"#131416",gruppe:"g-tv",modell:"tv-124",
   notiz:"Maße wie angegeben: 124 breit, 72 hoch, 5 dick, Füße 3,5 hoch und 24 tief. Form der Füße angenommen."},
  {id:"schreibtisch",name:"Schreibtisch (160 x 80)",breite:160,tiefe:80,hoehe:75,boden:0,x:544,z:150,drehung:90,farbe:"#1f2024",gruppe:"g-pc",modell:"schreibtisch-160",
   notiz:"Schwarze Platte 160 x 80 cm, Höhe und Gestell angenommen. An der rechten Wand, Fenster seitlich. An der Türwandseite 70 cm Platz, um an den PC zu kommen."},
@@ -1364,16 +1364,6 @@ const MODELLE={
   else for(const x of [-60,0,60])mTeil(grp,rundBox(59.6,37.6,2,.2,CM,1,true),mN,x,19,20);
   mTeil(grp,new THREE.BoxGeometry(14,.2,4),mFarbe("#0b0a0a"),0,38,-16);
  }},
- // IKEA SALTMYRAN 2er, 147 x 79 cm: helles Graublau, schmale runde Armlehnen, schlanke schwarze Metallfüße 14 cm.
- "sofa-saltmyran":{b:147,t:79,h:80,bau(grp){
-  const t=MTX.stoff("saltmyran","#7b90a5","205,220,235"),m=f=>mMat(t,"#7b90a5",f),mS=mFarbe("#141416");
-  mSchatten(grp,147,79);
-  mTeil(grp,rundBox(123,20,77,3,20,3),m(.95),0,24,0);
-  mTeil(grp,rundBox(122,11,62,4,20,4),m(1.06),0,39.5,7);
-  const r=mTeil(grp,rundBox(127,44,16,6,20,4),m(1),0,57,-29);r.rotation.x=-.09;
-  for(const x of [-67,67]){mTeil(grp,rundBox(13,46,79,5.5,20,4),m(1),x,37,0);
-   for(const z of [-34,34]){const f=mTeil(grp,new THREE.CylinderGeometry(1.4,1.1,15,10),mS,x*.99,7.5,z);f.rotation.x=z>0?-.1:.1;}}
- }},
  // IKEA LACK Wandregal 110 x 26 x 5, Nussbaum; kleine Klötzchen deuten Figuren an.
  "wandregal-lack":{b:110,t:26,h:5,bau(grp){
   mTeil(grp,rundBox(110,5,26,.3,90,1),mMat(MTX.nussbaum,"#825a3b",1.02),0,2.5,0);
@@ -1445,6 +1435,20 @@ const MODELLE={
   mTeil(grp,rundBox(143,7,140,3,30,3),mB,-8.75,45,36);
   mTeil(grp,rundBox(143,8,22,3,20,3),mK,-8.75,46,-30);
   for(const x of [-44,26])mTeil(grp,rundBox(56,13,36,6,20,4),x<0?mW:mB,x,49,-70);
+ }},
+ // MeMoreCool Cord-Bodensofa (B0FWR96QDJ), Maßbild: zu 150 x 90 x 46 (Sitz 30), aufgeklappt 180 tief (obere Schaumlage nach vorn gelegt).
+ "sofa-cord":{b:150,t:90,h:46,bau(grp){
+  const m=mFarbe("#18191b"),m2=mFarbe("#202124"),mR=mFarbe("#2b2c30"),auf=moebelOffen,d=auf?12:0;
+  mSchatten(grp,150,90);
+  const lage=(z,y,mt,tief)=>{mTeil(grp,rundBox(150,12,tief||90,3,20,3),mt,0,y,z);};
+  lage(0,6,m);
+  if(auf){lage(90,6,m2);for(let z=-12;z<=132;z+=6)mTeil(grp,new THREE.BoxGeometry(112,.4,1),mR,0,12.3,z);}
+  else{lage(0,18.2,m2);for(const y of [3,7,15,19,23])mTeil(grp,new THREE.BoxGeometry(147,.7,.5),mR,0,y,45);
+   for(let z=-12;z<=42;z+=6)mTeil(grp,new THREE.BoxGeometry(112,.4,1),mR,0,24.3,z);}
+  mTeil(grp,rundBox(150,16,20,5,20,4),m,0,32-d,-35);
+  for(const x of [-66,66]){mTeil(grp,rundBox(18,17,66,7,20,4),m,x,32.5-d,8);for(let z=-20;z<=36;z+=7)mTeil(grp,new THREE.BoxGeometry(18.3,11,.7),mR,x,32.5-d,z);}
+  for(const x of [-29,29]){const k=new THREE.Group();k.position.set(x,34-d,-19);k.rotation.x=-.18;grp.add(k);mTeil(k,rundBox(54,23,14,6,20,4),m2,0,0,0);
+   for(let dx=-21;dx<=21;dx+=6)mTeil(k,new THREE.BoxGeometry(.8,17,.5),mR,dx,0,7.1);}
  }},
  "besta-120-nuss":{b:120,t:42,h:48,bau(grp){
   const CM=90,mK=mMat(MTX.schwarzbraun,"#2b2523",1),mI=mMat(MTX.schwarzbraun,"#2b2523",.75),mN=mMat(MTX.nussbaum,"#825a3b",1.04),mS=mFarbe("#151416");
@@ -2861,7 +2865,7 @@ const WK_SHOPS={
 const WK_LISTE=[
  {k:"Wohnzimmer"},
  {id:"w-bett-aogllati",name:"AOGLLATI Polsterbett 140 × 200, dunkelgrau",preis:229.99,shop:"amazonaog",liefer:"4.–5. Januar",link:"https://www.amazon.de/dp/B0HQ1LWFSY",hinweis:"217 × 157,5 × 88 cm, 4 Schubladen, Lattenrost, ohne Matratze.",an:true},
- {id:"w-sofa",name:"IKEA SALTMYRAN 2er-Sofa, blau",preis:229,shop:"ikea",liefer:"nicht geprüft",link:"https://www.ikea.com/de/de/p/saltmyran-2er-sofa-oereryd-blau-40618533/",hinweis:"147 × 79 cm, Füße 14 cm.",an:true},
+ {id:"w-sofa-cord",name:"MeMoreCool Cord-Schlafsofa 150 × 90, schwarz",preis:157.85,shop:"amazonx",liefer:"siehe Produktseite",link:"https://www.amazon.de/dp/B0FWR96QDJ",hinweis:"150 × 90 × 46 cm, ohne Gestell, mit 2 Kissen.",an:true},
  {id:"w-besta120",name:"IKEA BESTÅ TV-Bank 120, schwarzbraun/Nussbaum",preis:130,shop:"ikea",liefer:"nicht geprüft",link:"https://www.ikea.com/de/de/p/besta-tv-bank-mit-tueren-schwarzbraun-lappviken-stubbarp-braun-nussbaumnachbildung-s39612103/",hinweis:"120 × 42 × 48 cm mit Beinen. Für Fernseher bis 16 kg.",an:true},
  {id:"w-tisch-mossora",name:"Couchtisch Mossora rund mit Liftplatte",preis:119.99,shop:"amazonx",liefer:"siehe Produktseite",link:"https://www.amazon.de/dp/B0G46TN9KJ",hinweis:"68 cm rund, 48 bis 64 cm hoch.",an:true},
  {id:"w-lack",name:"3 × IKEA LACK Wandregal Nussbaum 110",preis:38.97,shop:"ikea",liefer:"nicht geprüft",link:"https://www.ikea.com/de/de/p/lack-wandregal-braun-nussbaumnachbildung-70653327/",hinweis:"Je 110 × 26 × 5 cm, 12,99 € das Stück.",an:true},
