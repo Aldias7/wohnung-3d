@@ -342,7 +342,7 @@ const S={moebel:{},gruppen:{},offen:{},weg:{},wegOffen:{},bestaetigt:{},einst:{n
 let moebelOffen=false;
 // Einzeln geöffnete Möbel (Antippen öffnet und schließt). moebelOffen gilt nur während des Baus eines Modells.
 const offenIds=new Set();
-const OFFEN_MODELLE=["sofa-ablage-liege","tvwand-merax","couchtisch-rund","couchtisch-mossora","garderobe-bank-100","bett-muskel-140","bett-muskel-140-gedreht","bett-joel-140","bett-callao-140","couchtisch-trendwerk","couchtisch-woltu","schrank-lamellen-150","schrank-nata-150"];
+const OFFEN_MODELLE=["bett-aogllati","sofa-ablage-liege","tvwand-merax","couchtisch-rund","couchtisch-mossora","garderobe-bank-100","bett-muskel-140","bett-muskel-140-gedreht","bett-joel-140","bett-callao-140","couchtisch-trendwerk","couchtisch-woltu","schrank-lamellen-150","schrank-nata-150"];
 const kannAuf=d=>!!d&&!d.abgelegt&&(Object.prototype.hasOwnProperty.call(OFFEN,d.id)||OFFEN_MODELLE.includes(d.modell));
 let laufPos=null,lokalOk=true;
 (function laden(){
@@ -357,13 +357,13 @@ let laufPos=null,lokalOk=true;
 })();
 S.moebel={};S.gruppen={};S.offen={};S.weg={};S.wegOffen={};S.bestaetigt={};
 for(const r of [
- {id:"bett-muskel",name:"Stauraumbett Muskel 140 x 200",breite:170,tiefe:219,hoehe:91,boden:0,x:109.5,z:85,drehung:270,farbe:"#4b4a4f",modell:"bett-muskel-140-gedreht",preis:"390,30 €",link:"https://www.amazon.de/dp/B0HRYRJJXP",
-  notiz:"219 x 170 x 91 cm, grau mit Walnussoptik, Lattenrost dabei, Matratze extra. Liegefläche klappt am Fußende hoch, Kopfteil mit LED und USB. Kopf an der linken Wand (Stand 24.12.2026)."},
- {id:"besta-120",name:"IKEA BESTÅ TV-Bank 120, Nussbaum",breite:120,tiefe:42,hoehe:48,boden:0,x:21,z:283.5,drehung:270,farbe:"#825a3b",gruppe:"g-tv",modell:"besta-120-nuss",preis:"130,00 €",link:"https://www.ikea.com/de/de/p/besta-tv-bank-mit-tueren-schwarzbraun-lappviken-stubbarp-braun-nussbaumnachbildung-s39612103/",
+ {id:"bett-aogllati",name:"AOGLLATI Polsterbett 140 x 200, grau",breite:157.5,tiefe:217,hoehe:88,boden:0,x:108.5,z:78.75,drehung:270,farbe:"#4a4b50",modell:"bett-aogllati",preis:"229,99 €",link:"https://www.amazon.de/dp/B0HQ1LWFSY",
+  notiz:"217 x 157,5 x 88 cm (Maßbild), Leinenoptik, Lattenrost, Matratze extra. 4 Schubladen 30 cm tief zur freien Seite, Ablagen an Kopf- und Türwand, LED, USB. Versand 49,99 €."},
+ {id:"besta-120",name:"IKEA BESTÅ TV-Bank 120, Nussbaum",breite:120,tiefe:42,hoehe:48,boden:0,x:21,z:277.5,drehung:270,farbe:"#825a3b",gruppe:"g-tv",modell:"besta-120-nuss",preis:"130,00 €",link:"https://www.ikea.com/de/de/p/besta-tv-bank-mit-tueren-schwarzbraun-lappviken-stubbarp-braun-nussbaumnachbildung-s39612103/",
   notiz:"120 x 42 x 48 cm auf Stubbarp-Beinen (10 cm, angenommen). Laut IKEA höchstens 16 kg Fernseher: Gewicht vor dem Kauf prüfen. An der Wand verankern."},
- {id:"sofa-saltmyran",name:"IKEA SALTMYRAN 2er-Sofa, blau",breite:147,tiefe:79,hoehe:80,boden:0,x:318.5,z:285.5,drehung:90,farbe:"#7b90a5",modell:"sofa-saltmyran",preis:"229,00 €",link:"https://www.ikea.com/de/de/p/saltmyran-2er-sofa-oereryd-blau-40618533/",
+ {id:"sofa-saltmyran",name:"IKEA SALTMYRAN 2er-Sofa, blau",breite:147,tiefe:79,hoehe:80,boden:0,x:314.5,z:277.5,drehung:90,farbe:"#7b90a5",modell:"sofa-saltmyran",preis:"229,00 €",link:"https://www.ikea.com/de/de/p/saltmyran-2er-sofa-oereryd-blau-40618533/",
   notiz:"147 x 79 cm, Sitzhöhe 43, schwarze Füße 14 cm. Helles Graublau. Höhe 80 cm angenommen, steht nicht in der Quelle."},
- {id:"couchtisch-mossora",name:"Couchtisch Mossora rund mit Liftplatte",breite:68,tiefe:68,hoehe:48,boden:0,x:205,z:285.5,drehung:270,farbe:"#825a3b",modell:"couchtisch-mossora",preis:"119,99 €",link:"https://www.amazon.de/dp/B0G46TN9KJ",
+ {id:"couchtisch-mossora",name:"Couchtisch Mossora rund mit Liftplatte",breite:68,tiefe:68,hoehe:48,boden:0,x:205,z:277.5,drehung:270,farbe:"#825a3b",modell:"couchtisch-mossora",preis:"119,99 €",link:"https://www.amazon.de/dp/B0G46TN9KJ",
   notiz:"Amazon, 68 cm rund, 48 cm hoch, Platte hebt auf 64 cm. Trommelsockel bis zum Boden, Schiebetür mit schwarzem Griff, keine Rollen."},
  {id:"lack-1",name:"IKEA LACK Wandregal Nussbaum (1)",breite:110,tiefe:26,hoehe:5,boden:120,x:296,z:348,drehung:180,farbe:"#825a3b",gruppe:"g-regal",modell:"wandregal-lack",preis:"12,99 €",link:"https://www.ikea.com/de/de/p/lack-wandregal-braun-nussbaumnachbildung-70653327/",
   notiz:"110 x 26 x 5 cm an der Fensterwand, Unterkante 120 cm. Figuren nur angedeutet. Traglast und Wand prüfen."},
@@ -371,11 +371,11 @@ for(const r of [
   notiz:"110 x 26 x 5 cm an der Fensterwand, Unterkante 155 cm. Figuren nur angedeutet. Traglast und Wand prüfen."},
  {id:"lack-3",name:"IKEA LACK Wandregal Nussbaum (3)",breite:110,tiefe:26,hoehe:5,boden:190,x:296,z:348,drehung:180,farbe:"#825a3b",gruppe:"g-regal",modell:"wandregal-lack",preis:"12,99 €",link:"https://www.ikea.com/de/de/p/lack-wandregal-braun-nussbaumnachbildung-70653327/",
   notiz:"110 x 26 x 5 cm an der Fensterwand, Unterkante 190 cm. Figuren nur angedeutet. Traglast und Wand prüfen."},
- {id:"hocker-kjuge",name:"IKEA KJUGE Hocker, dunkelgrau",breite:38,tiefe:38,hoehe:33,boden:0,x:259,z:326,drehung:0,farbe:"#2c2d31",modell:"hocker-kjuge",preis:"9,99 €",link:"https://www.ikea.com/de/de/p/kjuge-hocker-mit-aufbewahrung-knisa-dunkelgrau-90531900/",
+ {id:"hocker-kjuge",name:"IKEA KJUGE Hocker, dunkelgrau",breite:38,tiefe:38,hoehe:33,boden:0,x:255,z:331,drehung:0,farbe:"#2c2d31",modell:"hocker-kjuge",preis:"9,99 €",link:"https://www.ikea.com/de/de/p/kjuge-hocker-mit-aufbewahrung-knisa-dunkelgrau-90531900/",
   notiz:"38 cm, sechseckig, 33 cm hoch, mit Aufbewahrung. Steht am Fensterende vor dem Sofa, auch als Fußablage."},
- {id:"teppich-vaexelfel",name:"IKEA VÄXELFEL Teppich blau 160 x 230",breite:230,tiefe:160,hoehe:1.5,boden:0,x:174,z:265,drehung:0,farbe:"#5f8f99",modell:"teppich-vaexelfel",preis:"59,99 €",link:"https://www.ikea.com/de/de/p/vaexelfel-teppich-kurzflor-blau-20638706/",
+ {id:"teppich-vaexelfel",name:"IKEA VÄXELFEL Teppich blau 160 x 230",breite:230,tiefe:160,hoehe:1.5,boden:0,x:170,z:265,drehung:0,farbe:"#5f8f99",modell:"teppich-vaexelfel",preis:"59,99 €",link:"https://www.ikea.com/de/de/p/vaexelfel-teppich-kurzflor-blau-20638706/",
   notiz:"160 x 230 cm, Kurzflor mit Wellenmuster. Auf dem Foto eher petrolblau."},
- {id:"fernseher",name:"Fernseher (124 x 72 cm)",breite:124,tiefe:24,hoehe:75.5,boden:48,x:21,z:283.5,drehung:270,farbe:"#131416",gruppe:"g-tv",modell:"tv-124",
+ {id:"fernseher",name:"Fernseher (124 x 72 cm)",breite:124,tiefe:24,hoehe:75.5,boden:48,x:21,z:277.5,drehung:270,farbe:"#131416",gruppe:"g-tv",modell:"tv-124",
   notiz:"Maße wie angegeben: 124 breit, 72 hoch, 5 dick, Füße 3,5 hoch und 24 tief. Form der Füße angenommen."},
  {id:"schreibtisch",name:"Schreibtisch (160 x 80)",breite:160,tiefe:80,hoehe:75,boden:0,x:544,z:150,drehung:90,farbe:"#1f2024",gruppe:"g-pc",modell:"schreibtisch-160",
   notiz:"Schwarze Platte 160 x 80 cm, Höhe und Gestell angenommen. An der rechten Wand, Fenster seitlich. An der Türwandseite 70 cm Platz, um an den PC zu kommen."},
@@ -1423,6 +1423,28 @@ const MODELLE={
  "spiegel-nissedal":{b:40,t:3,h:150,bau(grp){
   mTeil(grp,new THREE.BoxGeometry(40,150,2),mFarbe("#141416"),0,75,-.5);
   mTeil(grp,new THREE.BoxGeometry(35,145,.4),new THREE.MeshBasicMaterial({color:0xc4d3dc}),0,75,.6);
+ }},
+ // AOGLLATI Polsterbett/Tagesbett 140 x 200, 217 x 157,5 x 88 cm (Maßbild Amazon B0HQ1LWFSY): Kopfwand mit Ablage (15 cm) bei -z,
+ // lange Rückwand mit drei offenen Fächern bei +x, vier Schubladen (30 cm tief) bei -x, Sockel 30,5 cm.
+ "bett-aogllati":{b:157.5,t:217,h:88,bau(grp){
+  const mG=mFarbe("#4a4b50"),mG2=mFarbe("#55565c"),mD=mFarbe("#2c2d31"),mM=mFarbe("#e9e7e2"),mB=mMat(MTX.stoffBlau,"#27406f",1),mK=mMat(MTX.stoffBlau,"#3d5f96",1.1),mW=mFarbe("#f2f1ee"),mS=mFarbe("#111113"),mL=new THREE.MeshBasicMaterial({color:0x4aa3ff});
+  mSchatten(grp,157.5,217);
+  mTeil(grp,rundBox(157.5,88,15,2.5,20,3),mG,0,44,-101);
+  for(const x of [-52,-26,0,26,52])mTeil(grp,new THREE.BoxGeometry(.6,40,.4),mD,x,56,-93.4);
+  mTeil(grp,rundBox(17.5,64,202,2,20,3),mG,70,32,7.5);
+  mTeil(grp,new THREE.BoxGeometry(2,21,202),mD,77.75,74.5,7.5);
+  for(const z of [-92.5,-27,39,107])mTeil(grp,new THREE.BoxGeometry(17.5,21,3),mG,70,74.5,z);
+  mTeil(grp,rundBox(17.5,3,202,.8,20,2),mG2,70,86.5,7.5);
+  mTeil(grp,new THREE.BoxGeometry(.6,1,196),mL,76.4,84,7.5);
+  mTeil(grp,new THREE.BoxGeometry(108,20,200),mD,7,12,7);
+  mTeil(grp,rundBox(140,30.5,6,1.5,20,2),mG2,-8.75,15.25,105.5);
+  const aus=moebelOffen?30:0,lade=(z,l,y,h)=>{mTeil(grp,rundBox(3,h,l,1,20,2),mG2,-77.25-aus,y,z);mTeil(grp,new THREE.BoxGeometry(1.6,1.4,14),mS,-79.2-aus,y+h*.12,z);
+   if(aus){mTeil(grp,new THREE.BoxGeometry(30,1,l-5),mD,-62-aus,y-h/2+2,z);for(const sz of [-1,1])mTeil(grp,new THREE.BoxGeometry(30,h-8,1.2),mD,-62-aus,y-2,z+sz*(l/2-3));}};
+  lade(-58,69,15.25,29);lade(72,69,15.25,29);lade(7,59,8,14.5);lade(7,59,23,14.5);
+  mTeil(grp,rundBox(140,18,200,4,30,3),mM,-8.75,35,7);
+  mTeil(grp,rundBox(143,7,140,3,30,3),mB,-8.75,45,36);
+  mTeil(grp,rundBox(143,8,22,3,20,3),mK,-8.75,46,-30);
+  for(const x of [-44,26])mTeil(grp,rundBox(56,13,36,6,20,4),x<0?mW:mB,x,49,-70);
  }},
  "besta-120-nuss":{b:120,t:42,h:48,bau(grp){
   const CM=90,mK=mMat(MTX.schwarzbraun,"#2b2523",1),mI=mMat(MTX.schwarzbraun,"#2b2523",.75),mN=mMat(MTX.nussbaum,"#825a3b",1.04),mS=mFarbe("#151416");
@@ -2817,6 +2839,7 @@ function moebelListe(){
 // ---- Warenkorb: Preisliste zum Auswählen, Summe, Bestellübersicht je Shop (Stand der Preise: 20.12.2026) ----
 const WK_STAND="20. bis 24.12.2026";
 const WK_SHOPS={
+ amazonaog:{name:"Amazon, Bett (AOGLLATI)",versand:49.99,versandText:"Versand 49,99 €"},
  amazonx:{name:"Amazon (verschiedene Händler)",versandText:"Versand steht auf der jeweiligen Seite"},
  amazon:{name:"Amazon (Händler CENYIAN)",versandText:"Versand laut Seite gratis (Stand 24.12., Testadresse Berlin)"},
  sconto:{name:"Sconto",versand:59.99,versandText:"Spedition 59,99 € pro Bestellung, bis in die Wohnung. In Dresden-Nickern (Nickerner Weg 8) und Coswig gibt es Filialen, dort nach Abholung fragen."},
@@ -2837,7 +2860,7 @@ const WK_SHOPS={
 };
 const WK_LISTE=[
  {k:"Wohnzimmer"},
- {id:"w-bett-muskel",name:"Stauraumbett Muskel 140 × 200, grau/Walnussoptik",preis:390.3,shop:"amazon",liefer:"5.–7. Januar",link:"https://www.amazon.de/dp/B0HRYRJJXP",hinweis:"219 × 170 × 91 cm, Lattenrost dabei. Am 24.12. gab es zusätzlich einen 5-%-Coupon bis 31.12.",an:true},
+ {id:"w-bett-aogllati",name:"AOGLLATI Polsterbett 140 × 200, dunkelgrau",preis:229.99,shop:"amazonaog",liefer:"4.–5. Januar",link:"https://www.amazon.de/dp/B0HQ1LWFSY",hinweis:"217 × 157,5 × 88 cm, 4 Schubladen, Lattenrost, ohne Matratze.",an:true},
  {id:"w-sofa",name:"IKEA SALTMYRAN 2er-Sofa, blau",preis:229,shop:"ikea",liefer:"nicht geprüft",link:"https://www.ikea.com/de/de/p/saltmyran-2er-sofa-oereryd-blau-40618533/",hinweis:"147 × 79 cm, Füße 14 cm.",an:true},
  {id:"w-besta120",name:"IKEA BESTÅ TV-Bank 120, schwarzbraun/Nussbaum",preis:130,shop:"ikea",liefer:"nicht geprüft",link:"https://www.ikea.com/de/de/p/besta-tv-bank-mit-tueren-schwarzbraun-lappviken-stubbarp-braun-nussbaumnachbildung-s39612103/",hinweis:"120 × 42 × 48 cm mit Beinen. Für Fernseher bis 16 kg.",an:true},
  {id:"w-tisch-mossora",name:"Couchtisch Mossora rund mit Liftplatte",preis:119.99,shop:"amazonx",liefer:"siehe Produktseite",link:"https://www.amazon.de/dp/B0G46TN9KJ",hinweis:"68 cm rund, 48 bis 64 cm hoch.",an:true},
