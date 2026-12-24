@@ -359,8 +359,12 @@ S.moebel={};S.gruppen={};S.offen={};S.weg={};S.wegOffen={};S.bestaetigt={};
 for(const r of [
  {id:"bett-aogllati",name:"AOGLLATI Polsterbett 140 x 200, grau",breite:157.5,tiefe:217,hoehe:88,boden:0,x:108.5,z:78.75,drehung:270,farbe:"#4a4b50",modell:"bett-aogllati",preis:"229,99 €",link:"https://www.amazon.de/dp/B0HQ1LWFSY",
   notiz:"217 x 157,5 x 88 cm (Maßbild), Leinenoptik, Lattenrost, Matratze extra. 4 Schubladen 30 cm tief zur freien Seite, Ablagen an Kopf- und Türwand, LED, USB. Versand 49,99 €."},
- {id:"besta-120",name:"IKEA BESTÅ TV-Bank 120, Nussbaum",breite:120,tiefe:42,hoehe:48,boden:0,x:21,z:277,drehung:270,farbe:"#825a3b",gruppe:"g-tv",modell:"besta-120-nuss",preis:"130,00 €",link:"https://www.ikea.com/de/de/p/besta-tv-bank-mit-tueren-schwarzbraun-lappviken-stubbarp-braun-nussbaumnachbildung-s39612103/",
-  notiz:"120 x 42 x 48 cm auf Stubbarp-Beinen (10 cm, angenommen). Laut IKEA höchstens 16 kg Fernseher: Gewicht vor dem Kauf prüfen. An der Wand verankern."},
+ {id:"wand-lowboard",name:"Merax TV-Wohnwand: Lowboard",breite:180,tiefe:30,hoehe:45,boden:0,x:15,z:250,drehung:270,farbe:"#a5784a",gruppe:"g-tv",modell:"wohnwand-lowboard",preis:"136,90 €",link:"https://www.amazon.de/dp/B0HSCKX6CV",
+  notiz:"Set 180 x 30 x 170 cm, Eiche/Schwarz, LED. Platte bis 45 kg, Klappfach 10 kg. Preis für alle drei Teile. An der Wand befestigen."},
+ {id:"wand-paneel",name:"Merax Wohnwand: Lamellenpaneel",breite:44,tiefe:20,hoehe:125,boden:45,x:10,z:182,drehung:270,farbe:"#a5784a",gruppe:"g-tv",modell:"wohnwand-paneel",
+  notiz:"Teil der Wohnwand, muss an die Wand geschraubt werden. Hier am Bettende (gespiegelt zum Foto), die Seite sagt dazu nichts. Böden bis 5 kg."},
+ {id:"wand-bord",name:"Merax Wohnwand: oberes Wandbord",breite:180,tiefe:17,hoehe:3,boden:150,x:8.5,z:250,drehung:270,farbe:"#a5784a",gruppe:"g-tv",modell:"wohnwand-bord",
+  notiz:"Teil der Wohnwand, muss an die Wand geschraubt werden. Mit LED, bis 5 kg. Höhe aus dem Maßbild abgeleitet."},
  {id:"sofa-cord",name:"MeMoreCool Cord-Schlafsofa, schwarz",breite:150,tiefe:90,hoehe:46,boden:0,x:315,z:277,drehung:90,farbe:"#17181a",modell:"sofa-cord",preis:"157,85 €",link:"https://www.amazon.de/dp/B0FWR96QDJ",
   notiz:"Zu 150 x 90 x 46 cm, aufgeklappt 150 x 180 (ganz flach 203 lang, 15 hoch). Antippen klappt um: dann Tisch und Hocker wegschieben. Hersteller: an einer Wand benutzen. 3,9 Sterne."},
  {id:"couchtisch-mossora",name:"Couchtisch Mossora rund mit Liftplatte",breite:68,tiefe:68,hoehe:48,boden:0,x:199,z:277,drehung:270,farbe:"#825a3b",modell:"couchtisch-mossora",preis:"119,99 €",link:"https://www.amazon.de/dp/B0G46TN9KJ",
@@ -375,7 +379,7 @@ for(const r of [
   notiz:"38 cm, sechseckig, 33 cm hoch, mit Aufbewahrung. Steht am Fensterende vor dem Sofa, auch als Fußablage."},
  {id:"teppich-vaexelfel",name:"IKEA VÄXELFEL Teppich blau 160 x 230",breite:230,tiefe:160,hoehe:1.5,boden:0,x:170,z:265,drehung:0,farbe:"#5f8f99",modell:"teppich-vaexelfel",preis:"59,99 €",link:"https://www.ikea.com/de/de/p/vaexelfel-teppich-kurzflor-blau-20638706/",
   notiz:"160 x 230 cm, Kurzflor mit Wellenmuster. Auf dem Foto eher petrolblau."},
- {id:"fernseher",name:"Fernseher (124 x 72 cm)",breite:124,tiefe:24,hoehe:75.5,boden:48,x:21,z:277,drehung:270,farbe:"#131416",gruppe:"g-tv",modell:"tv-124",
+ {id:"fernseher",name:"Fernseher (124 x 72 cm)",breite:124,tiefe:24,hoehe:75.5,boden:45,x:16,z:277,drehung:270,farbe:"#131416",gruppe:"g-tv",modell:"tv-124",
   notiz:"Maße wie angegeben: 124 breit, 72 hoch, 5 dick, Füße 3,5 hoch und 24 tief. Form der Füße angenommen."},
  {id:"schreibtisch",name:"Schreibtisch (160 x 80)",breite:160,tiefe:80,hoehe:75,boden:0,x:544,z:150,drehung:90,farbe:"#1f2024",gruppe:"g-pc",modell:"schreibtisch-160",
   notiz:"Schwarze Platte 160 x 80 cm, Höhe und Gestell angenommen. An der rechten Wand, Fenster seitlich. An der Türwandseite 70 cm Platz, um an den PC zu kommen."},
@@ -1106,7 +1110,7 @@ function berechne(){
  for(const id of ids){
   const o=obbs[id],st={wand:false,moebel:false,tueren:[]};
   for(const k of kollStuecke){if(k.nur==="lauf")continue;if(hoeheUeberlappt(o,k)&&obbTreffer(o,k,0.4)){st.wand=true;break;}}
-  for(const j of ids){if(j===id)continue;const q=obbs[j];if(o.y1<=2||q.y1<=2)continue;if(hoeheUeberlappt(o,q)&&obbTreffer(o,q,0.4)){st.moebel=true;break;}}
+  for(const j of ids){if(j===id)continue;const q=obbs[j];if(o.y1<=2||q.y1<=2)continue;if(id.startsWith("wand-")&&j.startsWith("wand-"))continue;if(hoeheUeberlappt(o,q)&&obbTreffer(o,q,0.4)){st.moebel=true;break;}}
   for(const tb of tuerBereiche)if(tuerKonflikt(o,tb))st.tueren.push(tb.name);
   stat[id]=st;
  }
@@ -1449,6 +1453,28 @@ const MODELLE={
   for(const x of [-66,66]){mTeil(grp,rundBox(18,17,66,7,20,4),m,x,32.5-d,8);for(let z=-20;z<=36;z+=7)mTeil(grp,new THREE.BoxGeometry(18.3,11,.7),mR,x,32.5-d,z);}
   for(const x of [-29,29]){const k=new THREE.Group();k.position.set(x,34-d,-19);k.rotation.x=-.18;grp.add(k);mTeil(k,rundBox(54,23,14,6,20,4),m2,0,0,0);
    for(let dx=-21;dx<=21;dx+=6)mTeil(k,new THREE.BoxGeometry(.8,17,.5),mR,dx,0,7.1);}
+ }},
+ // Merax TV-Wohnwand 180 x 30 x 170 (B0HSCKX6CV), nach Maßbild: Lowboard 45 hoch (offenes Fach links 42, zwei Klappen je 68 x 27),
+ // Lamellenpaneel 40 breit mit zwei schwarzen Böden (Abstand 35), Wandbord 180 mit LED. Drei Teile, damit der Fernseher frei steht.
+ "wohnwand-lowboard":{b:180,t:30,h:45,bau(grp){
+  const e=f=>mMat(MTX.artisan,"#a5784a",f),mE=e(.82),mE2=e(.6),mS=mFarbe("#1b1b1d"),B=(x,y,z,a,b,c,m)=>mTeil(grp,new THREE.BoxGeometry(a,b,c),m,x,y,z);
+  mSchatten(grp,180,30);
+  B(0,43.5,0,180,3,30,mE);B(21,1.5,0,138,3,30,mE);B(-69,1.5,0,42,3,30,mE);
+  for(const x of [-88.8,88.8])B(x,22.5,0,2.4,45,30,mE);
+  B(0,35,-14.6,176,15,.8,mE2);B(21,15,-14.6,136,28,.8,mE2);
+  B(21,28.2,-.5,137,2,29,mE);B(-48,15,-.5,2,27,29,mE);
+  for(const x of [-32,27])B(x,35.6,-.5,2,13,29,mE);
+  if(!moebelOffen)for(const x of [-13,55]){B(x,15,14.2,67.6,27,1.6,mS);}
+ }},
+ "wohnwand-paneel":{b:44,t:20,h:125,bau(grp){
+  const mE=mMat(MTX.artisan,"#a5784a",.85),mS=mFarbe("#1b1b1d");
+  mTeil(grp,new THREE.BoxGeometry(40,125,2),mE,0,62.5,-9);
+  for(const x of [-13.4,-6.7,0,6.7,13.4])mTeil(grp,new THREE.BoxGeometry(.8,125,.4),mS,x,62.5,-7.9);
+  for(const y of [35,71])mTeil(grp,new THREE.BoxGeometry(44,2.5,18),mS,0,y,1);
+ }},
+ "wohnwand-bord":{b:180,t:17,h:3,bau(grp){
+  mTeil(grp,new THREE.BoxGeometry(180,3,17),mFarbe("#1b1b1d"),0,1.5,0);
+  mTeil(grp,new THREE.BoxGeometry(176,.6,1.2),new THREE.MeshBasicMaterial({color:0xffb45a}),0,-.3,-6.5);
  }},
  "besta-120-nuss":{b:120,t:42,h:48,bau(grp){
   const CM=90,mK=mMat(MTX.schwarzbraun,"#2b2523",1),mI=mMat(MTX.schwarzbraun,"#2b2523",.75),mN=mMat(MTX.nussbaum,"#825a3b",1.04),mS=mFarbe("#151416");
@@ -2142,7 +2168,7 @@ const MODELLE={
 // Geöffnete Möbel: Türen (a:"tuer", sch = Scharnierseite l/r), Schubladen (a:"schub", L = Auszug) und Klappen (a:"klappe")
 // in Modellmaßen: x quer, y ab Unterkante, vorne ist +z. Scharnierseiten und Auszüge sind Annahmen, solange nichts anderes bekannt ist.
 const OFFEN={
- "besta-120":[{a:"tuer",x0:-60,b:60,y0:10.2,y1:47.8,sch:"l",f:"#825a3b"},{a:"tuer",x0:0,b:60,y0:10.2,y1:47.8,sch:"r",f:"#825a3b"}],
+ "wand-lowboard":[{a:"klappe",x0:-47,b:68,y0:1.5,y1:28.5,f:"#1b1b1d"},{a:"klappe",x0:21,b:68,y0:1.5,y1:28.5,f:"#1b1b1d"}],
  "flur-brimnes":[{a:"tuer",x0:-58.5,b:39,y0:6,y1:188,sch:"l",f:"#1c1c1e"},{a:"tuer",x0:-19.5,b:39,y0:6,y1:188,sch:"l",f:"#1c1c1e"},{a:"tuer",x0:19.5,b:39,y0:6,y1:188,sch:"r",f:"#1c1c1e"}],
  "lowboard-avignon":[{a:"tuer",x0:-92.3,b:37.8,y0:12.4,y1:49.8,sch:"l",f:"#c6a06c",i:"#8f7650",bf:"#d2ae78"},{a:"tuer",x0:-54.1,b:37.8,y0:12.4,y1:49.8,sch:"r",f:"#c6a06c",i:"#8f7650",bf:"#d2ae78"},{a:"tuer",x0:55.1,b:36.4,y0:12.4,y1:49.8,sch:"r",f:"#c6a06c",i:"#8f7650",bf:"#d2ae78"}],
  "vitrine-avignon":[{a:"tuer",x0:-30.7,b:41.4,y0:12.3,y1:126.6,sch:"l",f:"#c6a06c",i:"#8f7650",bf:"#d2ae78"}],
@@ -2866,7 +2892,7 @@ const WK_LISTE=[
  {k:"Wohnzimmer"},
  {id:"w-bett-aogllati",name:"AOGLLATI Polsterbett 140 × 200, dunkelgrau",preis:229.99,shop:"amazonaog",liefer:"4.–5. Januar",link:"https://www.amazon.de/dp/B0HQ1LWFSY",hinweis:"217 × 157,5 × 88 cm, 4 Schubladen, Lattenrost, ohne Matratze.",an:true},
  {id:"w-sofa-cord",name:"MeMoreCool Cord-Schlafsofa 150 × 90, schwarz",preis:157.85,shop:"amazonx",liefer:"siehe Produktseite",link:"https://www.amazon.de/dp/B0FWR96QDJ",hinweis:"150 × 90 × 46 cm, ohne Gestell, mit 2 Kissen.",an:true},
- {id:"w-besta120",name:"IKEA BESTÅ TV-Bank 120, schwarzbraun/Nussbaum",preis:130,shop:"ikea",liefer:"nicht geprüft",link:"https://www.ikea.com/de/de/p/besta-tv-bank-mit-tueren-schwarzbraun-lappviken-stubbarp-braun-nussbaumnachbildung-s39612103/",hinweis:"120 × 42 × 48 cm mit Beinen. Für Fernseher bis 16 kg.",an:true},
+ {id:"w-wohnwand",name:"Merax TV-Wohnwand 180 × 170, Eiche/Schwarz, LED",preis:136.9,shop:"amazonx",liefer:"siehe Produktseite",link:"https://www.amazon.de/dp/B0HSCKX6CV",hinweis:"Lowboard, Paneel und Wandbord. Wandteile schrauben.",an:true},
  {id:"w-tisch-mossora",name:"Couchtisch Mossora rund mit Liftplatte",preis:119.99,shop:"amazonx",liefer:"siehe Produktseite",link:"https://www.amazon.de/dp/B0G46TN9KJ",hinweis:"68 cm rund, 48 bis 64 cm hoch.",an:true},
  {id:"w-lack",name:"3 × IKEA LACK Wandregal Nussbaum 110",preis:38.97,shop:"ikea",liefer:"nicht geprüft",link:"https://www.ikea.com/de/de/p/lack-wandregal-braun-nussbaumnachbildung-70653327/",hinweis:"Je 110 × 26 × 5 cm, 12,99 € das Stück.",an:true},
  {id:"w-hocker",name:"IKEA KJUGE Hocker, dunkelgrau",preis:9.99,shop:"ikea",liefer:"nicht geprüft",link:"https://www.ikea.com/de/de/p/kjuge-hocker-mit-aufbewahrung-knisa-dunkelgrau-90531900/",hinweis:"38 cm, 33 cm hoch, mit Aufbewahrung.",an:true},
