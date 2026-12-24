@@ -357,28 +357,28 @@ let laufPos=null,lokalOk=true;
 })();
 S.moebel={};S.gruppen={};S.offen={};S.weg={};S.wegOffen={};S.bestaetigt={};
 for(const r of [
- {id:"sofa-ablage",name:"Schlafsofa Cord schwarz mit Ablage",breite:202,tiefe:84,hoehe:81,boden:0,x:322,z:236,drehung:270,farbe:"#26272c",gruppe:"g-sofa",modell:"sofa-ablage",preis:"476,00 €",link:"https://www.amazon.de/dp/B0HRDZCJ51",
-  notiz:"Amazon, 202 x 84 cm (am Liegeteil 142 tief), 81 cm hoch, schwarzer Cord. Ablage in Holzoptik in der Rückenlehne, ausziehbar, Stauraum unter dem Liegeteil, USB und klappbare Getränkehalter. Das Kabel geht am Sofaende direkt zur Steckdose an der Fensterwand (etwa 24 cm) und kreuzt keinen Laufweg. Noch keine Bewertungen (24.12.2026)."},
- {id:"sofa-ablage-liege",name:"Liegeteil vom Schlafsofa",breite:64,tiefe:58,hoehe:43,boden:0,x:393,z:179,drehung:270,farbe:"#26272c",gruppe:"g-sofa",modell:"sofa-ablage-liege",
+ {id:"sofa-ablage",name:"Schlafsofa Cord schwarz mit Ablage",breite:202,tiefe:84,hoehe:81,boden:0,x:290,z:251,drehung:270,farbe:"#26272c",gruppe:"g-sofa",modell:"sofa-ablage",preis:"476,00 €",link:"https://www.amazon.de/dp/B0HRDZCJ51",
+  notiz:"Amazon, 202 x 84 cm (am Liegeteil 142 tief), 81 cm hoch, schwarzer Cord, Ablage in der Rückenlehne, Stauraum, USB. Steckdosen an der Fensterwand liegen am Sofaende. Noch keine Bewertungen."},
+ {id:"sofa-ablage-liege",name:"Liegeteil vom Schlafsofa",breite:64,tiefe:58,hoehe:43,boden:0,x:361,z:194,drehung:270,farbe:"#26272c",gruppe:"g-sofa",modell:"sofa-ablage-liege",
   notiz:"Gehört zum Schlafsofa. Klappt hoch, darunter ist Stauraum."},
  {id:"bett-muskel",name:"Stauraumbett Muskel 140 x 200",breite:170,tiefe:219,hoehe:91,boden:0,x:87,z:111.5,drehung:0,farbe:"#4b4a4f",modell:"bett-muskel-140-gedreht",preis:"390,30 €",link:"https://www.amazon.de/dp/B0HRYRJJXP",
   notiz:"Amazon, Marke Muskel, 219 x 170 x 91 cm, grauer Stoff mit Walnussoptik, Lattenrost dabei, ohne Matratze. Liegefläche klappt am Fußende hoch, Kopfteil mit LED und USB, links oder rechts montierbar. Steht mit dem Kopf an der Türwand, hinter der offenen Zimmertür. Würfelfächer und Fußende sind frei (Stand 24.12.2026)."},
- {id:"besta-tvbank",name:"IKEA BESTÅ TV-Bank, Nussbaum",breite:180,tiefe:42,hoehe:38,boden:0,x:558,z:266,drehung:90,farbe:"#825a3b",gruppe:"g-tv",modell:"besta-180-nuss",preis:"145,00 €",link:"https://www.ikea.com/de/de/p/besta-tv-bank-mit-tueren-schwarzbraun-lappviken-braun-nussbaumnachbildung-s09612171/",
-  notiz:"180 x 42 x 38 cm, Korpus schwarzbraun, drei Nussbaumtüren, ohne Beine. 5 cm von der Wand, wegen der Steckdosen dahinter. Laut IKEA an der Wand verankern."},
- {id:"billy-1",name:"BILLY/OXBERG Glastür, Nussbaum (1)",breite:40,tiefe:30,hoehe:202,boden:0,x:567,z:106,drehung:90,farbe:"#8b6241",gruppe:"g-billy",modell:"billy-oxberg-nuss",preis:"84,99 €",link:"https://www.ikea.com/de/de/p/billy-oxberg-buecherregal-mit-glastuer-braun-nussbaumnachbildung-klarglas-s09581829/",
-  notiz:"40 x 30 x 202 cm, für die Figuren, weit weg vom Fenster. Wandverankerung nötig. Zum Öffnen der Tür den Schreibtischstuhl wegschieben."},
- {id:"billy-2",name:"BILLY/OXBERG Glastür, Nussbaum (2)",breite:40,tiefe:30,hoehe:202,boden:0,x:567,z:146,drehung:90,farbe:"#8b6241",gruppe:"g-billy",modell:"billy-oxberg-nuss",preis:"84,99 €",link:"https://www.ikea.com/de/de/p/billy-oxberg-buecherregal-mit-glastuer-braun-nussbaumnachbildung-klarglas-s09581829/",
+ {id:"besta-tvbank",name:"IKEA BESTÅ TV-Bank 120, Nussbaum",breite:120,tiefe:42,hoehe:48,boden:0,x:558,z:286,drehung:90,farbe:"#825a3b",gruppe:"g-tv",modell:"besta-120-nuss",preis:"130,00 €",link:"https://www.ikea.com/de/de/p/besta-tv-bank-mit-tueren-schwarzbraun-lappviken-stubbarp-braun-nussbaumnachbildung-s39612103/",
+  notiz:"120 x 42 x 48 cm auf Stubbarp-Beinen (10 cm, angenommen), 5 cm vor der Wand. Laut IKEA höchstens 16 kg Fernseher, Gewicht prüfen. An der Wand verankern."},
+ {id:"billy-1",name:"BILLY/OXBERG Glastür, Nussbaum (1)",breite:40,tiefe:30,hoehe:202,boden:0,x:17,z:260,drehung:270,farbe:"#8b6241",gruppe:"g-billy",modell:"billy-oxberg-nuss",preis:"84,99 €",link:"https://www.ikea.com/de/de/p/billy-oxberg-buecherregal-mit-glastuer-braun-nussbaumnachbildung-klarglas-s09581829/",
+  notiz:"40 x 30 x 202 cm, an der Bettwand. Mittags direkte Sonne möglich: Rollo schließen oder UV-Folie auf das Glas. Wandverankerung nötig."},
+ {id:"billy-2",name:"BILLY/OXBERG Glastür, Nussbaum (2)",breite:40,tiefe:30,hoehe:202,boden:0,x:17,z:300,drehung:270,farbe:"#8b6241",gruppe:"g-billy",modell:"billy-oxberg-nuss",preis:"84,99 €",link:"https://www.ikea.com/de/de/p/billy-oxberg-buecherregal-mit-glastuer-braun-nussbaumnachbildung-klarglas-s09581829/",
   notiz:"40 x 30 x 202 cm, steht direkt neben der ersten Vitrine. Wandverankerung nötig."},
- {id:"fernseher",name:"Fernseher (124 x 72 cm)",breite:124,tiefe:24,hoehe:75.5,boden:38,x:558,z:266,drehung:90,farbe:"#131416",gruppe:"g-tv",modell:"tv-124",
+ {id:"fernseher",name:"Fernseher (124 x 72 cm)",breite:124,tiefe:24,hoehe:75.5,boden:48,x:558,z:286,drehung:90,farbe:"#131416",gruppe:"g-tv",modell:"tv-124",
   notiz:"Maße wie angegeben: 124 breit, 72 hoch, 5 dick, Füße 3,5 hoch und 24 tief. Form der Füße angenommen."},
- {id:"schreibtisch",name:"Schreibtisch (160 x 80)",breite:160,tiefe:80,hoehe:75,boden:0,x:502,z:44,drehung:0,farbe:"#1f2024",gruppe:"g-pc",modell:"schreibtisch-160",
-  notiz:"Nach Foto: schwarze Platte 160 x 80 cm. Höhe und Gestell angenommen. Steht in der Ecke neben der Zimmertür, Steckdose direkt daneben. Die Heizung bleibt frei."},
- {id:"monitor-links",name:"Monitor links (32 Zoll angenommen)",breite:71.4,tiefe:20,hoehe:56,boden:75,x:458,z:20,drehung:0,farbe:"#151618",gruppe:"g-pc",modell:"monitor-32",
+ {id:"schreibtisch",name:"Schreibtisch (160 x 80)",breite:160,tiefe:80,hoehe:75,boden:0,x:542,z:84,drehung:90,farbe:"#1f2024",gruppe:"g-pc",modell:"schreibtisch-160",
+  notiz:"Schwarze Platte 160 x 80 cm, Höhe und Gestell angenommen. Quer in der Ecke neben der Zimmertür: Fenster seitlich. Daneben Platz, um hinter den PC zu kommen."},
+ {id:"monitor-links",name:"Monitor links (32 Zoll angenommen)",breite:71.4,tiefe:20,hoehe:56,boden:75,x:566,z:40,drehung:90,farbe:"#151618",gruppe:"g-pc",modell:"monitor-32",
   notiz:"Nach Foto, Größe angenommen."},
- {id:"monitor-rechts",name:"Monitor rechts, gebogen (27 Zoll angenommen)",breite:61,tiefe:22,hoehe:53,boden:75,x:527,z:20,drehung:0,farbe:"#151618",gruppe:"g-pc",modell:"monitor-27-gebogen",
-  notiz:"Nach Foto, Größe angenommen."},
- {id:"pc",name:"PC",breite:22,tiefe:46,hoehe:48,boden:75,x:571,z:29,drehung:0,farbe:"#141518",gruppe:"g-pc",modell:"pc-tower",
-  notiz:"Nach Foto, steht auf dem Schreibtisch. Größe angenommen."},
+ {id:"monitor-rechts",name:"Monitor rechts, gebogen (27 Zoll angenommen)",breite:61,tiefe:22,hoehe:53,boden:75,x:561,z:109,drehung:108,farbe:"#151618",gruppe:"g-pc",modell:"monitor-27-gebogen",
+  notiz:"Nach Foto, Größe angenommen. Etwas zum Sitzplatz eingedreht."},
+ {id:"pc",name:"PC",breite:22,tiefe:46,hoehe:48,boden:75,x:558,z:153,drehung:90,farbe:"#141518",gruppe:"g-pc",modell:"pc-tower",
+  notiz:"Nach Foto, Größe angenommen. Am Tischende Richtung Fenster, von dort kommt man an die Kabel."},
  {id:"flur-schrank",name:"Schwebetürenschrank Dalia 150, schwarz",breite:150,tiefe:55,hoehe:198.5,boden:0,x:378.5,z:-95,drehung:90,farbe:"#18191c",modell:"schrank-lamellen-150",preis:"369,51 €",link:"https://www.sconto.de/artikel/40133296",
   notiz:"Sconto Schwebetürenschrank Dalia, 150 x 198,5 x 55 cm, Schwarz, eine Tür mit Lamellen in Asteiche, eine mit Spiegel, 4 Böden und eine Kleiderstange, Sockel 10 cm. Online zum SparClub-Preis. Steht am Pfeiler, bis zur Wand zum Wohnzimmer bleiben etwa 10 cm. Lage des Lichtschalters nachmessen (Stand 24.12.2026)."},
  {id:"flur-garderobe",name:"Garderobe mit Sitzbank und Spiegel",breite:100,tiefe:38,hoehe:185,boden:0,x:247.5,z:-173,drehung:270,farbe:"#c6a06c",modell:"garderobe-bank-100",preis:"180,97 €",link:"https://www.amazon.de/dp/B0FXV5VKCV",
@@ -409,23 +409,23 @@ for(const r of [
   notiz:"Verdunkelungsrollo mit Kassette und Seitenschienen auf dem Türflügel, geht beim Öffnen mit. Größe nach Messung."},
  {id:"pl-fest",name:"Rollo anthrazit festes Glas (Idee)",breite:50,hoehe:215,boden:10,x:390.5,z:357.5,gruppe:"g-plissee",modell:"rollo-kassette",farbe:"#2b2d31",drehung:180,tiefe:5,link:"https://www.kaufland.de/product/433192218/",
   notiz:"Festes Glasteil: Kassette und Schienen werden auf den Rahmen geklebt. Größe nach Messung."},
- {id:"p-gross",name:"Pflanze am Fenster (Idee)",breite:45,tiefe:45,hoehe:110,boden:0,x:42,z:312,drehung:0,farbe:"#3f6b3a",modell:"pflanze-gross",gruppe:"g-deko",
-  notiz:"Platz für eigene Pflanzen, Fensterplatz mit viel Licht."},
+ {id:"p-gross",name:"Pflanze am Fenster (Idee)",breite:45,tiefe:45,hoehe:110,boden:0,x:210,z:320,drehung:0,farbe:"#3f6b3a",modell:"pflanze-gross",gruppe:"g-deko",
+  notiz:"Platz für eigene Pflanzen, am Fenster neben dem Sofaende."},
  {id:"p-klein-1",name:"Pflanze auf dem Fensterbrett (Idee)",breite:11,tiefe:11,hoehe:20,boden:90,x:85,z:349,drehung:0,farbe:"#3f6b3a",modell:"pflanze-klein",gruppe:"g-deko",
   notiz:"Platz für eigene Pflanzen, Fensterplatz mit viel Licht."},
  {id:"p-klein-2",name:"Pflanze auf dem Fensterbrett (Idee)",breite:11,tiefe:11,hoehe:20,boden:90,x:142,z:349,drehung:0,farbe:"#3f6b3a",modell:"pflanze-klein",gruppe:"g-deko",
   notiz:"Platz für eigene Pflanzen, Fensterplatz mit viel Licht."},
  {id:"p-klein-3",name:"Pflanze auf dem Fensterbrett (Idee)",breite:11,tiefe:11,hoehe:20,boden:90,x:205,z:349,drehung:0,farbe:"#3f6b3a",modell:"pflanze-klein",gruppe:"g-deko",
   notiz:"Platz für eigene Pflanzen, Fensterplatz mit viel Licht."},
- {id:"deko-laeufer",name:"Läufer blau neben dem Bett (Idee)",breite:65,tiefe:200,hoehe:1,boden:0,x:226,z:200,drehung:0,farbe:"#2f4b7c",modell:"teppich-blau",gruppe:"g-deko",
-  notiz:"Idee: Läufer etwa 65 x 200 cm im Gang zwischen KALLAX und Sofarücken (Gang etwa 69 cm breit). Liegt außerhalb vom Schwenkbereich der Zimmertür. Kein bestimmtes Produkt."},
- {id:"stuhl-gaming",name:"Gaming-Stuhl Secretlab TITAN Evo (Idee: Pokémon Gengar Edition)",breite:70,tiefe:70,hoehe:135,boden:0,x:502,z:121,drehung:180,farbe:"#2a1f38",modell:"gaming-stuhl",link:"https://animecorner.me/secretlab-reveals-pokemon-titan-evo-gaming-chairs-with-pikachu-gengar-and-eevee-editions/",
+ {id:"deko-laeufer",name:"Läufer blau neben dem Bett (Idee)",breite:65,tiefe:200,hoehe:1,boden:0,x:210.5,z:195,drehung:0,farbe:"#2f4b7c",modell:"teppich-blau",gruppe:"g-deko",
+  notiz:"Idee: Läufer 65 x 200 cm im Gang zwischen Bett und Sofarücken (Gang 76 cm breit). Liegt neben dem Sofa, nicht darunter. Kein bestimmtes Produkt."},
+ {id:"stuhl-gaming",name:"Gaming-Stuhl Secretlab TITAN Evo (Idee: Pokémon Gengar Edition)",breite:70,tiefe:70,hoehe:135,boden:0,x:465,z:60,drehung:270,farbe:"#2a1f38",modell:"gaming-stuhl",link:"https://animecorner.me/secretlab-reveals-pokemon-titan-evo-gaming-chairs-with-pikachu-gengar-and-eevee-editions/",
   notiz:"Idee für den Schreibtisch: Secretlab TITAN Evo. Zu Overlord, Slime oder SAO gibt es keine Edition, deshalb Pokémon; die Gengar Edition ist dunkel und passt zu den schwarzen Akzenten. Preis nicht in der Summe."},
- {id:"robby-station",name:"Robby-Station (Platz)",breite:40,tiefe:45,hoehe:45,boden:0,x:256,z:338.5,drehung:180,farbe:"#1d1e21",modell:"robby-station",
-  notiz:"Platz für die Saug-Wisch-Station an der Fensterwand, neben der Heizung. Kabel an der Wand entlang zur Steckdose (etwa 26 cm neben dem Balkontür-Rahmen, 20 cm hoch, rund 60 cm entfernt). Davor bleiben 50 cm frei zum Anfahren."},
- {id:"waeschestaender",name:"Wäscheständer Leifheit Pegasus 150 Solid Slim (zusammengeklappt)",breite:54.5,tiefe:7,hoehe:94.5,preis:"36,09 €",boden:0,x:7,z:300,drehung:90,farbe:"#cfd3d8",modell:"waeschestaender-zu",
-  notiz:"Flügel-Wäscheständer, zusammengeklappt an der linken Wand neben dem Fenster. Zum Trocknen rausholen und im Raum aufstellen, im Winter am besten vor die Heizung und oft stoßlüften. Zusammengeklappt 94,5 x 54,5 x 7 cm, aufgebaut 157 x 55 x 87 cm, 15 m Leine, standfest auch draußen. Schwarze Version (Black) gibt es z. B. bei Otto. Den Stecker vom Verteiler unten an der Steckdose nicht einquetschen."},
- {id:"couchtisch-mossora",name:"Couchtisch Mossora rund mit Liftplatte",breite:68,tiefe:68,hoehe:48,boden:0,x:402,z:264,drehung:270,farbe:"#825a3b",modell:"couchtisch-mossora",preis:"119,99 €",link:"https://www.amazon.de/dp/B0G46TN9KJ",
+ {id:"robby-station",name:"Robby-Station (Platz)",breite:40,tiefe:45,hoehe:45,boden:0,x:366,z:28.5,drehung:0,farbe:"#1d1e21",modell:"robby-station",
+  notiz:"Saug-Wisch-Station an der Türwand neben der Zimmertür, Steckdose direkt dahinter. Davor bleiben über 50 cm frei zum Anfahren."},
+ {id:"waeschestaender",name:"Wäscheständer Leifheit Pegasus 150 Solid Slim (zusammengeklappt)",breite:54.5,tiefe:7,hoehe:94.5,preis:"36,09 €",boden:0,x:201,z:5.5,drehung:0,farbe:"#cfd3d8",modell:"waeschestaender-zu",
+  notiz:"Flügel-Wäscheständer, zusammengeklappt an der Türwand hinter der offenen Zimmertür. Zum Trocknen im Raum aufstellen. 94,5 x 54,5 x 7 cm, aufgebaut 157 x 55 x 87 cm."},
+ {id:"couchtisch-mossora",name:"Couchtisch Mossora rund mit Liftplatte",breite:68,tiefe:68,hoehe:48,boden:0,x:400,z:276,drehung:270,farbe:"#825a3b",modell:"couchtisch-mossora",preis:"119,99 €",link:"https://www.amazon.de/dp/B0G46TN9KJ",
   notiz:"Amazon, 68 cm rund, 48 cm hoch, Platte hebt auf 64 cm. Trommelsockel bis zum Boden, Schiebetür mit schwarzem Griff, keine Rollen."},
  {id:"k-platte-hinten",name:"Arbeitsplatte hinten (neu, Holzoptik)",breite:218,tiefe:60,hoehe:3,boden:85,x:109,z:-131.4,drehung:0,farbe:"#c6a06c",modell:"k-platte-218",gruppe:"g-kueche",
   notiz:"Neue Arbeitsplatte in Holzoptik, auf Maß zugeschnitten, mit Ausschnitt fürs Becken."},
@@ -1355,17 +1355,18 @@ const MODELLE={
   if(O)for(const x of [-14,14])for(const z of [-6,8]){const b=mTeil(grp,new THREE.BoxGeometry(1.4,19,1.4),mS,x,54,z+3);b.rotation.x=.65;}
   mTeil(grp,new THREE.CylinderGeometry(34,34,2.4,56),mE,0,47.3+dy,dz);
  }},
- // IKEA BESTÅ TV-Bank, 180 x 42 x 38 cm, nach Produktfoto: Korpus schwarzbraun, drei Nussbaumtüren ohne Griffe (Drücken zum Öffnen),
- // steht direkt auf dem Boden, Kabelausschnitt hinten in der Deckplatte. Türen 2 cm vor dem Korpus. Vorne ist +z.
- "besta-180-nuss":{b:180,t:42,h:38,bau(grp){
-  const CM=90,mK=mMat(MTX.schwarzbraun,"#2b2523",1),mI=mMat(MTX.schwarzbraun,"#2b2523",.75),mN=mMat(MTX.nussbaum,"#825a3b",1.04);
-  mSchatten(grp,180,42);
-  for(const y of [1,37])mTeil(grp,rundBox(180,2,40,.2,CM,1),mK,0,y,-1);
-  for(const x of [-89,-30,30,89])mTeil(grp,rundBox(2,34,40,.2,CM,1),mK,x,19,-1);
-  mTeil(grp,new THREE.BoxGeometry(178,34,.6),mI,0,19,-20.4);
-  if(moebelOffen)for(const x of [-59.5,0,59.5])mTeil(grp,new THREE.BoxGeometry(56.5,1.4,37),mK,x,19,-2);
-  else for(const x of [-60,0,60])mTeil(grp,rundBox(59.6,37.6,2,.2,CM,1,true),mN,x,19,20);
-  mTeil(grp,new THREE.BoxGeometry(14,.2,4),mFarbe("#0b0a0a"),0,38,-16);
+ // IKEA BESTÅ TV-Bank mit Stubbarp-Beinen, 120 x 42 x 48 cm, nach Produktfoto: Korpus schwarzbraun (38 hoch), zwei Nussbaumtüren ohne
+ // Griffe, vier eckige schwarze Beine (10 cm, aus Gesamt- und Korpushöhe gerechnet, Stellung angenommen), Kabelausschnitt hinten. Vorne ist +z.
+ "besta-120-nuss":{b:120,t:42,h:48,bau(grp){
+  const CM=90,mK=mMat(MTX.schwarzbraun,"#2b2523",1),mI=mMat(MTX.schwarzbraun,"#2b2523",.75),mN=mMat(MTX.nussbaum,"#825a3b",1.04),mS=mFarbe("#151416");
+  mSchatten(grp,120,42);
+  for(const x of [-56,56])for(const z of [-16,14])mTeil(grp,new THREE.BoxGeometry(4,10,4),mS,x,5,z);
+  for(const y of [11,47])mTeil(grp,rundBox(120,2,40,.2,CM,1),mK,0,y,-1);
+  for(const x of [-59,0,59])mTeil(grp,rundBox(2,34,40,.2,CM,1),mK,x,29,-1);
+  mTeil(grp,new THREE.BoxGeometry(118,34,.6),mI,0,29,-20.4);
+  if(moebelOffen)for(const x of [-29.5,29.5])mTeil(grp,new THREE.BoxGeometry(56.5,1.4,37),mK,x,29,-2);
+  else for(const x of [-30,30])mTeil(grp,rundBox(59.6,37.6,2,.2,CM,1,true),mN,x,29,20);
+  mTeil(grp,new THREE.BoxGeometry(14,.2,4),mFarbe("#0b0a0a"),0,48,-16);
  }},
  // IKEA BILLY mit OXBERG-Glastür, 40 x 30 x 202 cm, nach Produktfoto: Nussbaum, Sockel 8 cm bis zum Boden, Glastür mit Rahmen und
  // Mittelsprosse, runder Holzknopf rechts, fünf Böden. Höhen der Böden aus dem Foto abgelesen (ungefähr).
@@ -2048,7 +2049,7 @@ const MODELLE={
 // Geöffnete Möbel: Türen (a:"tuer", sch = Scharnierseite l/r), Schubladen (a:"schub", L = Auszug) und Klappen (a:"klappe")
 // in Modellmaßen: x quer, y ab Unterkante, vorne ist +z. Scharnierseiten und Auszüge sind Annahmen, solange nichts anderes bekannt ist.
 const OFFEN={
- "besta-tvbank":[{a:"tuer",x0:-90,b:60,y0:.2,y1:37.8,sch:"l",f:"#825a3b"},{a:"tuer",x0:-30,b:60,y0:.2,y1:37.8,sch:"l",f:"#825a3b"},{a:"tuer",x0:30,b:60,y0:.2,y1:37.8,sch:"r",f:"#825a3b"}],
+ "besta-tvbank":[{a:"tuer",x0:-60,b:60,y0:10.2,y1:47.8,sch:"l",f:"#825a3b"},{a:"tuer",x0:0,b:60,y0:10.2,y1:47.8,sch:"r",f:"#825a3b"}],
  "billy-1":[{a:"tuer",x0:-20,b:40,y0:8,y1:202,sch:"l",f:"#8b6241",glas:true}],
  "billy-2":[{a:"tuer",x0:-20,b:40,y0:8,y1:202,sch:"l",f:"#8b6241",glas:true}],
  "lowboard-avignon":[{a:"tuer",x0:-92.3,b:37.8,y0:12.4,y1:49.8,sch:"l",f:"#c6a06c",i:"#8f7650",bf:"#d2ae78"},{a:"tuer",x0:-54.1,b:37.8,y0:12.4,y1:49.8,sch:"r",f:"#c6a06c",i:"#8f7650",bf:"#d2ae78"},{a:"tuer",x0:55.1,b:36.4,y0:12.4,y1:49.8,sch:"r",f:"#c6a06c",i:"#8f7650",bf:"#d2ae78"}],
@@ -2773,7 +2774,7 @@ const WK_LISTE=[
  {k:"Wichtige Möbel (günstige Auswahl)"},
  {id:"n-bett-muskel",name:"Stauraumbett Muskel 140 × 200, grau/Walnussoptik",preis:390.3,shop:"amazon",liefer:"5.–7. Januar",link:"https://www.amazon.de/dp/B0HRYRJJXP",hinweis:"219 × 170 × 91 cm, Lattenrost dabei. Am 24.12. gab es zusätzlich einen 5-%-Coupon bis 31.12.",an:true},
  {id:"n-sofa-ablage",name:"Schlafsofa Cord schwarz mit Ablage",preis:476,shop:"amazonx",liefer:"siehe Produktseite",link:"https://www.amazon.de/dp/B0HRDZCJ51",hinweis:"202 × 142 × 81 cm, Stauraum, USB. Noch keine Bewertungen.",an:true},
- {id:"n-besta",name:"IKEA BESTÅ TV-Bank, schwarzbraun/Nussbaum",preis:145,shop:"ikea",liefer:"nicht geprüft",link:"https://www.ikea.com/de/de/p/besta-tv-bank-mit-tueren-schwarzbraun-lappviken-braun-nussbaumnachbildung-s09612171/",hinweis:"180 × 42 × 38 cm.",an:true},
+ {id:"n-besta120",name:"IKEA BESTÅ TV-Bank 120, schwarzbraun/Nussbaum",preis:130,shop:"ikea",liefer:"nicht geprüft",link:"https://www.ikea.com/de/de/p/besta-tv-bank-mit-tueren-schwarzbraun-lappviken-stubbarp-braun-nussbaumnachbildung-s39612103/",hinweis:"120 × 42 × 48 cm mit Beinen. Für Fernseher bis 16 kg.",an:true},
  {id:"n-billy",name:"2 × IKEA BILLY/OXBERG mit Glastür, Nussbaum",preis:169.98,shop:"ikea",liefer:"nicht geprüft",link:"https://www.ikea.com/de/de/p/billy-oxberg-buecherregal-mit-glastuer-braun-nussbaumnachbildung-klarglas-s09581829/",hinweis:"Je 40 × 30 × 202 cm, 84,99 € das Stück.",an:true},
  {id:"n-garderobe-bank",name:"Garderobe mit Sitzbank und Spiegel",preis:180.97,shop:"amazonx",liefer:"siehe Produktseite",link:"https://www.amazon.de/dp/B0FXV5VKCV",hinweis:"100 × 38 × 185 cm. Am 24.12. war nur noch 1 Stück da.",an:true},
  {id:"n-schrank",name:"Flurschrank Dalia 150, schwarz mit Lamellen und Spiegel",preis:369.51,shop:"sconto",liefer:"ca. 4–7 Tage",link:"https://www.sconto.de/artikel/40133296",hinweis:"150 × 198,5 × 55 cm. Online zum SparClub-Preis.",an:true},
