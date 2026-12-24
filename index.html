@@ -342,7 +342,7 @@ const S={moebel:{},gruppen:{},offen:{},weg:{},wegOffen:{},bestaetigt:{},einst:{n
 let moebelOffen=false;
 // Einzeln geöffnete Möbel (Antippen öffnet und schließt). moebelOffen gilt nur während des Baus eines Modells.
 const offenIds=new Set();
-const OFFEN_MODELLE=["bett-callao-140","couchtisch-trendwerk","couchtisch-woltu","schrank-lamellen-150","schrank-nata-150"];
+const OFFEN_MODELLE=["bett-joel-140","bett-callao-140","couchtisch-trendwerk","couchtisch-woltu","schrank-lamellen-150","schrank-nata-150"];
 const kannAuf=d=>!!d&&!d.abgelegt&&(Object.prototype.hasOwnProperty.call(OFFEN,d.id)||OFFEN_MODELLE.includes(d.modell));
 let laufPos=null,lokalOk=true;
 (function laden(){
@@ -357,13 +357,13 @@ let laufPos=null,lokalOk=true;
 })();
 S.moebel={};S.gruppen={};S.offen={};S.weg={};S.wegOffen={};S.bestaetigt={};
 for(const r of [
- {id:"sofa-sofnet-wood",name:"Sofa Sofnet Wood (schwarz)",breite:215,tiefe:89,hoehe:89,boden:0,x:374.5,z:180.5,drehung:270,farbe:"#2b2c30",modell:"sofnet-wood",preis:"439 €",
-  notiz:"Sofnet Schlafsofa Wood, Twist 23 schwarz. Liegefläche 195 x 112 cm, Holzfüße 13 cm (Angaben OTTO, Stand 18.12.2026)."},
- {id:"bett-callao",name:"Bett CALLAO 140 x 200",breite:147.3,tiefe:207,hoehe:100,boden:0,x:106.5,z:76.7,drehung:270,farbe:"#c6a06c",modell:"bett-callao-140",preis:"517,23 €",link:"https://www.lomado.de/Bettgestell-140x200-cm-Eiche-Kopfteil-gepolstert-schwarz-CALLAO-161",
-  notiz:"Lomado Bettgestell CALLAO-161, Eiche Artisan mit Schwarz, Bettkasten zum Aufklappen, Lattenrost mit Klappmechanismus ist dabei. Matratze höchstens 25 cm hoch und 23 kg schwer, Bett bis 220 kg belastbar. Matratze und Bettzeug nur zur Ansicht (Stand 23.12.2026)."},
- {id:"lowboard-callao",name:"TV-Lowboard CALLAO 124",breite:124,tiefe:40.6,hoehe:43.4,boden:0,x:560.7,z:180.5,drehung:90,farbe:"#c6a06c",gruppe:"g-tv",modell:"lowboard-callao-124",preis:"202,34 €",link:"https://www.lomado.de/TV-Lowboard-124-cm-breit-Eiche-mit-schwarz-CALLAO-161",
-  notiz:"Lomado TV Lowboard 124 cm CALLAO-161, Eiche Artisan mit Schwarz (Stand 18.12.2026)."},
- {id:"fernseher",name:"Fernseher (124 x 72 cm)",breite:124,tiefe:24,hoehe:75.5,boden:43.4,x:560.7,z:180.5,drehung:90,farbe:"#131416",gruppe:"g-tv",modell:"tv-124",
+ {id:"sofa-nova",name:"Schlafsofa Nova, schwarz",breite:178,tiefe:100,hoehe:85,boden:0,x:370,z:180.5,drehung:270,farbe:"#22242a",modell:"sofa-nova",preis:"179,00 €",link:"https://www.sconto.de/artikel/60405185",
+  notiz:"Sconto Schlafsofa Nova, schwarzes Kunstleder, 178 x 100 x 85 cm, Liegefläche 111 x 180 cm, 20 cm Bodenfreiheit, bis 200 kg. Kein Bettkasten. Rückseite ist bezogen, kann frei im Raum stehen (Stand 24.12.2026)."},
+ {id:"bett-joel",name:"Bett Joel-Extra 140 x 200",breite:145,tiefe:209,hoehe:90,boden:0,x:106.5,z:75.5,drehung:270,farbe:"#3e4046",modell:"bett-joel-140",preis:"289,00 €",link:"https://www.sconto.de/artikel/40111276",
+  notiz:"Sconto Bettgestell Joel-Extra, Dunkelgrau mit Eiche Artisan, zwei Schubkästen auf einer Längsseite. Lattenrost und Matratze sind nicht dabei. Laut Shop bis etwa 110 kg belastbar. Der Schubkasten am Kopfende geht wegen des Schreibtischs nur etwa 26 cm auf. Vor dem Kauf klären, ob die Kästen auf der Seite zum Raum montiert werden können (Stand 24.12.2026)."},
+ {id:"lowboard-avignon",name:"Wohnwand Avignon: Lowboard",breite:187.6,tiefe:40.1,hoehe:51.8,boden:0,x:560.9,z:209.2,drehung:90,farbe:"#c6a06c",gruppe:"g-tv",modell:"avignon-lowboard",preis:"219,62 € (ganzes Set)",link:"https://www.sconto.de/artikel/40201942",
+  notiz:"Sconto Wohnwand Avignon: Lowboard, Vitrine, Regalpaneel und Wandboard zusammen 219,62 € (SparClub-Preis). Eiche mit Schwarz. Füße nach Foto etwa 10 cm hoch, für viele Saugroboter zu knapp (Stand 24.12.2026)."},
+ {id:"fernseher",name:"Fernseher (124 x 72 cm)",breite:124,tiefe:24,hoehe:75.5,boden:51.8,x:560.7,z:180.5,drehung:90,farbe:"#131416",gruppe:"g-tv",modell:"tv-124",
   notiz:"Maße wie angegeben: 124 breit, 72 hoch, 5 dick, Füße 3,5 hoch und 24 tief. Form der Füße angenommen."},
  {id:"schreibtisch",name:"Schreibtisch (160 x 80)",breite:160,tiefe:80,hoehe:75,boden:0,x:43,z:258,drehung:270,farbe:"#1f2024",gruppe:"g-pc",modell:"schreibtisch-160",
   notiz:"Nach Foto: schwarze Platte 160 x 80 cm. Höhe und Gestell angenommen."},
@@ -373,18 +373,18 @@ for(const r of [
   notiz:"Nach Foto, Größe angenommen."},
  {id:"pc",name:"PC",breite:22,tiefe:46,hoehe:48,boden:75,x:28,z:189,drehung:270,farbe:"#141518",gruppe:"g-pc",modell:"pc-tower",
   notiz:"Nach Foto, steht auf dem Schreibtisch. Größe angenommen."},
- {id:"vitrine-callao",name:"Vitrine CALLAO",breite:86.4,tiefe:40.6,hoehe:191,boden:0,x:560.7,z:75.2,drehung:90,farbe:"#c6a06c",modell:"vitrine-callao",preis:"353,08 €",link:"https://www.lomado.de/Vitrine-Eiche-mit-schwarz-CALLAO-161",
-  notiz:"Lomado Vitrine CALLAO-161, 86,4 x 191 x 40,6 cm, direkt links am Lowboard (Stand 19.12.2026)."},
- {id:"wandbrett-1",name:"Wandbrett Eiche 115 (Dolle Big Boy)",breite:115,tiefe:25,hoehe:5,boden:136,x:571.5,preis:"33,80 €",z:178.6,drehung:90,farbe:"#c6a06c",gruppe:"g-bretter",modell:"wandbrett-eiche-120",link:"https://www.bauhaus.info/wandboards/dolle-wandboard-big-boy/p/22873215",
-  notiz:"Dolle Wandboard Big Boy, Eiche, 115 x 25 x 5 cm, unsichtbare Halterung dabei, trägt 30 kg. Bei Bauhaus bestellbar (Stand 19.12.2026). Ob Massivholz oder Dekor, steht nicht auf der Seite."},
- {id:"wandbrett-2",name:"Wandbrett Eiche 115 (Dolle Big Boy)",breite:115,tiefe:25,hoehe:5,boden:136,x:571.5,preis:"33,80 €",z:298.7,drehung:90,farbe:"#c6a06c",gruppe:"g-bretter",modell:"wandbrett-eiche-120",link:"https://www.bauhaus.info/wandboards/dolle-wandboard-big-boy/p/22873215",
-  notiz:"Dolle Wandboard Big Boy, Eiche, 115 x 25 x 5 cm, unsichtbare Halterung dabei, trägt 30 kg. Bei Bauhaus bestellbar (Stand 19.12.2026). Ob Massivholz oder Dekor, steht nicht auf der Seite."},
+ {id:"vitrine-avignon",name:"Wohnwand Avignon: Vitrine",breite:66,tiefe:40.1,hoehe:128.6,boden:0,x:560.9,z:79.4,drehung:90,farbe:"#c6a06c",modell:"avignon-vitrine",link:"https://www.sconto.de/artikel/40201942",
+  notiz:"Gehört zur Wohnwand Avignon (Preis beim Lowboard). 66 x 128,6 x 40,1 cm, drei Fächer hinter einer Tür, das mittlere mit Glas (Stand 24.12.2026)."},
+ {id:"wandboard-avignon",name:"Wohnwand Avignon: Wandboard",breite:130,tiefe:18,hoehe:24.2,boden:133,x:572,z:180.5,drehung:90,farbe:"#c6a06c",gruppe:"g-bretter",modell:"avignon-wandboard",link:"https://www.sconto.de/artikel/40201942",
+  notiz:"Gehört zur Wohnwand Avignon (Preis beim Lowboard). 130 x 24,2 x 18 cm, hängt über dem Fernseher und muss gebohrt werden. Höhe frei wählbar."},
+ {id:"regal-avignon",name:"Wohnwand Avignon: Regalpaneel",breite:57.3,tiefe:19,hoehe:115.2,boden:51.8,x:571.5,z:274.4,drehung:90,farbe:"#c6a06c",gruppe:"g-bretter",modell:"avignon-regal",link:"https://www.sconto.de/artikel/40201942",
+  notiz:"Gehört zur Wohnwand Avignon (Preis beim Lowboard). 57,3 x 115,2 x 19 cm, drei Ablagen, steht rechts neben dem Fernseher auf dem Lowboard. Kann man auch weglassen."},
  {id:"kallax-bett",name:"KALLAX liegend schwarzbraun am Bettende",breite:147,tiefe:39,hoehe:77,boden:0,x:231.5,z:76.65,drehung:270,farbe:"#2a2421",modell:"kallax-liegend",preis:"59,99 €",link:"https://www.ikea.com/de/en/p/kallax-shelving-unit-black-brown-20275885",
   notiz:"IKEA KALLAX 77 x 147, liegend als Sideboard, 8 Fächer, steht flach auf dem Boden. Fächer später mit Türen, Schubladen oder Boxen füllen, offene Fächer für Figuren. Preis ohne Einsätze (Stand 19.12.2026)."},
- {id:"flur-schrank",name:"Schwebetürenschrank NATA 150, Eiche Artisan, schwarze Beschläge",breite:150,tiefe:58,hoehe:205,boden:0,x:377,z:-95,drehung:90,farbe:"#18191c",modell:"schrank-nata-150",preis:"493,05 €",link:"https://masseno.de/products/schrank-nata?variant=68319243108654",
-  notiz:"Möbel Kraft Schwebetürenschrank 150 x 198,5 x 55 cm, Schwarz, eine Tür mit Lamellen in Asteiche, eine mit Spiegel, Sockel 10 cm (Stand 19.12.2026). Steht am Pfeiler, bis zur Wand zum Wohnzimmer bleiben etwa 10 cm. Der Lichtschalter sitzt in diesem Spalt (Lage geschätzt, bitte nachmessen)."},
- {id:"flur-garderobe",name:"Garderoben-Set CALLAO",breite:128.5,tiefe:30,hoehe:195,boden:0,x:243.5,z:-173,drehung:270,farbe:"#c6a06c",modell:"garderobe-callao",preis:"392,99 €",link:"https://www.lomado.de/Garderoben-Set-modern-inkl-Sitzpolster-Eiche-mit-schwarz-CALLAO-161",
-  notiz:"Lomado Garderoben-Set CALLAO-161, 128,5 x 195 x 30 cm, mittig an der linken Flurwand (Stand 19.12.2026)."},
+ {id:"flur-schrank",name:"Schwebetürenschrank Dalia 150, schwarz",breite:150,tiefe:55,hoehe:198.5,boden:0,x:378.5,z:-95,drehung:90,farbe:"#18191c",modell:"schrank-lamellen-150",preis:"369,51 €",link:"https://www.sconto.de/artikel/40133296",
+  notiz:"Sconto Schwebetürenschrank Dalia, 150 x 198,5 x 55 cm, Schwarz, eine Tür mit Lamellen in Asteiche, eine mit Spiegel, 4 Böden und eine Kleiderstange, Sockel 10 cm. Online zum SparClub-Preis. Steht am Pfeiler, bis zur Wand zum Wohnzimmer bleiben etwa 10 cm. Lage des Lichtschalters nachmessen (Stand 24.12.2026)."},
+ {id:"flur-garderobe",name:"Garderobe Eiche Artisan 90 mit Spiegel",breite:90,tiefe:33,hoehe:190,boden:0,x:245,z:-173,drehung:270,farbe:"#c6a06c",modell:"garderobe-sconto-90",preis:"180,00 €",link:"https://www.sconto.de/artikel/40363783",
+  notiz:"Sconto Garderobe, 90 x 190 x 33 cm, Eiche Artisan: offene Seite mit Kleiderstange, Spiegeltür mit Fächern, unten Klappe und Schuhfächer, laut Shop für etwa 16 Paar Schuhe. Mittig an der linken Flurwand (Stand 24.12.2026)."},
  {id:"bad-waschmaschine",name:"Waschmaschine Hisense WF3S8043BB3, schwarz",breite:59.5,tiefe:51,hoehe:84.5,boden:2.4,x:183,z:-230,drehung:180,farbe:"#2a2b2f",gruppe:"g-wm",modell:"waschmaschine-hisense",preis:"339,00 €",link:"https://www.homeofkitchen.shop/haushaltsgeraete/Hisense-Gorenje/Hisense-Markenshop/Hisense-Waeschepflege/WF3S8043BB3.html",
   notiz:"Waschmaschine im Bad neben dem Waschbecken, Frischwasser vorhanden, Siphon muss getauscht werden. Steht auf 4 McFilter Schwingungsdämpfern (6,5 cm Durchmesser, 2,4 cm hoch, schwarz, Amazon B0CS3CN3WG)."},
  {id:"bad-regal",name:"Überbauregal VCM Tubas schwarz",breite:67.5,tiefe:25,hoehe:72,boden:88,x:184.25,z:-211.5,drehung:180,farbe:"#1b1c1f",gruppe:"g-wm",modell:"ueberbauregal-tubas",preis:"29,99 €",link:"https://www.bauhaus.info/waschmaschinenregale/vcm-waschmaschinenregal-tubas/p/29875461",
@@ -413,14 +413,14 @@ for(const r of [
   notiz:"Festes Glasteil: Kassette und Schienen werden auf den Rahmen geklebt. Größe nach Messung."},
  {id:"deko-teppich",name:"Teppich blau (Idee)",breite:120,tiefe:160,hoehe:1,boden:0,x:480,z:180.5,drehung:0,farbe:"#2f4b7c",modell:"teppich-blau",gruppe:"g-deko",
   notiz:"Farbidee: flacher blauer Teppich unter dem Couchtisch, etwa 120 x 160 cm, Kurzflor mit flacher Kante, damit der Saugroboter drüberfährt."},
- {id:"deko-laeufer",name:"Läufer blau hinter dem Sofa (Idee)",breite:65,tiefe:200,hoehe:1,boden:0,x:290.5,z:195,drehung:0,farbe:"#2f4b7c",modell:"teppich-blau",gruppe:"g-deko",
-  notiz:"Idee: Läufer etwa 65 x 200 cm im Gang zwischen KALLAX und Sofarücken (Gang etwa 79 cm breit). Liegt außerhalb vom Schwenkbereich der Zimmertür. Kein bestimmtes Produkt."},
+ {id:"deko-laeufer",name:"Läufer blau hinter dem Sofa (Idee)",breite:65,tiefe:200,hoehe:1,boden:0,x:286.5,z:195,drehung:0,farbe:"#2f4b7c",modell:"teppich-blau",gruppe:"g-deko",
+  notiz:"Idee: Läufer etwa 65 x 200 cm im Gang zwischen KALLAX und Sofarücken (Gang etwa 69 cm breit). Liegt außerhalb vom Schwenkbereich der Zimmertür. Kein bestimmtes Produkt."},
  {id:"stuhl-gaming",name:"Gaming-Stuhl Secretlab TITAN Evo (Idee: Pokémon Gengar Edition)",breite:70,tiefe:70,hoehe:135,boden:0,x:120,z:258,drehung:90,farbe:"#2a1f38",modell:"gaming-stuhl",link:"https://animecorner.me/secretlab-reveals-pokemon-titan-evo-gaming-chairs-with-pikachu-gengar-and-eevee-editions/",
   notiz:"Idee für den Schreibtisch: Secretlab TITAN Evo. Zu Overlord, Slime oder SAO gibt es keine Edition, deshalb Pokémon; die Gengar Edition ist dunkel und passt zu den schwarzen Akzenten. Preis nicht in der Summe."},
  {id:"robby-station",name:"Robby-Station (Platz)",breite:40,tiefe:45,hoehe:45,boden:0,x:258,z:338.5,drehung:180,farbe:"#1d1e21",modell:"robby-station",
   notiz:"Platz für die Saug-Wisch-Station an der Fensterwand, neben der Heizung. Kabel an der Wand entlang zur Steckdose (etwa 26 cm neben dem Balkontür-Rahmen, 20 cm hoch, rund 60 cm entfernt). Davor bleiben 50 cm frei zum Anfahren."},
  {id:"waeschestaender",name:"Wäscheständer Leifheit Pegasus 150 Solid Slim (zusammengeklappt)",breite:54.5,tiefe:7,hoehe:94.5,preis:"36,09 €",boden:0,x:556.5,z:17,drehung:0,farbe:"#cfd3d8",modell:"waeschestaender-zu",
-  notiz:"Flügel-Wäscheständer, zusammengeklappt in der 32-cm-Lücke zwischen Vitrine und Wand. Zum Trocknen rausholen und im Raum aufstellen, im Winter am besten vor die Heizung und oft stoßlüften. Zusammengeklappt 94,5 x 54,5 x 7 cm, aufgebaut 157 x 55 x 87 cm, 15 m Leine, standfest auch draußen. Schwarze Version (Black) gibt es z. B. bei Otto. Den Stecker vom Verteiler unten an der Steckdose nicht einquetschen."},
+  notiz:"Flügel-Wäscheständer, zusammengeklappt in der 46-cm-Lücke zwischen Vitrine und Wand. Zum Trocknen rausholen und im Raum aufstellen, im Winter am besten vor die Heizung und oft stoßlüften. Zusammengeklappt 94,5 x 54,5 x 7 cm, aufgebaut 157 x 55 x 87 cm, 15 m Leine, standfest auch draußen. Schwarze Version (Black) gibt es z. B. bei Otto. Den Stecker vom Verteiler unten an der Steckdose nicht einquetschen."},
  {id:"couchtisch-lift",name:"Couchtisch TREND WERK Lift, Eiche Artisan",breite:92,tiefe:50,hoehe:45,boden:1,x:480,z:180.5,drehung:90,farbe:"#c6a06c",modell:"couchtisch-trendwerk",preis:"110,00 €",link:"https://www.otto.de/p/trend-werk-couchtisch-lift-sofatisch-mit-metallfuessen-und-stauraum-92-50-cm-45-65-cm-hoehenverstellbar-verstecktem-fach-offener-ablage-S08KG05P/?variationId=SJNUWNU3FB4X",
   notiz:"TREND WERK Lift-Sofatisch, Farbe Eiche Artisan wählen. 92 x 50 cm, Platte fährt von 45 auf 65 cm hoch und zum Sofa hin. Verstecktes Fach 10 cm, offene Ablage 14 cm, schwarze Metallfüße 15 cm (Robby passt darunter), 26,5 kg, keine Rollen. Preis zzgl. Versand, 30 Tage Rückgabe, noch keine Bewertungen (OTTO, Stand 19.12.2026)."},
  {id:"k-platte-hinten",name:"Arbeitsplatte hinten (neu, Holzoptik)",breite:218,tiefe:60,hoehe:3,boden:85,x:109,z:-131.4,drehung:0,farbe:"#c6a06c",modell:"k-platte-218",gruppe:"g-kueche",
@@ -442,7 +442,7 @@ S.gruppen["g-deko"]=saeubereGruppe({id:"g-deko",name:"Farbe und Deko (Ideen)"},"
 S.gruppen["g-plissee"]=saeubereGruppe({id:"g-plissee",name:"Rollos"},"g-plissee");
 S.gruppen["g-kueche"]=saeubereGruppe({id:"g-kueche",name:"Küche (Entwurf)"},"g-kueche");
 S.gruppen["g-wm"]=saeubereGruppe({id:"g-wm",name:"Waschmaschine mit Regal"},"g-wm");
-S.gruppen["g-bretter"]=saeubereGruppe({id:"g-bretter",name:"Wandbretter"},"g-bretter");
+S.gruppen["g-bretter"]=saeubereGruppe({id:"g-bretter",name:"Wandboard und Regalpaneel"},"g-bretter");
 for(const g of [{id:"g-tv",name:"Fernseher mit Lowboard"},{id:"g-pc",name:"Schreibtisch-Platz"}])S.gruppen[g.id]=saeubereGruppe(g,g.id);
 function sichere(){try{localStorage.setItem(KEY,JSON.stringify({m:S.moebel,g:S.gruppen,o:S.offen,w:S.weg,wo:S.wegOffen,b:S.bestaetigt,e:S.einst,p:laufPos}));}catch(e){lokalOk=false;}}
 
@@ -1241,7 +1241,115 @@ function mKFront(grp,B,T,H,art){
  else if(art==="spuel"){tuer(sockel,H-12,true);mTeil(grp,new THREE.BoxGeometry(B-.6,11,1.8),mFarbe("#3d4146"),0,H-6,z-.9);}
  else{tuer(sockel,H-15,true);mTeil(grp,new THREE.BoxGeometry(B-.6,14,1.8),mF,0,H-7.5,z-.9);mTeil(grp,new THREE.BoxGeometry(Math.min(14,B*.4),1.2,1.4),mG,0,H-7.5,z+.9);}
 }
+// Front in feiner Lamellenoptik: Eiche mit schmalen dunklen Rillen
+function mAvLam(grp,x,b,y0,h,z){
+ mTeil(grp,rundBox(b,h,1.8,.2,90,1,true),mMat(MTX.artisan,"#c6a06c",1),x,y0+h/2,z);
+ const mR=mFarbe("#5b4a36"),n=Math.round(b/2.4);for(let i=1;i<n;i++)mTeil(grp,new THREE.BoxGeometry(.5,h-.4,.2),mR,x-b/2+i*b/n,y0+h/2,z+.95);
+}
 const MODELLE={
+ // Sconto Schlafsofa Nova (60405185), 178 x 85 x 100 cm, nach den Produktfotos: schwarzes Kunstleder, Klappsofa, hinter der Lehne eine Ablagefläche,
+ // vier schräge schwarze Beine, 20 cm Bodenfreiheit. Zwei schwarze Kissen gehören dazu, das blaue und das senffarbene sind Deko-Idee.
+ "sofa-nova":{b:178,t:100,h:85,bau(grp){
+  const mL=mFarbe("#22242a"),mD=mFarbe("#191a1f"),mN=mFarbe("#131418"),mB=mFarbe("#121214");
+  mSchatten(grp,178,100);
+  for(const sx of [-1,1]){const v=mTeil(grp,new THREE.CylinderGeometry(2.2,1.5,22,12),mB,sx*68,10.6,36);v.rotation.z=sx*.24;v.rotation.x=-.12;
+   mTeil(grp,new THREE.CylinderGeometry(2.2,1.6,21,12),mB,sx*78,10.4,-42);}
+  mTeil(grp,rundBox(178,9,98,2.5,24,3),mD,0,25,0);
+  mTeil(grp,rundBox(178,9.5,60,3.8,24,4),mL,0,34.2,20);
+  mTeil(grp,rundBox(177,3.5,36,1.4,24,2),mD,0,31,-31);
+  for(let i=1;i<5;i++)mTeil(grp,new THREE.BoxGeometry(.5,.4,54),mN,-89+i*35.6,39,20);
+  mTeil(grp,new THREE.BoxGeometry(172,.4,.5),mN,0,39,14);
+  const rl=new THREE.Group();rl.position.set(0,60.5,-14);rl.rotation.x=-.24;grp.add(rl);
+  mTeil(rl,rundBox(177,49,13,5,24,4),mL,0,0,0);
+  for(let i=1;i<5;i++)mTeil(rl,new THREE.BoxGeometry(.5,42,.4),mN,-88.5+i*35.4,0,6.5);
+  mTeil(rl,new THREE.BoxGeometry(170,.5,.4),mN,0,6,6.5);
+  const kis=(x,m,rz)=>{const k=mTeil(grp,rundBox(38,36,11,4.5,16,4),m,x,56,1);k.rotation.x=-.26;k.rotation.z=rz;};
+  kis(-64,mL,.04);kis(64,mL,-.04);kis(-32,mMat(MTX.stoffBlau,"#27406f",1),-.06);kis(32,mMat(MTX.stoffBlau,"#c9962e",1),.06);
+ }},
+ // Sconto Bettgestell Joel-Extra (40111276, Rauch), Liegefläche 140 x 200 cm: außen 145 x 209 x 90 cm, grau-metallic mit zwei Schubkästen
+ // in Eiche Artisan nebeneinander auf einer Längsseite (hier links, zum Raum). Vorne (+z) ist das Fußende. Matratze und Bettzeug nur zur Ansicht.
+ "bett-joel-140":{b:145,t:209,h:90,bau(grp){
+  const CM=90,mG=mFarbe("#3e4046"),mG2=mFarbe("#35373c"),mE=mMat(MTX.artisan,"#c6a06c",1),mI=mFarbe("#8f9299");
+  mSchatten(grp,145,209);
+  const ks=(z)=>{const k=mTeil(grp,rundBox(139,47,2.2,.4,CM,1),mG,0,66,z);k.rotation.x=-.1;};
+  mTeil(grp,rundBox(145,47,2.2,.3,CM,1),mG,0,23.5,-103.4);ks(-101.2);
+  mTeil(grp,new THREE.BoxGeometry(139,.5,.5),mG2,0,72,-100.2);
+  mTeil(grp,rundBox(145,47,2.2,.3,CM,1),mG,0,23.5,103.4);
+  mTeil(grp,rundBox(2.2,47,204.6,.3,CM,1),mG,71.4,23.5,0);
+  mTeil(grp,rundBox(2.2,23,204.6,.3,CM,1),mG,-70,35.5,0);
+  mTeil(grp,new THREE.BoxGeometry(138,1,203),mG2,1,1.4,0);
+  mTeil(grp,new THREE.BoxGeometry(1,22,203),mG2,-15,12,0);
+  // Schubkasten 0 = Kopfende, 1 = Fußende. Auszug offen: Fußende 55 cm, am Kopfende nur 26 cm, weil dort der Schreibtisch steht (Tiefe der Kästen geschätzt).
+  for(let i=0;i<2;i++){const z=-51.2+i*102.4,L=moebelOffen?(i?55:26):0,x=-71.4-L;
+   mTeil(grp,rundBox(2,20.5,101.6,.25,CM,1),mE,x,11.8,z);
+   if(moebelOffen){mTeil(grp,new THREE.BoxGeometry(54,.8,98),mI,x+28,3,z);for(const s of [-1,1])mTeil(grp,new THREE.BoxGeometry(54,15,1.2),mI,x+28,10,z+s*48.6);mTeil(grp,new THREE.BoxGeometry(1.2,15,98),mI,x+54.5,10,z);}}
+  mTeil(grp,rundBox(139,18.5,199,5,24,4),mMat(MTX.stoffWeiss,"#ebe9e4",1),0,42.5,0);
+  mTeil(grp,rundBox(141,6,130,2.8,24,3),mMat(MTX.stoffBlau,"#27406f",1),0,53,34);
+  for(const sx of [-1,1])mTeil(grp,rundBox(62,11,38,5,24,4),mMat(MTX.stoffWeiss,"#ebe9e4",1.04),sx*34,56.5,-74);
+ }},
+ // Sconto Wohnwand Avignon (40201942): Lowboard 187,6 x 51,8 x 40,1, Vitrine 66 x 128,6 x 40,1, Regalpaneel 57,3 x 115,2 x 19, Wandboard 130 x 24,2 x 18 cm.
+ // Eiche mit Ästen und Schwarz. Aufteilung und Fußhöhe (etwa 10 cm) aus den Produktfotos gemessen.
+ "avignon-lowboard":{b:187.6,t:40.1,h:51.8,bau(grp){
+  const CM=90,mE=mMat(MTX.artisan,"#c6a06c",1),mI=mMat(MTX.artisan,"#c6a06c",.72),mS=mFarbe("#1c1c1f"),Y=10.4,H=41.4,ym=Y+H/2;
+  mSchatten(grp,187.6,40.1);
+  for(const x of [-91,-17,33,91])for(const z of [-16,16])mTeil(grp,new THREE.BoxGeometry(2.6,Y,2.6),mS,x,Y/2,z);
+  mTeil(grp,rundBox(187.6,1.8,40.1,.2,CM,1),mE,0,50.9,0);mTeil(grp,rundBox(186,1.8,38,.2,CM,1),mE,0,Y+.9,-.8);
+  for(const x of [-92.4,-15.8,35.4,92.4])mTeil(grp,rundBox(1.7,H-3.6,37.6,.2,CM,1,true),mE,x,ym,-.8);
+  mTeil(grp,new THREE.BoxGeometry(185,H-3.6,.8),mI,0,ym,-19);
+  mTeil(grp,rundBox(50,1.6,34,.2,CM,1),mE,9.8,ym,-1.5);
+  mTeil(grp,rundBox(19.2,H-4,1.8,.2,CM,1),mS,45.2,ym,18.4);
+  for(const y of [ym-10,ym+10]){const l=mTeil(grp,new THREE.CylinderGeometry(3,3,.3,20),mFarbe("#efece6"),5.5,y,-18.4);l.rotation.x=Math.PI/2;}
+  if(!moebelOffen){
+   for(const x of [-73.4,-35.2])mTeil(grp,rundBox(37.8,H-4,1.8,.2,CM,1),mE,x,ym,18.4);
+   mTeil(grp,new THREE.BoxGeometry(9,1,2),mS,-54.3,ym+1,20);
+   mAvLam(grp,73.3,36.4,Y+2,H-4,18.4);mTeil(grp,new THREE.BoxGeometry(5,1,2),mS,57.4,ym+1,20.2);
+  }
+ }},
+ "avignon-vitrine":{b:66,t:40.1,h:128.6,bau(grp){
+  const CM=90,mE=mMat(MTX.artisan,"#c6a06c",1),mI=mMat(MTX.artisan,"#c6a06c",.78),mS=mFarbe("#1c1c1f"),Y=10.4;
+  mSchatten(grp,66,40.1);
+  for(const x of [-30.5,30.5])for(const z of [-16,16])mTeil(grp,new THREE.BoxGeometry(2.6,Y,2.6),mS,x,Y/2,z);
+  mTeil(grp,rundBox(66,1.8,40.1,.2,CM,1),mE,0,127.7,0);mTeil(grp,rundBox(65,1.8,38,.2,CM,1),mE,0,Y+.9,-.8);
+  for(const x of [-31.6,31.6])mTeil(grp,rundBox(1.7,114.6,37.8,.2,CM,1,true),mE,x,69.5,-.8);
+  mTeil(grp,rundBox(1.6,114.6,36,.2,CM,1,true),mE,11.4,69.5,-1.5);
+  mTeil(grp,new THREE.BoxGeometry(62,114.6,.8),mI,0,69.5,-19);
+  for(const y of [50.6,88.6])mTeil(grp,rundBox(41.6,1.6,35,.2,CM,1),mE,-10.2,y,-1.5);
+  mTeil(grp,rundBox(21,114.4,1.8,.2,CM,1,true),mS,21.6,69.5,18.4);
+  if(!moebelOffen){
+   mAvLam(grp,-10,41.4,12.3,37.8,18.4);mAvLam(grp,-10,41.4,89,37.6,18.4);
+   mTeil(grp,new THREE.PlaneGeometry(41.4,38.6),new THREE.MeshBasicMaterial({color:0x54504a,transparent:true,opacity:.42,depthWrite:false}),-10,69.6,19).renderOrder=3;
+   mTeil(grp,new THREE.BoxGeometry(5,1,2),mS,8.6,107,20.2);
+  }
+ }},
+ "avignon-regal":{b:57.3,t:19,h:115.2,bau(grp){
+  const CM=90,mE=mMat(MTX.artisan,"#c6a06c",1),mS=mFarbe("#1c1c1f");
+  mTeil(grp,rundBox(18.3,115.2,2,.2,CM,1,true),mS,-19.5,57.6,-8.5);
+  mAvLam(grp,8.6,37.9,0,115.2,-8.4);
+  for(const y of [28.6,56.6,84.6])mTeil(grp,rundBox(39.6,1.8,17,.2,CM,1),mE,8.8,y,.9);
+ }},
+ "avignon-wandboard":{b:130,t:18,h:24.2,bau(grp){
+  const CM=90,mE=mMat(MTX.artisan,"#c6a06c",1);
+  mTeil(grp,rundBox(130,24.2,1.8,.2,CM,1),mE,0,12.1,-8.1);mTeil(grp,rundBox(130,1.8,16.4,.2,CM,1),mE,0,5.4,.8);
+ }},
+ // Sconto Garderobe in Eiche Artisan (40363783), 90 x 190 x 33 cm, nach Produkt- und Maßbild: links offen mit Kleiderstange über einer Klappe,
+ // rechts Spiegeltür mit Fächern dahinter, darunter zwei offene Schuhfächer. Füße 1,9 cm.
+ "garderobe-sconto-90":{b:90,t:33,h:190,bau(grp){
+  const CM=90,mE=mMat(MTX.artisan,"#c6a06c",1),mI=mMat(MTX.artisan,"#c6a06c",.8),mS=mFarbe("#1c1c1f"),mM=mFarbe("#26272b");
+  mSchatten(grp,90,33);
+  for(const x of [-41,41])for(const z of [-12,12])mTeil(grp,new THREE.BoxGeometry(5,1.9,5),mS,x,.95,z);
+  for(const y of [2.8,189.1])mTeil(grp,rundBox(90,1.7,33,.2,CM,1),mE,0,y,0);
+  for(const x of [-44.1,0,44.1])mTeil(grp,rundBox(1.7,184.6,32,.2,CM,1,true),mE,x,96,-.4);
+  mTeil(grp,new THREE.BoxGeometry(88,184.6,.7),mI,0,96,-16);
+  mTeil(grp,rundBox(42.6,1.7,31,.2,CM,1),mE,-22,39.8,-.4);
+  for(const y of [21.4,39.8])mTeil(grp,rundBox(42.6,1.7,31,.2,CM,1),mE,22,y,-.4);
+  const st=mTeil(grp,new THREE.CylinderGeometry(1.2,1.2,42.4,12),mM,-22,177,0);st.rotation.z=Math.PI/2;
+  if(!moebelOffen){
+   mTeil(grp,rundBox(43.4,35.4,1.7,.2,CM,1),mE,-22,21.4,16.2);
+   mTeil(grp,rundBox(43.8,148,1.7,.2,CM,1,true),mE,22.2,114,16.2);
+   mTeil(grp,new THREE.PlaneGeometry(39,143.5),new THREE.MeshBasicMaterial({color:0xc4ced2}),22.2,114,17.15);
+   for(const [x,y] of [[-22,35.5],[2.6,112]]){const k=mTeil(grp,new THREE.SphereGeometry(1.1,12,8),mS,x,y,17.6);k.scale.z=.7;}
+  }else for(let i=1;i<5;i++)mTeil(grp,rundBox(42.6,1.6,30,.2,CM,1),mI,22,40+i*30,-.6);
+ }},
  // Sofnet Schlafsofa Wood: Klappsofa 215 x 89 x 89 cm, Stoffbezug, Rahmen und Füße aus Buche (zusammen 13 cm).
  // Formen nach dem Produktfoto, Innenmaße (Sitzhöhe, Armlehnen, Rahmenstärke) geschätzt.
  "sofnet-wood":{b:215,t:89,h:89,bau(grp){
@@ -1763,9 +1871,9 @@ const MODELLE={
 // Geöffnete Möbel: Türen (a:"tuer", sch = Scharnierseite l/r), Schubladen (a:"schub", L = Auszug) und Klappen (a:"klappe")
 // in Modellmaßen: x quer, y ab Unterkante, vorne ist +z. Scharnierseiten und Auszüge sind Annahmen, solange nichts anderes bekannt ist.
 const OFFEN={
- "lowboard-callao":[{a:"schub",x0:-59.1,b:76.4,y0:3,y1:21.6,L:30,f:"#c6a06c",i:"#8f7650"},{a:"tuer",x0:19.6,b:39.6,y0:2.9,y1:40.5,sch:"r",f:"#1b1b1d",bo:[21.5],i:"#8f7650",bf:"#d2ae78"}],
- "vitrine-callao":[{a:"tuer",x0:-41.2,b:49.4,y0:44.6,y1:188.3,sch:"l",glas:true,f:"#c6a06c",bo:[80.5,116.5,152.5],i:"#8f7650",bf:"#d2ae78"},{a:"tuer",x0:9.8,b:31.6,y0:2.7,y1:188.3,sch:"r",f:"#1b1b1d",bo:[40,77,114,151],i:"#8f7650",bf:"#d2ae78"},{a:"schub",x0:-41,b:49,y0:2.9,y1:22.5,L:28,f:"#c6a06c",i:"#8f7650"},{a:"schub",x0:-41,b:49,y0:23.1,y1:42.7,L:28,f:"#c6a06c",i:"#8f7650"}],
- "flur-garderobe":[{a:"tuer",x0:-62.75,b:47,y0:62,y1:193,sch:"l",f:"#c6a06c",bo:[168],st:160,i:"#8f7650",bf:"#d2ae78"},{a:"schub",x0:-62.75,b:47,y0:3.8,y1:31.4,L:22,f:"#c6a06c",i:"#8f7650"},{a:"schub",x0:-62.75,b:47,y0:32.2,y1:59.8,L:22,f:"#c6a06c",i:"#8f7650"}],
+ "lowboard-avignon":[{a:"tuer",x0:-92.3,b:37.8,y0:12.4,y1:49.8,sch:"l",f:"#c6a06c",i:"#8f7650",bf:"#d2ae78"},{a:"tuer",x0:-54.1,b:37.8,y0:12.4,y1:49.8,sch:"r",f:"#c6a06c",i:"#8f7650",bf:"#d2ae78"},{a:"tuer",x0:55.1,b:36.4,y0:12.4,y1:49.8,sch:"r",f:"#c6a06c",i:"#8f7650",bf:"#d2ae78"}],
+ "vitrine-avignon":[{a:"tuer",x0:-30.7,b:41.4,y0:12.3,y1:126.6,sch:"l",f:"#c6a06c",i:"#8f7650",bf:"#d2ae78"}],
+ "flur-garderobe":[{a:"tuer",x0:.3,b:43.8,y0:40,y1:188,sch:"r",f:"#c6a06c",i:"#8f7650",bf:"#d2ae78"},{a:"klappe",x0:-43.7,b:43.4,y0:3.7,y1:39.1,f:"#c6a06c"}],
  "bad-waschmaschine":[{a:"tuer",x0:-17,b:34,y0:25,y1:59,sch:"l",f:"#c9ccd1",i:"#2a2d33"}],
  "k-kuehlschrank":[{a:"tuer",x0:-30,b:60,y0:10,y1:82,sch:"l",f:"#dde5d1",i:"#e9edf0",bf:"#ffffff",bo:[34,58]},{a:"tuer",x0:-30,b:60,y0:82,y1:200,sch:"l",f:"#dde5d1",i:"#e9edf0",bf:"#ffffff",bo:[106,130,154,178]}],
  "k-unter-30":[{a:"tuer",x0:-30,b:60,y0:10,y1:70,sch:"l",f:"#dde5d1",bo:[40],i:"#cdd3c6",bf:"#f6f8f2"},{a:"schub",x0:-30,b:60,y0:70,y1:85,L:40,f:"#dde5d1",i:"#cdd3c6"}],
@@ -2461,8 +2569,12 @@ function moebelListe(){
  });
 }
 // ---- Warenkorb: Preisliste zum Auswählen, Summe, Bestellübersicht je Shop (Stand der Preise: 20.12.2026) ----
-const WK_STAND="20.12.2026";
+const WK_STAND="20. bis 24.12.2026";
 const WK_SHOPS={
+ sconto:{name:"Sconto",versand:59.99,versandText:"Spedition 59,99 € pro Bestellung, bis in die Wohnung. In Dresden-Nickern (Nickerner Weg 8) und Coswig gibt es Filialen, dort nach Abholung fragen."},
+ scontobett:{name:"Sconto, Bett (Partnerversand)",versand:59,versandText:"Spedition 59 €, nur bis zur Bordsteinkante"},
+ scontopaket:{name:"Sconto, Garderobe (Paketversand)",versand:7.9,versandText:"Paketversand 7,90 €"},
+ poco:{name:"POCO",versandText:"Versand kommt dazu, falls nicht im Markt abgeholt"},
  lomado:{name:"Lomado",versandText:"Versand frei, Lieferung bis in die Wohnung"},
  otto:{name:"OTTO",versandText:"Versand kommt dazu, der Betrag steht dort erst im Warenkorb"},
  kraft:{name:"Möbel Kraft",versand:59.99,versandText:"Spedition 59,99 € pro Bestellung"},
@@ -2476,27 +2588,34 @@ const WK_SHOPS={
  offen:{name:"Noch aussuchen",versandText:""}
 };
 const WK_LISTE=[
- {k:"Wichtige Möbel"},
- {id:"bett",name:"Bett CALLAO 140 × 200",preis:517.23,shop:"lomado",liefer:"19–21 Tage",link:"https://www.lomado.de/Bettgestell-140x200-cm-Eiche-Kopfteil-gepolstert-schwarz-CALLAO-161",hinweis:"Lattenrost mit Klappmechanismus ist dabei.",an:true},
- {id:"sofa",name:"Sofa Sofnet Wood, schwarz",preis:439,shop:"otto",liefer:"ca. 4 Wochen, bis Bordsteinkante",link:"https://www.otto.de/p/sofnet-schlafsofa-wood-mit-schlaffunktion-und-bettkasten-bettsofa-mit-holzfuesse-und-wellenfeder-S0B7T0PO/?variationId=S0B7T0PO9HY7",an:true},
- {id:"vitrine",name:"Vitrine CALLAO",preis:353.08,shop:"lomado",liefer:"19–21 Tage",link:"https://www.lomado.de/Vitrine-Eiche-mit-schwarz-CALLAO-161",an:true},
- {id:"lowboard",name:"TV-Lowboard CALLAO 124",preis:202.34,shop:"lomado",liefer:"19–21 Tage",link:"https://www.lomado.de/TV-Lowboard-124-cm-breit-Eiche-mit-schwarz-CALLAO-161",an:true},
- {id:"garderobe",name:"Garderoben-Set CALLAO",preis:392.99,shop:"lomado",liefer:"19–21 Tage",link:"https://www.lomado.de/Garderoben-Set-modern-inkl-Sitzpolster-Eiche-mit-schwarz-CALLAO-161",an:true},
- {id:"schrank-kraft",name:"Flurschrank Möbel Kraft 150, schwarz mit Lamellen (Alternative)",preis:705,shop:"kraft",liefer:"steht nicht auf der Seite, Termin per Anruf",link:"https://www.moebel-kraft.de/artikel/40133296",hinweis:"Ohne Kraft-Karte. Mit Karte 412,43 €. 150 × 198,5 × 55 cm."},
- {id:"schrank-nata",name:"Flurschrank Masseno NATA 150, Eiche Artisan, schwarze Beschläge",preis:493.05,shop:"masseno",liefer:"26–28 Werktage",link:"https://masseno.de/products/schrank-nata?variant=68319243108654",hinweis:"150 × 205 × 58 cm, 3 Schiebetüren, Spiegel, 4 Schubladen. Steht so in der 3D-Ansicht."},
+ {k:"Wichtige Möbel (günstige Auswahl)"},
+ {id:"n-bett",name:"Bett Joel-Extra 140 × 200, Dunkelgrau/Eiche Artisan",preis:289,shop:"scontobett",liefer:"steht nicht auf der Seite",link:"https://www.sconto.de/artikel/40111276",hinweis:"Zwei Schubkästen, ohne Lattenrost. Laut Shop bis etwa 110 kg belastbar.",an:true},
+ {id:"n-rost",name:"Rollrost Rolli 140 × 200",preis:33,shop:"poco",liefer:"nicht geprüft",link:"https://www.poco.de/p/rollrost-rolli-natur-liegeflaeche-b-l-ca-140x200cm-509519800",hinweis:"Fürs Bett Joel-Extra nötig, dort ist keiner dabei.",an:true},
+ {id:"n-sofa",name:"Schlafsofa Nova, schwarz",preis:179,shop:"sconto",liefer:"ca. 4–7 Tage",link:"https://www.sconto.de/artikel/60405185",hinweis:"178 × 100 × 85 cm, Kunstleder, ohne Bettkasten.",an:true},
+ {id:"n-wohnwand",name:"Wohnwand Avignon: Lowboard, Vitrine, Regalpaneel, Wandboard",preis:219.62,shop:"sconto",liefer:"ca. 4–7 Tage",link:"https://www.sconto.de/artikel/40201942",hinweis:"Online zum SparClub-Preis.",an:true},
+ {id:"n-schrank",name:"Flurschrank Dalia 150, schwarz mit Lamellen und Spiegel",preis:369.51,shop:"sconto",liefer:"ca. 4–7 Tage",link:"https://www.sconto.de/artikel/40133296",hinweis:"150 × 198,5 × 55 cm. Online zum SparClub-Preis.",an:true},
+ {id:"n-garderobe",name:"Garderobe Eiche Artisan 90 mit Spiegel",preis:180,shop:"scontopaket",liefer:"5–6 Wochen",link:"https://www.sconto.de/artikel/40363783",hinweis:"90 × 190 × 33 cm.",an:true},
  {k:"Fürs Bett"},
- {id:"matratze-bodyguard",name:"Matratze bett1 BODYGUARD 140 × 200, mittelfest/fester",preis:369,shop:"bett1",liefer:"5–7 Werktage",link:"https://www.bett1.de/produkte/bodyguard-anti-kartell-matratze-140x200",hinweis:"18,5 cm hoch, ca. 19 kg (erlaubt sind im Bett 25 cm und 23 kg). Zum Wenden, 100 Nächte Probeschlafen. Preis vom 23.12.2026. Ein Lattenrost ist beim Bett schon dabei.",an:true},
+ {id:"matratze-bodyguard",name:"Matratze bett1 BODYGUARD 140 × 200, mittelfest/fester",preis:369,shop:"bett1",liefer:"5–7 Werktage",link:"https://www.bett1.de/produkte/bodyguard-anti-kartell-matratze-140x200",hinweis:"18,5 cm hoch, ca. 19 kg. Zum Wenden, 100 Nächte Probeschlafen. Preis vom 23.12.2026.",an:true},
  {k:"Kann später"},
  {id:"couchtisch",name:"Couchtisch TREND WERK Lift, Eiche Artisan",preis:110,shop:"otto",liefer:"wenige Tage",link:"https://www.otto.de/p/trend-werk-couchtisch-lift-sofatisch-mit-metallfuessen-und-stauraum-92-50-cm-45-65-cm-hoehenverstellbar-verstecktem-fach-offener-ablage-S08KG05P/?variationId=SJNUWNU3FB4X"},
  {id:"kallax",name:"KALLAX 77 × 147, schwarzbraun",preis:59.99,shop:"ikea",liefer:"nicht angegeben",link:"https://www.ikea.com/de/de/p/kallax-regal-schwarzbraun-20275885/"},
- {id:"bretter",name:"2 Wandbretter Dolle Big Boy, Eiche 115",preis:67.6,shop:"bauhaus",liefer:"2–5 Arbeitstage",link:"https://www.bauhaus.info/wandboards/dolle-wandboard-big-boy/p/22873215"},
  {id:"rollos",name:"4 Verdunkelungsrollos, anthrazit",preis:215.6,shop:"kaufland",liefer:"1–2 Wochen",link:"https://www.kaufland.de/product/433192218/",hinweis:"Preis für 120 × 150. Erst nach dem Messen am 16.01. bestellen."},
  {id:"laeufer",name:"Läufer blau hinter dem Sofa",preis:64.99,shop:"otto",liefer:"nicht geprüft",link:"https://www.otto.de/p/laeufer-sky-rechteckig-hoehe-11-mm-kurzflor-vintage-look-flur-diele-S05BX094/",hinweis:"Ab-Preis, nur ein Beispiel."},
  {k:"Bad und Haushalt"},
  {id:"waschmaschine",name:"Waschmaschine Hisense WF3S8043BB3, schwarz",preis:339,shop:"hok",liefer:"auf Lager; der Shop hat vom 21.12. bis 03.01. Betriebsferien",link:"https://www.homeofkitchen.shop/haushaltsgeraete/Hisense-Gorenje/Hisense-Markenshop/Hisense-Waeschepflege/WF3S8043BB3.html",hinweis:"8 kg, Energieklasse A, 1400 U/min, 59,5 × 84,5 × 51 cm, 5 Jahre Garantie."},
  {id:"badregal",name:"Überbauregal VCM Tubas, schwarz",preis:29.99,shop:"bauhaus",liefer:"3–4 Arbeitstage",link:"https://www.bauhaus.info/waschmaschinenregale/vcm-waschmaschinenregal-tubas/p/29875461"},
  {id:"waeschestaender",name:"Wäscheständer Leifheit Pegasus 150 Solid Slim",preis:36.09,shop:"otto",liefer:"4–5 Werktage"},
- {id:"robby",name:"Robby: MOVA E40 Ultra",preis:329,shop:"elektro",liefer:"1–3 Werktage",link:"https://www.guenstiger.de/Produkt/Mova/E40_Ultra.html"}
+ {id:"robby",name:"Robby: MOVA E40 Ultra",preis:329,shop:"elektro",liefer:"1–3 Werktage",link:"https://www.guenstiger.de/Produkt/Mova/E40_Ultra.html"},
+ {k:"Bisherige Auswahl (teurer)"},
+ {id:"alt-bett",name:"Bett CALLAO 140 × 200",preis:517.23,shop:"lomado",liefer:"19–21 Tage",link:"https://www.lomado.de/Bettgestell-140x200-cm-Eiche-Kopfteil-gepolstert-schwarz-CALLAO-161",hinweis:"Lattenrost mit Klappmechanismus ist dabei."},
+ {id:"alt-sofa",name:"Sofa Sofnet Wood, schwarz",preis:439,shop:"otto",liefer:"ca. 4 Wochen, bis Bordsteinkante",link:"https://www.otto.de/p/sofnet-schlafsofa-wood-mit-schlaffunktion-und-bettkasten-bettsofa-mit-holzfuesse-und-wellenfeder-S0B7T0PO/?variationId=S0B7T0PO9HY7"},
+ {id:"alt-vitrine",name:"Vitrine CALLAO",preis:353.08,shop:"lomado",liefer:"19–21 Tage",link:"https://www.lomado.de/Vitrine-Eiche-mit-schwarz-CALLAO-161"},
+ {id:"alt-lowboard",name:"TV-Lowboard CALLAO 124",preis:202.34,shop:"lomado",liefer:"19–21 Tage",link:"https://www.lomado.de/TV-Lowboard-124-cm-breit-Eiche-mit-schwarz-CALLAO-161"},
+ {id:"alt-garderobe",name:"Garderoben-Set CALLAO",preis:392.99,shop:"lomado",liefer:"19–21 Tage",link:"https://www.lomado.de/Garderoben-Set-modern-inkl-Sitzpolster-Eiche-mit-schwarz-CALLAO-161"},
+ {id:"alt-schrank-kraft",name:"Flurschrank Möbel Kraft 150, schwarz mit Lamellen (Alternative)",preis:705,shop:"kraft",liefer:"steht nicht auf der Seite, Termin per Anruf",link:"https://www.moebel-kraft.de/artikel/40133296",hinweis:"Ohne Kraft-Karte. Mit Karte 412,43 €. 150 × 198,5 × 55 cm."},
+ {id:"alt-schrank-nata",name:"Flurschrank Masseno NATA 150, Eiche Artisan, schwarze Beschläge",preis:493.05,shop:"masseno",liefer:"26–28 Werktage",link:"https://masseno.de/products/schrank-nata?variant=68319243108654",hinweis:"150 × 205 × 58 cm, 3 Schiebetüren, Spiegel, 4 Schubladen."},
+ {id:"alt-bretter",name:"2 Wandbretter Dolle Big Boy, Eiche 115",preis:67.6,shop:"bauhaus",liefer:"2–5 Arbeitstage",link:"https://www.bauhaus.info/wandboards/dolle-wandboard-big-boy/p/22873215"}
 ];
 const wkEuro=v=>v.toFixed(2).replace(".",",").replace(/\B(?=(\d{3})+(?!\d))/g,".")+" €";
 let wkWahl=null;
