@@ -342,7 +342,7 @@ const S={moebel:{},gruppen:{},offen:{},weg:{},wegOffen:{},bestaetigt:{},einst:{n
 let moebelOffen=false;
 // Einzeln geöffnete Möbel (Antippen öffnet und schließt). moebelOffen gilt nur während des Baus eines Modells.
 const offenIds=new Set();
-const OFFEN_MODELLE=["bett-joel-140","bett-callao-140","couchtisch-trendwerk","couchtisch-woltu","schrank-lamellen-150","schrank-nata-150"];
+const OFFEN_MODELLE=["bett-muskel-140","bett-muskel-140-gedreht","bett-joel-140","bett-callao-140","couchtisch-trendwerk","couchtisch-woltu","schrank-lamellen-150","schrank-nata-150"];
 const kannAuf=d=>!!d&&!d.abgelegt&&(Object.prototype.hasOwnProperty.call(OFFEN,d.id)||OFFEN_MODELLE.includes(d.modell));
 let laufPos=null,lokalOk=true;
 (function laden(){
@@ -359,8 +359,8 @@ S.moebel={};S.gruppen={};S.offen={};S.weg={};S.wegOffen={};S.bestaetigt={};
 for(const r of [
  {id:"sofa-nova",name:"Schlafsofa Nova, schwarz",breite:178,tiefe:100,hoehe:85,boden:0,x:370,z:180.5,drehung:270,farbe:"#22242a",modell:"sofa-nova",preis:"179,00 €",link:"https://www.sconto.de/artikel/60405185",
   notiz:"Sconto Schlafsofa Nova, schwarzes Kunstleder, 178 x 100 x 85 cm, Liegefläche 111 x 180 cm, 20 cm Bodenfreiheit, bis 200 kg. Kein Bettkasten. Rückseite ist bezogen, kann frei im Raum stehen (Stand 24.12.2026)."},
- {id:"bett-joel",name:"Bett Joel-Extra 140 x 200",breite:145,tiefe:209,hoehe:90,boden:0,x:106.5,z:75.5,drehung:270,farbe:"#3e4046",modell:"bett-joel-140",preis:"289,00 €",link:"https://www.sconto.de/artikel/40111276",
-  notiz:"Sconto Bettgestell Joel-Extra, Dunkelgrau mit Eiche Artisan, zwei Schubkästen auf einer Längsseite. Lattenrost und Matratze sind nicht dabei. Laut Shop bis etwa 110 kg belastbar. Der Schubkasten am Kopfende geht wegen des Schreibtischs nur etwa 26 cm auf. Vor dem Kauf klären, ob die Kästen auf der Seite zum Raum montiert werden können (Stand 24.12.2026)."},
+ {id:"bett-muskel",name:"Stauraumbett Muskel 140 x 200",breite:170,tiefe:219,hoehe:91,boden:0,x:111.5,z:87,drehung:270,farbe:"#4b4a4f",modell:"bett-muskel-140",preis:"390,30 €",link:"https://www.amazon.de/dp/B0HRYRJJXP",
+  notiz:"Amazon, Marke Muskel, 219 x 170 x 91 cm, grauer Stoff mit Walnussoptik, Lattenrost dabei, ohne Matratze. Liegefläche klappt am Fußende hoch, Kopfteil mit LED und USB, links oder rechts montierbar. Die vier Würfelfächer liegen hier hinter dem Schreibtisch (Stand 24.12.2026)."},
  {id:"lowboard-avignon",name:"Wohnwand Avignon: Lowboard",breite:187.6,tiefe:40.1,hoehe:51.8,boden:0,x:560.9,z:209.2,drehung:90,farbe:"#c6a06c",gruppe:"g-tv",modell:"avignon-lowboard",preis:"219,62 € (ganzes Set)",link:"https://www.sconto.de/artikel/40201942",
   notiz:"Sconto Wohnwand Avignon: Lowboard, Vitrine, Regalpaneel und Wandboard zusammen 219,62 € (SparClub-Preis). Eiche mit Schwarz. Füße nach Foto etwa 10 cm hoch, für viele Saugroboter zu knapp (Stand 24.12.2026)."},
  {id:"fernseher",name:"Fernseher (124 x 72 cm)",breite:124,tiefe:24,hoehe:75.5,boden:51.8,x:560.7,z:180.5,drehung:90,farbe:"#131416",gruppe:"g-tv",modell:"tv-124",
@@ -379,8 +379,6 @@ for(const r of [
   notiz:"Gehört zur Wohnwand Avignon (Preis beim Lowboard). 130 x 24,2 x 18 cm, hängt über dem Fernseher und muss gebohrt werden. Höhe frei wählbar."},
  {id:"regal-avignon",name:"Wohnwand Avignon: Regalpaneel",breite:57.3,tiefe:19,hoehe:115.2,boden:51.8,x:571.5,z:274.4,drehung:90,farbe:"#c6a06c",gruppe:"g-bretter",modell:"avignon-regal",link:"https://www.sconto.de/artikel/40201942",
   notiz:"Gehört zur Wohnwand Avignon (Preis beim Lowboard). 57,3 x 115,2 x 19 cm, drei Ablagen, steht rechts neben dem Fernseher auf dem Lowboard. Kann man auch weglassen."},
- {id:"kallax-bett",name:"KALLAX liegend schwarzbraun am Bettende",breite:147,tiefe:39,hoehe:77,boden:0,x:231.5,z:76.65,drehung:270,farbe:"#2a2421",modell:"kallax-liegend",preis:"59,99 €",link:"https://www.ikea.com/de/en/p/kallax-shelving-unit-black-brown-20275885",
-  notiz:"IKEA KALLAX 77 x 147, liegend als Sideboard, 8 Fächer, steht flach auf dem Boden. Fächer später mit Türen, Schubladen oder Boxen füllen, offene Fächer für Figuren. Preis ohne Einsätze (Stand 19.12.2026)."},
  {id:"flur-schrank",name:"Schwebetürenschrank Dalia 150, schwarz",breite:150,tiefe:55,hoehe:198.5,boden:0,x:378.5,z:-95,drehung:90,farbe:"#18191c",modell:"schrank-lamellen-150",preis:"369,51 €",link:"https://www.sconto.de/artikel/40133296",
   notiz:"Sconto Schwebetürenschrank Dalia, 150 x 198,5 x 55 cm, Schwarz, eine Tür mit Lamellen in Asteiche, eine mit Spiegel, 4 Böden und eine Kleiderstange, Sockel 10 cm. Online zum SparClub-Preis. Steht am Pfeiler, bis zur Wand zum Wohnzimmer bleiben etwa 10 cm. Lage des Lichtschalters nachmessen (Stand 24.12.2026)."},
  {id:"flur-garderobe",name:"Garderobe Eiche Artisan 90 mit Spiegel",breite:90,tiefe:33,hoehe:190,boden:0,x:245,z:-173,drehung:270,farbe:"#c6a06c",modell:"garderobe-sconto-90",preis:"180,00 €",link:"https://www.sconto.de/artikel/40363783",
@@ -1246,7 +1244,39 @@ function mAvLam(grp,x,b,y0,h,z){
  mTeil(grp,rundBox(b,h,1.8,.2,90,1,true),mMat(MTX.artisan,"#c6a06c",1),x,y0+h/2,z);
  const mR=mFarbe("#5b4a36"),n=Math.round(b/2.4);for(let i=1;i<n;i++)mTeil(grp,new THREE.BoxGeometry(.5,h-.4,.2),mR,x-b/2+i*b/n,y0+h/2,z+.95);
 }
+// s=1: Rückwand rechts (+x), Fächer links. s=-1: gespiegelt. Fußende ist +z.
+function mBettMuskel(grp,s){
+ const mG=mFarbe("#4b4a4f"),mG2=mFarbe("#403f44"),mS=mFarbe("#17171a"),mW=mFarbe("#7d5230"),mL=new THREE.MeshBasicMaterial({color:0x7cc4ee});
+ mSchatten(grp,170,219);
+ for(const x of [-78,78])for(const z of [-100,0,100])mTeil(grp,new THREE.CylinderGeometry(2.2,2.2,5,12),mS,x,2.5,z);
+ mTeil(grp,rundBox(8,86,219,2,24,3),mG,s*81,48,0);
+ for(let i=0;i<14;i++)mTeil(grp,rundBox(3.4,50,14.2,1.6,24,2),mG,s*76.4,62,-94.6+i*14.4);
+ mTeil(grp,rundBox(162,86,6,2,24,3),mG,-s*4,48,-106.5);
+ mTeil(grp,rundBox(143,68,10,1.5,24,2),mG2,s*3,39,-98.6);
+ mTeil(grp,new THREE.BoxGeometry(141,1.2,.8),mL,s*3,85,-103);
+ mTeil(grp,rundBox(170,31,5,1.8,24,3),mG,0,20.5,107);
+ mTeil(grp,rundBox(14,30,132,1.8,24,3),mG,-s*78,20,38);
+ const zc=-66,B=75;
+ mTeil(grp,rundBox(3,86,B+2,1,24,2),mG,-s*70.6,48,zc);
+ mTeil(grp,rundBox(15,8,B+4,1.8,24,3),mG,-s*77.5,87,zc);mTeil(grp,rundBox(14,9,B+2,1,24,2),mG,-s*78,9.5,zc);
+ for(const z of [-1,1])mTeil(grp,rundBox(14,76,3,1,24,2),mG,-s*78,46,zc+z*37);
+ mTeil(grp,new THREE.BoxGeometry(.8,69,71),mW,-s*72.6,48.5,zc);
+ for(const y of [14.6,48.5,82.4])mTeil(grp,new THREE.BoxGeometry(11.5,1.5,71),mW,-s*78.6,y,zc);
+ for(const z of [-35,0,35])mTeil(grp,new THREE.BoxGeometry(11.5,69,1.5),mW,-s*78.6,48.5,zc+z);
+ const lf=new THREE.Group();lf.position.set(s*3,28,-96);grp.add(lf);
+ if(moebelOffen){lf.rotation.x=-24*Math.PI/180;
+  mTeil(grp,new THREE.BoxGeometry(141,.8,198),mS,s*3,6,3);mTeil(lf,new THREE.BoxGeometry(141,3,200),mS,0,-1.5,100);
+  for(const x of [-66,66]){const st=mTeil(grp,new THREE.BoxGeometry(2,2,62),mFarbe("#9aa0a8"),s*3+x,34,10);st.rotation.x=-.8;}
+ }
+ mTeil(lf,rundBox(140,18.5,199,5,24,4),mMat(MTX.stoffWeiss,"#ebe9e4",1),0,9.2,100);
+ mTeil(lf,rundBox(141,6,130,2.8,24,3),mMat(MTX.stoffBlau,"#27406f",1),0,20,134);
+ for(const x of [-34,34])mTeil(lf,rundBox(62,11,38,5,24,4),mMat(MTX.stoffWeiss,"#ebe9e4",1.04),x,23,24);
+}
 const MODELLE={
+ // Amazon Muskel Stauraumbett (B0HRYRJJXP), 219 x 170 x 91 cm, nach Maßbild und Fotos: dunkelgrauer Stoff, lange gepolsterte Rückwand,
+ // Kopfteil mit Ablage und LED, vier Würfelfächer (33,5 x 32 x 10 cm) in Walnussoptik, 14 cm breite Sitzkante, Liegefläche klappt am Fußende hoch.
+ "bett-muskel-140":{b:170,t:219,h:91,bau(grp){mBettMuskel(grp,1);}},
+ "bett-muskel-140-gedreht":{b:170,t:219,h:91,bau(grp){mBettMuskel(grp,-1);}},
  // Sconto Schlafsofa Nova (60405185), 178 x 85 x 100 cm, nach den Produktfotos: schwarzes Kunstleder, Klappsofa, hinter der Lehne eine Ablagefläche,
  // vier schräge schwarze Beine, 20 cm Bodenfreiheit. Zwei schwarze Kissen gehören dazu, das blaue und das senffarbene sind Deko-Idee.
  "sofa-nova":{b:178,t:100,h:85,bau(grp){
@@ -2571,6 +2601,7 @@ function moebelListe(){
 // ---- Warenkorb: Preisliste zum Auswählen, Summe, Bestellübersicht je Shop (Stand der Preise: 20.12.2026) ----
 const WK_STAND="20. bis 24.12.2026";
 const WK_SHOPS={
+ amazon:{name:"Amazon (Händler CENYIAN)",versandText:"Versand laut Seite gratis (Stand 24.12., Testadresse Berlin)"},
  sconto:{name:"Sconto",versand:59.99,versandText:"Spedition 59,99 € pro Bestellung, bis in die Wohnung. In Dresden-Nickern (Nickerner Weg 8) und Coswig gibt es Filialen, dort nach Abholung fragen."},
  scontobett:{name:"Sconto, Bett (Partnerversand)",versand:59,versandText:"Spedition 59 €, nur bis zur Bordsteinkante"},
  scontopaket:{name:"Sconto, Garderobe (Paketversand)",versand:7.9,versandText:"Paketversand 7,90 €"},
@@ -2589,8 +2620,7 @@ const WK_SHOPS={
 };
 const WK_LISTE=[
  {k:"Wichtige Möbel (günstige Auswahl)"},
- {id:"n-bett",name:"Bett Joel-Extra 140 × 200, Dunkelgrau/Eiche Artisan",preis:289,shop:"scontobett",liefer:"steht nicht auf der Seite",link:"https://www.sconto.de/artikel/40111276",hinweis:"Zwei Schubkästen, ohne Lattenrost. Laut Shop bis etwa 110 kg belastbar.",an:true},
- {id:"n-rost",name:"Rollrost Rolli 140 × 200",preis:33,shop:"poco",liefer:"nicht geprüft",link:"https://www.poco.de/p/rollrost-rolli-natur-liegeflaeche-b-l-ca-140x200cm-509519800",hinweis:"Fürs Bett Joel-Extra nötig, dort ist keiner dabei.",an:true},
+ {id:"n-bett-muskel",name:"Stauraumbett Muskel 140 × 200, grau/Walnussoptik",preis:390.3,shop:"amazon",liefer:"5.–7. Januar",link:"https://www.amazon.de/dp/B0HRYRJJXP",hinweis:"219 × 170 × 91 cm, Lattenrost dabei. Am 24.12. gab es zusätzlich einen 5-%-Coupon bis 31.12.",an:true},
  {id:"n-sofa",name:"Schlafsofa Nova, schwarz",preis:179,shop:"sconto",liefer:"ca. 4–7 Tage",link:"https://www.sconto.de/artikel/60405185",hinweis:"178 × 100 × 85 cm, Kunstleder, ohne Bettkasten.",an:true},
  {id:"n-wohnwand",name:"Wohnwand Avignon: Lowboard, Vitrine, Regalpaneel, Wandboard",preis:219.62,shop:"sconto",liefer:"ca. 4–7 Tage",link:"https://www.sconto.de/artikel/40201942",hinweis:"Online zum SparClub-Preis.",an:true},
  {id:"n-schrank",name:"Flurschrank Dalia 150, schwarz mit Lamellen und Spiegel",preis:369.51,shop:"sconto",liefer:"ca. 4–7 Tage",link:"https://www.sconto.de/artikel/40133296",hinweis:"150 × 198,5 × 55 cm. Online zum SparClub-Preis.",an:true},
@@ -2607,6 +2637,9 @@ const WK_LISTE=[
  {id:"badregal",name:"Überbauregal VCM Tubas, schwarz",preis:29.99,shop:"bauhaus",liefer:"3–4 Arbeitstage",link:"https://www.bauhaus.info/waschmaschinenregale/vcm-waschmaschinenregal-tubas/p/29875461"},
  {id:"waeschestaender",name:"Wäscheständer Leifheit Pegasus 150 Solid Slim",preis:36.09,shop:"otto",liefer:"4–5 Werktage"},
  {id:"robby",name:"Robby: MOVA E40 Ultra",preis:329,shop:"elektro",liefer:"1–3 Werktage",link:"https://www.guenstiger.de/Produkt/Mova/E40_Ultra.html"},
+ {k:"Anderes Bett zur Auswahl"},
+ {id:"b-joel",name:"Bett Joel-Extra 140 × 200, Dunkelgrau/Eiche Artisan",preis:289,shop:"scontobett",liefer:"steht nicht auf der Seite",link:"https://www.sconto.de/artikel/40111276",hinweis:"Zwei Schubkästen, ohne Lattenrost. Laut Shop bis etwa 110 kg belastbar."},
+ {id:"b-rost",name:"Rollrost Rolli 140 × 200",preis:33,shop:"poco",liefer:"nicht geprüft",link:"https://www.poco.de/p/rollrost-rolli-natur-liegeflaeche-b-l-ca-140x200cm-509519800",hinweis:"Fürs Bett Joel-Extra nötig, dort ist keiner dabei."},
  {k:"Bisherige Auswahl (teurer)"},
  {id:"alt-bett",name:"Bett CALLAO 140 × 200",preis:517.23,shop:"lomado",liefer:"19–21 Tage",link:"https://www.lomado.de/Bettgestell-140x200-cm-Eiche-Kopfteil-gepolstert-schwarz-CALLAO-161",hinweis:"Lattenrost mit Klappmechanismus ist dabei."},
  {id:"alt-sofa",name:"Sofa Sofnet Wood, schwarz",preis:439,shop:"otto",liefer:"ca. 4 Wochen, bis Bordsteinkante",link:"https://www.otto.de/p/sofnet-schlafsofa-wood-mit-schlaffunktion-und-bettkasten-bettsofa-mit-holzfuesse-und-wellenfeder-S0B7T0PO/?variationId=S0B7T0PO9HY7"},
