@@ -363,8 +363,8 @@ for(const r of [
   notiz:"120 x 42 x 48 cm auf Stubbarp-Beinen (10 cm, angenommen). Laut IKEA höchstens 16 kg Fernseher: Gewicht vor dem Kauf prüfen. An der Wand verankern."},
  {id:"sofa-saltmyran",name:"IKEA SALTMYRAN 2er-Sofa, blau",breite:147,tiefe:79,hoehe:80,boden:0,x:318.5,z:285.5,drehung:90,farbe:"#7b90a5",modell:"sofa-saltmyran",preis:"229,00 €",link:"https://www.ikea.com/de/de/p/saltmyran-2er-sofa-oereryd-blau-40618533/",
   notiz:"147 x 79 cm, Sitzhöhe 43, schwarze Füße 14 cm. Helles Graublau. Höhe 80 cm angenommen, steht nicht in der Quelle."},
- {id:"tisch-fisolo",name:"Couchtisch Fisolo rund, Nussbaum",breite:40,tiefe:40,hoehe:45,boden:0,x:234,z:285,drehung:0,farbe:"#5a4030",modell:"tisch-fisolo",preis:"69,15 €",link:"https://www.sconto.de/artikel/40323435",
-  notiz:"40 cm rund, 45 cm hoch, Säule bis zum Boden, bis 15 kg. Versand 5,99 €. Variante vor dem Bestellen prüfen."},
+ {id:"couchtisch-mossora",name:"Couchtisch Mossora rund mit Liftplatte",breite:68,tiefe:68,hoehe:48,boden:0,x:205,z:285.5,drehung:270,farbe:"#825a3b",modell:"couchtisch-mossora",preis:"119,99 €",link:"https://www.amazon.de/dp/B0G46TN9KJ",
+  notiz:"Amazon, 68 cm rund, 48 cm hoch, Platte hebt auf 64 cm. Trommelsockel bis zum Boden, Schiebetür mit schwarzem Griff, keine Rollen."},
  {id:"lack-1",name:"IKEA LACK Wandregal Nussbaum (1)",breite:110,tiefe:26,hoehe:5,boden:120,x:296,z:348,drehung:180,farbe:"#825a3b",gruppe:"g-regal",modell:"wandregal-lack",preis:"12,99 €",link:"https://www.ikea.com/de/de/p/lack-wandregal-braun-nussbaumnachbildung-70653327/",
   notiz:"110 x 26 x 5 cm an der Fensterwand, Unterkante 120 cm. Figuren nur angedeutet. Traglast und Wand prüfen."},
  {id:"lack-2",name:"IKEA LACK Wandregal Nussbaum (2)",breite:110,tiefe:26,hoehe:5,boden:155,x:296,z:348,drehung:180,farbe:"#825a3b",gruppe:"g-regal",modell:"wandregal-lack",preis:"12,99 €",link:"https://www.ikea.com/de/de/p/lack-wandregal-braun-nussbaumnachbildung-70653327/",
@@ -1373,14 +1373,6 @@ const MODELLE={
   const r=mTeil(grp,rundBox(127,44,16,6,20,4),m(1),0,57,-29);r.rotation.x=-.09;
   for(const x of [-67,67]){mTeil(grp,rundBox(13,46,79,5.5,20,4),m(1),x,37,0);
    for(const z of [-34,34]){const f=mTeil(grp,new THREE.CylinderGeometry(1.4,1.1,15,10),mS,x*.99,7.5,z);f.rotation.x=z>0?-.1:.1;}}
- }},
- // Couchtisch Fisolo: runde Säule, Tablettplatte 40 cm, mattes dunkles Nussbaum.
- "tisch-fisolo":{b:40,t:40,h:45,bau(grp){
-  const n=f=>mMat(MTX.nussbaum,"#5a4030",f);
-  mSchatten(grp,30,30);
-  mTeil(grp,new THREE.CylinderGeometry(13.5,13.5,40,36),n(.72),0,20,0);
-  mTeil(grp,new THREE.CylinderGeometry(20,20,3,44),n(.78),0,41.5,0);
-  const r=mTeil(grp,new THREE.TorusGeometry(19,1,10,44),n(.66),0,44,0);r.rotation.x=Math.PI/2;
  }},
  // IKEA LACK Wandregal 110 x 26 x 5, Nussbaum; kleine Klötzchen deuten Figuren an.
  "wandregal-lack":{b:110,t:26,h:5,bau(grp){
@@ -2825,7 +2817,6 @@ function moebelListe(){
 // ---- Warenkorb: Preisliste zum Auswählen, Summe, Bestellübersicht je Shop (Stand der Preise: 20.12.2026) ----
 const WK_STAND="20. bis 24.12.2026";
 const WK_SHOPS={
- scontoklein:{name:"Sconto, Couchtisch (Paketversand)",versand:5.99,versandText:"Versand 5,99 €"},
  amazonx:{name:"Amazon (verschiedene Händler)",versandText:"Versand steht auf der jeweiligen Seite"},
  amazon:{name:"Amazon (Händler CENYIAN)",versandText:"Versand laut Seite gratis (Stand 24.12., Testadresse Berlin)"},
  sconto:{name:"Sconto",versand:59.99,versandText:"Spedition 59,99 € pro Bestellung, bis in die Wohnung. In Dresden-Nickern (Nickerner Weg 8) und Coswig gibt es Filialen, dort nach Abholung fragen."},
@@ -2849,7 +2840,7 @@ const WK_LISTE=[
  {id:"w-bett-muskel",name:"Stauraumbett Muskel 140 × 200, grau/Walnussoptik",preis:390.3,shop:"amazon",liefer:"5.–7. Januar",link:"https://www.amazon.de/dp/B0HRYRJJXP",hinweis:"219 × 170 × 91 cm, Lattenrost dabei. Am 24.12. gab es zusätzlich einen 5-%-Coupon bis 31.12.",an:true},
  {id:"w-sofa",name:"IKEA SALTMYRAN 2er-Sofa, blau",preis:229,shop:"ikea",liefer:"nicht geprüft",link:"https://www.ikea.com/de/de/p/saltmyran-2er-sofa-oereryd-blau-40618533/",hinweis:"147 × 79 cm, Füße 14 cm.",an:true},
  {id:"w-besta120",name:"IKEA BESTÅ TV-Bank 120, schwarzbraun/Nussbaum",preis:130,shop:"ikea",liefer:"nicht geprüft",link:"https://www.ikea.com/de/de/p/besta-tv-bank-mit-tueren-schwarzbraun-lappviken-stubbarp-braun-nussbaumnachbildung-s39612103/",hinweis:"120 × 42 × 48 cm mit Beinen. Für Fernseher bis 16 kg.",an:true},
- {id:"w-tisch",name:"Couchtisch Fisolo rund, Nussbaum",preis:69.15,shop:"scontoklein",liefer:"nicht geprüft",link:"https://www.sconto.de/artikel/40323435",hinweis:"40 cm rund, 45 cm hoch.",an:true},
+ {id:"w-tisch-mossora",name:"Couchtisch Mossora rund mit Liftplatte",preis:119.99,shop:"amazonx",liefer:"siehe Produktseite",link:"https://www.amazon.de/dp/B0G46TN9KJ",hinweis:"68 cm rund, 48 bis 64 cm hoch.",an:true},
  {id:"w-lack",name:"3 × IKEA LACK Wandregal Nussbaum 110",preis:38.97,shop:"ikea",liefer:"nicht geprüft",link:"https://www.ikea.com/de/de/p/lack-wandregal-braun-nussbaumnachbildung-70653327/",hinweis:"Je 110 × 26 × 5 cm, 12,99 € das Stück.",an:true},
  {id:"w-hocker",name:"IKEA KJUGE Hocker, dunkelgrau",preis:9.99,shop:"ikea",liefer:"nicht geprüft",link:"https://www.ikea.com/de/de/p/kjuge-hocker-mit-aufbewahrung-knisa-dunkelgrau-90531900/",hinweis:"38 cm, 33 cm hoch, mit Aufbewahrung.",an:true},
  {id:"w-teppich",name:"IKEA VÄXELFEL Teppich blau 160 × 230",preis:59.99,shop:"ikea",liefer:"nicht geprüft",link:"https://www.ikea.com/de/de/p/vaexelfel-teppich-kurzflor-blau-20638706/",hinweis:"Kurzflor mit Wellenmuster.",an:true},
