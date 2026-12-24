@@ -342,7 +342,7 @@ const S={moebel:{},gruppen:{},offen:{},weg:{},wegOffen:{},bestaetigt:{},einst:{n
 let moebelOffen=false;
 // Einzeln geöffnete Möbel (Antippen öffnet und schließt). moebelOffen gilt nur während des Baus eines Modells.
 const offenIds=new Set();
-const OFFEN_MODELLE=["bett-muskel-140","bett-muskel-140-gedreht","bett-joel-140","bett-callao-140","couchtisch-trendwerk","couchtisch-woltu","schrank-lamellen-150","schrank-nata-150"];
+const OFFEN_MODELLE=["sofa-ablage-liege","tvwand-merax","couchtisch-rund","garderobe-bank-100","bett-muskel-140","bett-muskel-140-gedreht","bett-joel-140","bett-callao-140","couchtisch-trendwerk","couchtisch-woltu","schrank-lamellen-150","schrank-nata-150"];
 const kannAuf=d=>!!d&&!d.abgelegt&&(Object.prototype.hasOwnProperty.call(OFFEN,d.id)||OFFEN_MODELLE.includes(d.modell));
 let laufPos=null,lokalOk=true;
 (function laden(){
@@ -357,32 +357,32 @@ let laufPos=null,lokalOk=true;
 })();
 S.moebel={};S.gruppen={};S.offen={};S.weg={};S.wegOffen={};S.bestaetigt={};
 for(const r of [
- {id:"sofa-nova",name:"Schlafsofa Nova, schwarz",breite:178,tiefe:100,hoehe:85,boden:0,x:370,z:180.5,drehung:270,farbe:"#22242a",modell:"sofa-nova",preis:"179,00 €",link:"https://www.sconto.de/artikel/60405185",
-  notiz:"Sconto Schlafsofa Nova, schwarzes Kunstleder, 178 x 100 x 85 cm, Liegefläche 111 x 180 cm, 20 cm Bodenfreiheit, bis 200 kg. Kein Bettkasten. Rückseite ist bezogen, kann frei im Raum stehen (Stand 24.12.2026)."},
- {id:"bett-muskel",name:"Stauraumbett Muskel 140 x 200",breite:170,tiefe:219,hoehe:91,boden:0,x:111.5,z:87,drehung:270,farbe:"#4b4a4f",modell:"bett-muskel-140",preis:"390,30 €",link:"https://www.amazon.de/dp/B0HRYRJJXP",
-  notiz:"Amazon, Marke Muskel, 219 x 170 x 91 cm, grauer Stoff mit Walnussoptik, Lattenrost dabei, ohne Matratze. Liegefläche klappt am Fußende hoch, Kopfteil mit LED und USB, links oder rechts montierbar. Die vier Würfelfächer zeigen zum Schreibtischstuhl und sind frei erreichbar (Stand 24.12.2026)."},
- {id:"lowboard-avignon",name:"Wohnwand Avignon: Lowboard",breite:187.6,tiefe:40.1,hoehe:51.8,boden:0,x:560.9,z:209.2,drehung:90,farbe:"#c6a06c",gruppe:"g-tv",modell:"avignon-lowboard",preis:"219,62 € (ganzes Set)",link:"https://www.sconto.de/artikel/40201942",
-  notiz:"Sconto Wohnwand Avignon: Lowboard, Vitrine, Regalpaneel und Wandboard zusammen 219,62 € (SparClub-Preis). Eiche mit Schwarz. Füße nach Foto etwa 10 cm hoch, für viele Saugroboter zu knapp (Stand 24.12.2026)."},
- {id:"fernseher",name:"Fernseher (124 x 72 cm)",breite:124,tiefe:24,hoehe:75.5,boden:51.8,x:560.7,z:180.5,drehung:90,farbe:"#131416",gruppe:"g-tv",modell:"tv-124",
+ {id:"sofa-ablage",name:"Schlafsofa Cord schwarz mit Ablage",breite:202,tiefe:84,hoehe:81,boden:0,x:322,z:236,drehung:270,farbe:"#26272c",gruppe:"g-sofa",modell:"sofa-ablage",preis:"476,00 €",link:"https://www.amazon.de/dp/B0HRDZCJ51",
+  notiz:"Amazon, 202 x 84 cm (am Liegeteil 142 tief), 81 cm hoch, schwarzer Cord. Ablage in Holzoptik in der Rückenlehne, ausziehbar, Stauraum unter dem Liegeteil, USB und klappbare Getränkehalter. Das Kabel geht am Sofaende direkt zur Steckdose an der Fensterwand (etwa 24 cm) und kreuzt keinen Laufweg. Noch keine Bewertungen (24.12.2026)."},
+ {id:"sofa-ablage-liege",name:"Liegeteil vom Schlafsofa",breite:64,tiefe:58,hoehe:43,boden:0,x:393,z:179,drehung:270,farbe:"#26272c",gruppe:"g-sofa",modell:"sofa-ablage-liege",
+  notiz:"Gehört zum Schlafsofa. Klappt hoch, darunter ist Stauraum."},
+ {id:"bett-muskel",name:"Stauraumbett Muskel 140 x 200",breite:170,tiefe:219,hoehe:91,boden:0,x:87,z:111.5,drehung:0,farbe:"#4b4a4f",modell:"bett-muskel-140-gedreht",preis:"390,30 €",link:"https://www.amazon.de/dp/B0HRYRJJXP",
+  notiz:"Amazon, Marke Muskel, 219 x 170 x 91 cm, grauer Stoff mit Walnussoptik, Lattenrost dabei, ohne Matratze. Liegefläche klappt am Fußende hoch, Kopfteil mit LED und USB, links oder rechts montierbar. Steht mit dem Kopf an der Türwand, hinter der offenen Zimmertür. Würfelfächer und Fußende sind frei (Stand 24.12.2026)."},
+ {id:"tvwand-merax",name:"TV-Wand Merax, Eiche/Schwarz",breite:180,tiefe:30,hoehe:45,boden:0,x:566,z:216,drehung:90,farbe:"#c6a06c",gruppe:"g-tv",modell:"tvwand-merax",preis:"136,90 €",link:"https://www.amazon.de/dp/B0HSCKX6CV",
+  notiz:"Amazon, 180 x 30 x 170 cm. Der Fernseher steht einfach auf dem Lowboard (bis 45 kg). Regalpaneel und Wandbrett werden an der Wand festgeschraubt. Warmes Licht unter dem Wandbrett, per App steuerbar."},
+ {id:"tvwand-paneel",name:"TV-Wand Merax: Regalpaneel",breite:40,tiefe:20,hoehe:125,boden:45,x:571,z:146,drehung:90,farbe:"#c6a06c",gruppe:"g-tv",modell:"tvwand-merax-paneel",
+  notiz:"Gehört zur TV-Wand, wird an der Wand festgeschraubt."},
+ {id:"tvwand-brett",name:"TV-Wand Merax: Wandbrett mit Licht",breite:140,tiefe:20,hoehe:2.4,boden:152.6,x:571,z:236,drehung:90,farbe:"#1c1c1f",gruppe:"g-tv",modell:"tvwand-merax-brett",
+  notiz:"Gehört zur TV-Wand, wird an der Wand festgeschraubt. Unten warmes Licht."},
+ {id:"fernseher",name:"Fernseher (124 x 72 cm)",breite:124,tiefe:24,hoehe:75.5,boden:45,x:566,z:236,drehung:90,farbe:"#131416",gruppe:"g-tv",modell:"tv-124",
   notiz:"Maße wie angegeben: 124 breit, 72 hoch, 5 dick, Füße 3,5 hoch und 24 tief. Form der Füße angenommen."},
- {id:"schreibtisch",name:"Schreibtisch (160 x 80)",breite:160,tiefe:80,hoehe:75,boden:0,x:142,z:302,drehung:180,farbe:"#1f2024",gruppe:"g-pc",modell:"schreibtisch-160",
-  notiz:"Nach Foto: schwarze Platte 160 x 80 cm. Höhe und Gestell angenommen. Steht vor dem Fenster, etwa 5 cm vor der Heizung."},
- {id:"monitor-links",name:"Monitor links (32 Zoll angenommen)",breite:71.4,tiefe:20,hoehe:56,boden:75,x:186,z:326,drehung:180,farbe:"#151618",gruppe:"g-pc",modell:"monitor-32",
+ {id:"schreibtisch",name:"Schreibtisch (160 x 80)",breite:160,tiefe:80,hoehe:75,boden:0,x:502,z:44,drehung:0,farbe:"#1f2024",gruppe:"g-pc",modell:"schreibtisch-160",
+  notiz:"Nach Foto: schwarze Platte 160 x 80 cm. Höhe und Gestell angenommen. Steht in der Ecke neben der Zimmertür, Steckdose direkt daneben. Die Heizung bleibt frei."},
+ {id:"monitor-links",name:"Monitor links (32 Zoll angenommen)",breite:71.4,tiefe:20,hoehe:56,boden:75,x:458,z:20,drehung:0,farbe:"#151618",gruppe:"g-pc",modell:"monitor-32",
   notiz:"Nach Foto, Größe angenommen."},
- {id:"monitor-rechts",name:"Monitor rechts, gebogen (27 Zoll angenommen)",breite:61,tiefe:22,hoehe:53,boden:75,x:117,z:326,drehung:180,farbe:"#151618",gruppe:"g-pc",modell:"monitor-27-gebogen",
+ {id:"monitor-rechts",name:"Monitor rechts, gebogen (27 Zoll angenommen)",breite:61,tiefe:22,hoehe:53,boden:75,x:527,z:20,drehung:0,farbe:"#151618",gruppe:"g-pc",modell:"monitor-27-gebogen",
   notiz:"Nach Foto, Größe angenommen."},
- {id:"pc",name:"PC",breite:22,tiefe:46,hoehe:48,boden:75,x:73,z:317,drehung:180,farbe:"#141518",gruppe:"g-pc",modell:"pc-tower",
+ {id:"pc",name:"PC",breite:22,tiefe:46,hoehe:48,boden:75,x:571,z:29,drehung:0,farbe:"#141518",gruppe:"g-pc",modell:"pc-tower",
   notiz:"Nach Foto, steht auf dem Schreibtisch. Größe angenommen."},
- {id:"vitrine-avignon",name:"Wohnwand Avignon: Vitrine",breite:66,tiefe:40.1,hoehe:128.6,boden:0,x:560.9,z:79.4,drehung:90,farbe:"#c6a06c",modell:"avignon-vitrine",link:"https://www.sconto.de/artikel/40201942",
-  notiz:"Gehört zur Wohnwand Avignon (Preis beim Lowboard). 66 x 128,6 x 40,1 cm, drei Fächer hinter einer Tür, das mittlere mit Glas (Stand 24.12.2026)."},
- {id:"wandboard-avignon",name:"Wohnwand Avignon: Wandboard",breite:130,tiefe:18,hoehe:24.2,boden:133,x:572,z:180.5,drehung:90,farbe:"#c6a06c",gruppe:"g-bretter",modell:"avignon-wandboard",link:"https://www.sconto.de/artikel/40201942",
-  notiz:"Gehört zur Wohnwand Avignon (Preis beim Lowboard). 130 x 24,2 x 18 cm, hängt über dem Fernseher und muss gebohrt werden. Höhe frei wählbar."},
- {id:"regal-avignon",name:"Wohnwand Avignon: Regalpaneel",breite:57.3,tiefe:19,hoehe:115.2,boden:51.8,x:571.5,z:274.4,drehung:90,farbe:"#c6a06c",gruppe:"g-bretter",modell:"avignon-regal",link:"https://www.sconto.de/artikel/40201942",
-  notiz:"Gehört zur Wohnwand Avignon (Preis beim Lowboard). 57,3 x 115,2 x 19 cm, drei Ablagen, steht rechts neben dem Fernseher auf dem Lowboard. Kann man auch weglassen."},
  {id:"flur-schrank",name:"Schwebetürenschrank Dalia 150, schwarz",breite:150,tiefe:55,hoehe:198.5,boden:0,x:378.5,z:-95,drehung:90,farbe:"#18191c",modell:"schrank-lamellen-150",preis:"369,51 €",link:"https://www.sconto.de/artikel/40133296",
   notiz:"Sconto Schwebetürenschrank Dalia, 150 x 198,5 x 55 cm, Schwarz, eine Tür mit Lamellen in Asteiche, eine mit Spiegel, 4 Böden und eine Kleiderstange, Sockel 10 cm. Online zum SparClub-Preis. Steht am Pfeiler, bis zur Wand zum Wohnzimmer bleiben etwa 10 cm. Lage des Lichtschalters nachmessen (Stand 24.12.2026)."},
- {id:"flur-garderobe",name:"Garderobe Eiche Artisan 90 mit Spiegel",breite:90,tiefe:33,hoehe:190,boden:0,x:245,z:-173,drehung:270,farbe:"#c6a06c",modell:"garderobe-sconto-90",preis:"180,00 €",link:"https://www.sconto.de/artikel/40363783",
-  notiz:"Sconto Garderobe, 90 x 190 x 33 cm, Eiche Artisan: offene Seite mit Kleiderstange, Spiegeltür mit Fächern, unten Klappe und Schuhfächer, laut Shop für etwa 16 Paar Schuhe. Mittig an der linken Flurwand (Stand 24.12.2026)."},
+ {id:"flur-garderobe",name:"Garderobe mit Sitzbank und Spiegel",breite:100,tiefe:38,hoehe:185,boden:0,x:247.5,z:-173,drehung:270,farbe:"#c6a06c",modell:"garderobe-bank-100",preis:"180,97 €",link:"https://www.amazon.de/dp/B0FXV5VKCV",
+  notiz:"Amazon, 100 x 38 x 185 cm. Gepolsterte Sitzbank mit Schuhfach, Haken, Hutablage, Spiegel und kleines Schränkchen. Eichenoptik mit Schwarz."},
  {id:"bad-waschmaschine",name:"Waschmaschine Hisense WF3S8043BB3, schwarz",breite:59.5,tiefe:51,hoehe:84.5,boden:2.4,x:183,z:-230,drehung:180,farbe:"#2a2b2f",gruppe:"g-wm",modell:"waschmaschine-hisense",preis:"339,00 €",link:"https://www.homeofkitchen.shop/haushaltsgeraete/Hisense-Gorenje/Hisense-Markenshop/Hisense-Waeschepflege/WF3S8043BB3.html",
   notiz:"Waschmaschine im Bad neben dem Waschbecken, Frischwasser vorhanden, Siphon muss getauscht werden. Steht auf 4 McFilter Schwingungsdämpfern (6,5 cm Durchmesser, 2,4 cm hoch, schwarz, Amazon B0CS3CN3WG)."},
  {id:"bad-regal",name:"Überbauregal VCM Tubas schwarz",breite:67.5,tiefe:25,hoehe:72,boden:88,x:184.25,z:-211.5,drehung:180,farbe:"#1b1c1f",gruppe:"g-wm",modell:"ueberbauregal-tubas",preis:"29,99 €",link:"https://www.bauhaus.info/waschmaschinenregale/vcm-waschmaschinenregal-tubas/p/29875461",
@@ -409,18 +409,24 @@ for(const r of [
   notiz:"Verdunkelungsrollo mit Kassette und Seitenschienen auf dem Türflügel, geht beim Öffnen mit. Größe nach Messung."},
  {id:"pl-fest",name:"Rollo anthrazit festes Glas (Idee)",breite:50,hoehe:215,boden:10,x:390.5,z:357.5,gruppe:"g-plissee",modell:"rollo-kassette",farbe:"#2b2d31",drehung:180,tiefe:5,link:"https://www.kaufland.de/product/433192218/",
   notiz:"Festes Glasteil: Kassette und Schienen werden auf den Rahmen geklebt. Größe nach Messung."},
- {id:"deko-teppich",name:"Teppich blau (Idee)",breite:120,tiefe:160,hoehe:1,boden:0,x:480,z:180.5,drehung:0,farbe:"#2f4b7c",modell:"teppich-blau",gruppe:"g-deko",
-  notiz:"Farbidee: flacher blauer Teppich unter dem Couchtisch, etwa 120 x 160 cm, Kurzflor mit flacher Kante, damit der Saugroboter drüberfährt."},
- {id:"deko-laeufer",name:"Läufer blau hinter dem Sofa (Idee)",breite:65,tiefe:200,hoehe:1,boden:0,x:286.5,z:195,drehung:0,farbe:"#2f4b7c",modell:"teppich-blau",gruppe:"g-deko",
+ {id:"p-gross",name:"Pflanze am Fenster (Idee)",breite:45,tiefe:45,hoehe:110,boden:0,x:42,z:312,drehung:0,farbe:"#3f6b3a",modell:"pflanze-gross",gruppe:"g-deko",
+  notiz:"Platz für eigene Pflanzen, Fensterplatz mit viel Licht."},
+ {id:"p-klein-1",name:"Pflanze auf dem Fensterbrett (Idee)",breite:11,tiefe:11,hoehe:20,boden:90,x:85,z:349,drehung:0,farbe:"#3f6b3a",modell:"pflanze-klein",gruppe:"g-deko",
+  notiz:"Platz für eigene Pflanzen, Fensterplatz mit viel Licht."},
+ {id:"p-klein-2",name:"Pflanze auf dem Fensterbrett (Idee)",breite:11,tiefe:11,hoehe:20,boden:90,x:142,z:349,drehung:0,farbe:"#3f6b3a",modell:"pflanze-klein",gruppe:"g-deko",
+  notiz:"Platz für eigene Pflanzen, Fensterplatz mit viel Licht."},
+ {id:"p-klein-3",name:"Pflanze auf dem Fensterbrett (Idee)",breite:11,tiefe:11,hoehe:20,boden:90,x:205,z:349,drehung:0,farbe:"#3f6b3a",modell:"pflanze-klein",gruppe:"g-deko",
+  notiz:"Platz für eigene Pflanzen, Fensterplatz mit viel Licht."},
+ {id:"deko-laeufer",name:"Läufer blau neben dem Bett (Idee)",breite:65,tiefe:200,hoehe:1,boden:0,x:226,z:200,drehung:0,farbe:"#2f4b7c",modell:"teppich-blau",gruppe:"g-deko",
   notiz:"Idee: Läufer etwa 65 x 200 cm im Gang zwischen KALLAX und Sofarücken (Gang etwa 69 cm breit). Liegt außerhalb vom Schwenkbereich der Zimmertür. Kein bestimmtes Produkt."},
- {id:"stuhl-gaming",name:"Gaming-Stuhl Secretlab TITAN Evo (Idee: Pokémon Gengar Edition)",breite:70,tiefe:70,hoehe:135,boden:0,x:142,z:226,drehung:0,farbe:"#2a1f38",modell:"gaming-stuhl",link:"https://animecorner.me/secretlab-reveals-pokemon-titan-evo-gaming-chairs-with-pikachu-gengar-and-eevee-editions/",
+ {id:"stuhl-gaming",name:"Gaming-Stuhl Secretlab TITAN Evo (Idee: Pokémon Gengar Edition)",breite:70,tiefe:70,hoehe:135,boden:0,x:502,z:121,drehung:180,farbe:"#2a1f38",modell:"gaming-stuhl",link:"https://animecorner.me/secretlab-reveals-pokemon-titan-evo-gaming-chairs-with-pikachu-gengar-and-eevee-editions/",
   notiz:"Idee für den Schreibtisch: Secretlab TITAN Evo. Zu Overlord, Slime oder SAO gibt es keine Edition, deshalb Pokémon; die Gengar Edition ist dunkel und passt zu den schwarzen Akzenten. Preis nicht in der Summe."},
- {id:"robby-station",name:"Robby-Station (Platz)",breite:40,tiefe:45,hoehe:45,boden:0,x:258,z:338.5,drehung:180,farbe:"#1d1e21",modell:"robby-station",
+ {id:"robby-station",name:"Robby-Station (Platz)",breite:40,tiefe:45,hoehe:45,boden:0,x:256,z:338.5,drehung:180,farbe:"#1d1e21",modell:"robby-station",
   notiz:"Platz für die Saug-Wisch-Station an der Fensterwand, neben der Heizung. Kabel an der Wand entlang zur Steckdose (etwa 26 cm neben dem Balkontür-Rahmen, 20 cm hoch, rund 60 cm entfernt). Davor bleiben 50 cm frei zum Anfahren."},
- {id:"waeschestaender",name:"Wäscheständer Leifheit Pegasus 150 Solid Slim (zusammengeklappt)",breite:54.5,tiefe:7,hoehe:94.5,preis:"36,09 €",boden:0,x:556.5,z:17,drehung:0,farbe:"#cfd3d8",modell:"waeschestaender-zu",
-  notiz:"Flügel-Wäscheständer, zusammengeklappt in der 46-cm-Lücke zwischen Vitrine und Wand. Zum Trocknen rausholen und im Raum aufstellen, im Winter am besten vor die Heizung und oft stoßlüften. Zusammengeklappt 94,5 x 54,5 x 7 cm, aufgebaut 157 x 55 x 87 cm, 15 m Leine, standfest auch draußen. Schwarze Version (Black) gibt es z. B. bei Otto. Den Stecker vom Verteiler unten an der Steckdose nicht einquetschen."},
- {id:"couchtisch-lift",name:"Couchtisch TREND WERK Lift, Eiche Artisan",breite:92,tiefe:50,hoehe:45,boden:1,x:480,z:180.5,drehung:90,farbe:"#c6a06c",modell:"couchtisch-trendwerk",preis:"110,00 €",link:"https://www.otto.de/p/trend-werk-couchtisch-lift-sofatisch-mit-metallfuessen-und-stauraum-92-50-cm-45-65-cm-hoehenverstellbar-verstecktem-fach-offener-ablage-S08KG05P/?variationId=SJNUWNU3FB4X",
-  notiz:"TREND WERK Lift-Sofatisch, Farbe Eiche Artisan wählen. 92 x 50 cm, Platte fährt von 45 auf 65 cm hoch und zum Sofa hin. Verstecktes Fach 10 cm, offene Ablage 14 cm, schwarze Metallfüße 15 cm (Robby passt darunter), 26,5 kg, keine Rollen. Preis zzgl. Versand, 30 Tage Rückgabe, noch keine Bewertungen (OTTO, Stand 19.12.2026)."},
+ {id:"waeschestaender",name:"Wäscheständer Leifheit Pegasus 150 Solid Slim (zusammengeklappt)",breite:54.5,tiefe:7,hoehe:94.5,preis:"36,09 €",boden:0,x:7,z:300,drehung:90,farbe:"#cfd3d8",modell:"waeschestaender-zu",
+  notiz:"Flügel-Wäscheständer, zusammengeklappt an der linken Wand neben dem Fenster. Zum Trocknen rausholen und im Raum aufstellen, im Winter am besten vor die Heizung und oft stoßlüften. Zusammengeklappt 94,5 x 54,5 x 7 cm, aufgebaut 157 x 55 x 87 cm, 15 m Leine, standfest auch draußen. Schwarze Version (Black) gibt es z. B. bei Otto. Den Stecker vom Verteiler unten an der Steckdose nicht einquetschen."},
+ {id:"couchtisch-rund",name:"Couchtisch rund mit Hubplatte",breite:68,tiefe:68,hoehe:48.5,boden:0,x:402,z:264,drehung:270,farbe:"#c6a06c",modell:"couchtisch-rund",preis:"124,99 €",link:"https://www.amazon.de/dp/B0G473HFXQ",
+  notiz:"Amazon (Mossora), 68 cm rund, Platte hebt von 48 auf 64 cm. Geheimfach unter der Platte, dazu zwei Fächer hinter einer Schiebetür. Keine Rollen, steht bis zum Boden."},
  {id:"k-platte-hinten",name:"Arbeitsplatte hinten (neu, Holzoptik)",breite:218,tiefe:60,hoehe:3,boden:85,x:109,z:-131.4,drehung:0,farbe:"#c6a06c",modell:"k-platte-218",gruppe:"g-kueche",
   notiz:"Neue Arbeitsplatte in Holzoptik, auf Maß zugeschnitten, mit Ausschnitt fürs Becken."},
  {id:"k-platte-links",name:"Arbeitsplatte links (neu, Holzoptik)",breite:31.4,tiefe:60,hoehe:3,boden:85,x:30,z:-85.7,drehung:270,farbe:"#c6a06c",modell:"k-platte-31",gruppe:"g-kueche",
@@ -441,7 +447,7 @@ S.gruppen["g-plissee"]=saeubereGruppe({id:"g-plissee",name:"Rollos"},"g-plissee"
 S.gruppen["g-kueche"]=saeubereGruppe({id:"g-kueche",name:"Küche (Entwurf)"},"g-kueche");
 S.gruppen["g-wm"]=saeubereGruppe({id:"g-wm",name:"Waschmaschine mit Regal"},"g-wm");
 S.gruppen["g-bretter"]=saeubereGruppe({id:"g-bretter",name:"Wandboard und Regalpaneel"},"g-bretter");
-for(const g of [{id:"g-tv",name:"Fernseher mit Lowboard"},{id:"g-pc",name:"Schreibtisch-Platz"}])S.gruppen[g.id]=saeubereGruppe(g,g.id);
+for(const g of [{id:"g-tv",name:"Fernseher mit TV-Wand"},{id:"g-sofa",name:"Schlafsofa"},{id:"g-pc",name:"Schreibtisch-Platz"}])S.gruppen[g.id]=saeubereGruppe(g,g.id);
 function sichere(){try{localStorage.setItem(KEY,JSON.stringify({m:S.moebel,g:S.gruppen,o:S.offen,w:S.weg,wo:S.wegOffen,b:S.bestaetigt,e:S.einst,p:laufPos}));}catch(e){lokalOk=false;}}
 
 
@@ -1273,6 +1279,92 @@ function mBettMuskel(grp,s){
  for(const x of [-34,34])mTeil(lf,rundBox(62,11,38,5,24,4),mMat(MTX.stoffWeiss,"#ebe9e4",1.04),x,23,24);
 }
 const MODELLE={
+ // Amazon Cord-Schlafsofa mit Ablage (B0HRDZCJ51), nach Maßbild und Fotos: 202 breit, 84 tief, 81 hoch, Ablage in dunkler Holzoptik mit Licht
+ // in der Rückenlehne, 12 cm Armlehnen. Der Liegeteil (vom Betrachter rechts) ragt bis 142 cm vor und ist ein eigener Eintrag.
+ "sofa-ablage":{b:202,t:84,h:81,bau(grp){
+  const mC=mFarbe("#26272c"),mC2=mFarbe("#1e1f23"),mH=mFarbe("#5e4232"),mHI=mFarbe("#4e3122"),mL=new THREE.MeshBasicMaterial({color:0xf3b869}),mB=mFarbe("#121214");
+  mSchatten(grp,202,84);
+  for(const x of [-94,94])for(const z of [-36,36])mTeil(grp,new THREE.CylinderGeometry(2.4,2.1,6,12),mB,x,3,z);
+  mTeil(grp,rundBox(178,20,72,2.5,24,3),mC2,0,16,5);
+  mTeil(grp,rundBox(178,17,58,4.5,24,4),mC,0,34.5,12.5);
+  for(let i=1;i<44;i++)mTeil(grp,new THREE.BoxGeometry(.5,.4,54),mC2,-89+i*4.05,43.1,13);
+  mTeil(grp,rundBox(178,34,10,3.5,24,4),mC,0,50,-19);
+  mTeil(grp,rundBox(178,62,4,1,24,2),mC2,0,37,-39.5);
+  mTeil(grp,new THREE.BoxGeometry(178,2,20),mH,0,80,-31);mTeil(grp,new THREE.BoxGeometry(178,1.6,18),mH,0,65.5,-31);
+  mTeil(grp,new THREE.BoxGeometry(178,15,1),mHI,0,72.6,-39);
+  for(const x of [-88.4,-30,30,88.4])mTeil(grp,new THREE.BoxGeometry(1.6,14,18),mH,x,72.6,-31);
+  mTeil(grp,new THREE.BoxGeometry(174,.7,.7),mL,0,78.6,-37.6);
+  for(const q of [-1,1]){mTeil(grp,rundBox(12,56,82,4,24,4),mC,q*95,33.5,0);mTeil(grp,rundBox(12,30,24,4,24,4),mC,q*95,65,-29);
+   const k=mTeil(grp,rundBox(44,42,12,5,16,4),q<0?mC:mMat(MTX.stoffBlau,"#27406f",1),q*62,60,-7);k.rotation.x=-.3;k.rotation.z=-q*.12;}
+ }},
+ "sofa-ablage-liege":{b:64,t:58,h:43,bau(grp){
+  const mC=mFarbe("#26272c"),mC2=mFarbe("#1e1f23"),mB=mFarbe("#121214");
+  mSchatten(grp,64,58);
+  for(const x of [-28,28])mTeil(grp,new THREE.CylinderGeometry(2.4,2.1,6,12),mB,x,3,24);
+  const O=moebelOffen;
+  if(O){for(const x of [-31,31])mTeil(grp,new THREE.BoxGeometry(2,20,58),mC2,x,16,0);mTeil(grp,new THREE.BoxGeometry(64,20,2),mC2,0,16,28);mTeil(grp,new THREE.BoxGeometry(62,1,56),mC2,0,7,0);}
+  else mTeil(grp,rundBox(64,20,58,2.5,24,3),mC2,0,16,0);
+  const g=new THREE.Group();g.position.set(0,26,-29);if(O)g.rotation.x=-1.1;grp.add(g);
+  mTeil(g,rundBox(64,17,59,4.5,24,4),mC,0,8.5,29);
+  for(let i=1;i<16;i++)mTeil(g,new THREE.BoxGeometry(.5,.4,54),mC2,-32+i*4.05,17.1,29);
+ }},
+ // Amazon Merax TV-Wohnwand (B0HSCKX6CV), 180 x 30 x 170 cm nach Maßbild: Lowboard 45 hoch, links Regalpaneel 40 breit, oben Wandbrett mit warmem Licht.
+ "tvwand-merax":{b:180,t:30,h:45,bau(grp){
+  const CM=90,mE=mMat(MTX.artisan,"#c6a06c",1),mI=mMat(MTX.artisan,"#c6a06c",.72),mS=mFarbe("#1c1c1f"),_=0;
+  mSchatten(grp,180,30);
+  mTeil(grp,rundBox(180,1.8,30,.2,CM,1),mE,0,44.1,0);mTeil(grp,rundBox(180,1.8,29,.2,CM,1),mE,0,.9,0);
+  for(const x of [-89.1,-47.4,89.1])mTeil(grp,rundBox(1.8,42,29,.2,CM,1,true),mE,x,22.2,0);
+  for(const x of [-28,30])mTeil(grp,rundBox(1.8,15,28,.2,CM,1,true),mE,x,35.6,0);
+  mTeil(grp,new THREE.BoxGeometry(178,42,.8),mI,0,22.2,-14.2);
+  mTeil(grp,rundBox(135,1.8,28,.2,CM,1),mE,21,28,0);
+  for(const x of [-13.2,55]){if(moebelOffen){const k=new THREE.Group();k.position.set(x,2,14);k.rotation.x=1.45;grp.add(k);mTeil(k,rundBox(67,25.5,1.8,.2,CM,1),mS,0,12.7,0);}
+   else mTeil(grp,rundBox(67,25.5,1.8,.2,CM,1),mS,x,14.6,14);}
+  mTeil(grp,rundBox(1.8,25,27,.2,CM,1,true),mE,21,14.6,-1);
+ }},
+ "tvwand-merax-paneel":{b:40,t:20,h:125,bau(grp){
+  const CM=90,mE=mMat(MTX.artisan,"#c6a06c",1),mS=mFarbe("#1c1c1f");
+  mTeil(grp,rundBox(40,125,1.6,.2,CM,1,true),mE,0,62.5,-9.2);
+  for(const x of [-15,-8,0,8,15])mTeil(grp,new THREE.BoxGeometry(.9,125,.5),mS,x,62.5,-8.2);
+  for(const y of [36,72])mTeil(grp,rundBox(40,1.8,18,.2,CM,1),mS,0,y,0);
+  mTeil(grp,rundBox(40,1.8,20,.2,CM,1),mS,0,109,0);
+ }},
+ "tvwand-merax-brett":{b:140,t:20,h:2.4,bau(grp){
+  mTeil(grp,rundBox(140,1.8,20,.2,90,1),mFarbe("#1c1c1f"),0,1.5,0);
+  mTeil(grp,new THREE.BoxGeometry(138,.6,.8),new THREE.MeshBasicMaterial({color:0xf6b45c}),0,.3,-8.4);
+  const W=new THREE.Mesh(new THREE.PlaneGeometry(138,46),new THREE.MeshBasicMaterial({color:0xffc070,transparent:true,opacity:.2,depthWrite:false}));W.position.set(0,-23.5,-9.6);grp.add(W);
+ }},
+ // Amazon Mossora runder Couchtisch (B0G473HFXQ): Platte 68, Korpus 58, 48 hoch, Platte hebt auf 64 cm. Geriffelt, mit Schiebetür.
+ "couchtisch-rund":{b:68,t:68,h:48.5,bau(grp){
+  const mE=mMat(MTX.artisan,"#c6a06c",1.04),mI=mMat(MTX.artisan,"#c6a06c",.7),mS=mFarbe("#1c1c1f"),O=moebelOffen,n=56;
+  mSchatten(grp,62,62);
+  mTeil(grp,new THREE.CylinderGeometry(31.5,31.5,2.4,48),mE,0,1.2,0);mTeil(grp,new THREE.CylinderGeometry(28,28,1.6,48),mE,0,46-.8,0);
+  mTeil(grp,new THREE.CylinderGeometry(26,26,1.4,48),mE,0,29.5,0);
+  for(let i=0;i<n;i++){const a=i/n*Math.PI*2;let d=Math.abs(a-Math.PI/2);if(O&&d<.72)continue;const l=mTeil(grp,new THREE.CylinderGeometry(1.75,1.75,42.6,8),i%2?mE:mE,Math.cos(a)*28,23.7,Math.sin(a)*28);}
+  mTeil(grp,new THREE.CylinderGeometry(27.2,27.2,42,40,1,true),mI,0,23.7,0).visible=!O;
+  mTeil(grp,new THREE.BoxGeometry(1.2,14,2),mS,O?-22:-6,26,O?22:30.2);
+  const dy=O?14:0,dz=O?12:0;
+  if(O)for(const x of [-14,14])for(const z of [-6,8]){const b=mTeil(grp,new THREE.BoxGeometry(1.4,19,1.4),mS,x,54,z+3);b.rotation.x=.65;}
+  mTeil(grp,new THREE.CylinderGeometry(34,34,2.4,56),mE,0,47.3+dy,dz);
+ }},
+ // Amazon Kompaktgarderobe (B0FXV5VKCV), 100 x 38 x 185 cm nach Maßbild: links Haken über gepolsterter Bank mit Schuhfach (60 breit, 40 hoch), rechts Schränkchen 81,5 hoch mit Spiegel darüber.
+ "garderobe-bank-100":{b:100,t:38,h:185,bau(grp){
+  const CM=90,mE=mMat(MTX.artisan,"#c6a06c",.97),mI=mMat(MTX.artisan,"#c6a06c",.72),mS=mFarbe("#1c1c1f"),mP=mFarbe("#26272b"),mSp=mFarbe("#c3d0d6"),O=moebelOffen;
+  mSchatten(grp,100,38);
+  mTeil(grp,rundBox(60,145,1.8,.2,CM,1,true),mE,-20,112.5,-17.8);
+  mTeil(grp,rundBox(58,1.8,20,.2,CM,1),mE,-20,168,-7);
+  for(const x of [-46,6])mTeil(grp,new THREE.BoxGeometry(1.2,12,1.2),mS,x,161,-14);mTeil(grp,new THREE.CylinderGeometry(.8,.8,54,10),mS,-20,156,2).rotation.z=Math.PI/2;
+  for(const x of [-38,-26,-14,-2])mTeil(grp,new THREE.BoxGeometry(1.6,5,4),mS,x,140,-15);
+  for(const x of [-49.1,9.1])mTeil(grp,rundBox(1.8,38,37,.2,CM,1,true),mE,x,19,0);
+  for(const y of [2,20,37])mTeil(grp,rundBox(57,1.8,36,.2,CM,1),mE,-20,y,0);
+  mTeil(grp,new THREE.BoxGeometry(57,36,.8),mI,-20,19,-17.5);
+  mTeil(grp,rundBox(59,6,37,2.2,24,4),mP,-20,41,0);
+  for(const x of [10.9,49.1])mTeil(grp,rundBox(1.8,81.5,37,.2,CM,1,true),mE,x,40.7,0);
+  for(const y of [2,28,54,78])mTeil(grp,rundBox(36.6,1.8,36,.2,CM,1),mE,30,y,0);
+  mTeil(grp,new THREE.BoxGeometry(37,80,.8),mI,30,40,-17.5);
+  mTeil(grp,rundBox(39,103.5,2,.2,CM,1,true),mE,30,133.2,-17.8);mTeil(grp,new THREE.BoxGeometry(37,101,.5),mSp,30,133.2,-16.5);
+  const tu=(x0,b,h,y,mat,r)=>{const g=new THREE.Group();g.position.set(x0,y,18);if(O)g.rotation.y=r*1.75;grp.add(g);const q=r<0?1:-1;mTeil(g,rundBox(b,h,1.8,.2,CM,1,true),mat,q*b/2,0,0);mTeil(g,new THREE.BoxGeometry(1,12,1.6),mS,q*(b-4),h/2-10,1.4);};
+  tu(-48,56,34,19.5,mS,-1);tu(48.2,36.4,74,40,mE,1);
+ }},
  // Amazon Muskel Stauraumbett (B0HRYRJJXP), 219 x 170 x 91 cm, nach Maßbild und Fotos: dunkelgrauer Stoff, lange gepolsterte Rückwand,
  // Kopfteil mit Ablage und LED, vier Würfelfächer (33,5 x 32 x 10 cm) in Walnussoptik, 14 cm breite Sitzkante, Liegefläche klappt am Fußende hoch.
  "bett-muskel-140":{b:170,t:219,h:91,bau(grp){mBettMuskel(grp,1);}},
@@ -2601,6 +2693,7 @@ function moebelListe(){
 // ---- Warenkorb: Preisliste zum Auswählen, Summe, Bestellübersicht je Shop (Stand der Preise: 20.12.2026) ----
 const WK_STAND="20. bis 24.12.2026";
 const WK_SHOPS={
+ amazonx:{name:"Amazon (verschiedene Händler)",versandText:"Versand steht auf der jeweiligen Seite"},
  amazon:{name:"Amazon (Händler CENYIAN)",versandText:"Versand laut Seite gratis (Stand 24.12., Testadresse Berlin)"},
  sconto:{name:"Sconto",versand:59.99,versandText:"Spedition 59,99 € pro Bestellung, bis in die Wohnung. In Dresden-Nickern (Nickerner Weg 8) und Coswig gibt es Filialen, dort nach Abholung fragen."},
  scontobett:{name:"Sconto, Bett (Partnerversand)",versand:59,versandText:"Spedition 59 €, nur bis zur Bordsteinkante"},
@@ -2621,22 +2714,27 @@ const WK_SHOPS={
 const WK_LISTE=[
  {k:"Wichtige Möbel (günstige Auswahl)"},
  {id:"n-bett-muskel",name:"Stauraumbett Muskel 140 × 200, grau/Walnussoptik",preis:390.3,shop:"amazon",liefer:"5.–7. Januar",link:"https://www.amazon.de/dp/B0HRYRJJXP",hinweis:"219 × 170 × 91 cm, Lattenrost dabei. Am 24.12. gab es zusätzlich einen 5-%-Coupon bis 31.12.",an:true},
- {id:"n-sofa",name:"Schlafsofa Nova, schwarz",preis:179,shop:"sconto",liefer:"ca. 4–7 Tage",link:"https://www.sconto.de/artikel/60405185",hinweis:"178 × 100 × 85 cm, Kunstleder, ohne Bettkasten.",an:true},
- {id:"n-wohnwand",name:"Wohnwand Avignon: Lowboard, Vitrine, Regalpaneel, Wandboard",preis:219.62,shop:"sconto",liefer:"ca. 4–7 Tage",link:"https://www.sconto.de/artikel/40201942",hinweis:"Online zum SparClub-Preis.",an:true},
+ {id:"n-sofa-ablage",name:"Schlafsofa Cord schwarz mit Ablage",preis:476,shop:"amazonx",liefer:"siehe Produktseite",link:"https://www.amazon.de/dp/B0HRDZCJ51",hinweis:"202 × 142 × 81 cm, Stauraum, USB. Noch keine Bewertungen.",an:true},
+ {id:"n-tvwand",name:"TV-Wand Merax, Eiche/Schwarz",preis:136.9,shop:"amazonx",liefer:"siehe Produktseite",link:"https://www.amazon.de/dp/B0HSCKX6CV",hinweis:"180 × 30 × 170 cm.",an:true},
+ {id:"n-garderobe-bank",name:"Garderobe mit Sitzbank und Spiegel",preis:180.97,shop:"amazonx",liefer:"siehe Produktseite",link:"https://www.amazon.de/dp/B0FXV5VKCV",hinweis:"100 × 38 × 185 cm. Am 24.12. war nur noch 1 Stück da.",an:true},
  {id:"n-schrank",name:"Flurschrank Dalia 150, schwarz mit Lamellen und Spiegel",preis:369.51,shop:"sconto",liefer:"ca. 4–7 Tage",link:"https://www.sconto.de/artikel/40133296",hinweis:"150 × 198,5 × 55 cm. Online zum SparClub-Preis.",an:true},
- {id:"n-garderobe",name:"Garderobe Eiche Artisan 90 mit Spiegel",preis:180,shop:"scontopaket",liefer:"5–6 Wochen",link:"https://www.sconto.de/artikel/40363783",hinweis:"90 × 190 × 33 cm.",an:true},
  {k:"Fürs Bett"},
  {id:"matratze-bodyguard",name:"Matratze bett1 BODYGUARD 140 × 200, mittelfest/fester",preis:369,shop:"bett1",liefer:"5–7 Werktage",link:"https://www.bett1.de/produkte/bodyguard-anti-kartell-matratze-140x200",hinweis:"18,5 cm hoch, ca. 19 kg. Zum Wenden, 100 Nächte Probeschlafen. Preis vom 23.12.2026.",an:true},
  {k:"Kann später"},
- {id:"couchtisch",name:"Couchtisch TREND WERK Lift, Eiche Artisan",preis:110,shop:"otto",liefer:"wenige Tage",link:"https://www.otto.de/p/trend-werk-couchtisch-lift-sofatisch-mit-metallfuessen-und-stauraum-92-50-cm-45-65-cm-hoehenverstellbar-verstecktem-fach-offener-ablage-S08KG05P/?variationId=SJNUWNU3FB4X"},
+ {id:"couchtisch-rund",name:"Couchtisch rund mit Hubplatte",preis:124.99,shop:"amazonx",liefer:"siehe Produktseite",link:"https://www.amazon.de/dp/B0G473HFXQ",hinweis:"68 cm rund, 48 bis 64 cm hoch."},
  {id:"kallax",name:"KALLAX 77 × 147, schwarzbraun",preis:59.99,shop:"ikea",liefer:"nicht angegeben",link:"https://www.ikea.com/de/de/p/kallax-regal-schwarzbraun-20275885/"},
  {id:"rollos",name:"4 Verdunkelungsrollos, anthrazit",preis:215.6,shop:"kaufland",liefer:"1–2 Wochen",link:"https://www.kaufland.de/product/433192218/",hinweis:"Preis für 120 × 150. Erst nach dem Messen am 16.01. bestellen."},
- {id:"laeufer",name:"Läufer blau hinter dem Sofa",preis:64.99,shop:"otto",liefer:"nicht geprüft",link:"https://www.otto.de/p/laeufer-sky-rechteckig-hoehe-11-mm-kurzflor-vintage-look-flur-diele-S05BX094/",hinweis:"Ab-Preis, nur ein Beispiel."},
+ {id:"laeufer",name:"Läufer blau neben dem Bett",preis:64.99,shop:"otto",liefer:"nicht geprüft",link:"https://www.otto.de/p/laeufer-sky-rechteckig-hoehe-11-mm-kurzflor-vintage-look-flur-diele-S05BX094/",hinweis:"Ab-Preis, nur ein Beispiel."},
  {k:"Bad und Haushalt"},
  {id:"waschmaschine",name:"Waschmaschine Hisense WF3S8043BB3, schwarz",preis:339,shop:"hok",liefer:"auf Lager; der Shop hat vom 21.12. bis 03.01. Betriebsferien",link:"https://www.homeofkitchen.shop/haushaltsgeraete/Hisense-Gorenje/Hisense-Markenshop/Hisense-Waeschepflege/WF3S8043BB3.html",hinweis:"8 kg, Energieklasse A, 1400 U/min, 59,5 × 84,5 × 51 cm, 5 Jahre Garantie."},
  {id:"badregal",name:"Überbauregal VCM Tubas, schwarz",preis:29.99,shop:"bauhaus",liefer:"3–4 Arbeitstage",link:"https://www.bauhaus.info/waschmaschinenregale/vcm-waschmaschinenregal-tubas/p/29875461"},
  {id:"waeschestaender",name:"Wäscheständer Leifheit Pegasus 150 Solid Slim",preis:36.09,shop:"otto",liefer:"4–5 Werktage"},
  {id:"robby",name:"Robby: MOVA E40 Ultra",preis:329,shop:"elektro",liefer:"1–3 Werktage",link:"https://www.guenstiger.de/Produkt/Mova/E40_Ultra.html"},
+ {k:"Günstiger oder anders"},
+ {id:"n-sofa",name:"Schlafsofa Nova, schwarz",preis:179,shop:"sconto",liefer:"ca. 4–7 Tage",link:"https://www.sconto.de/artikel/60405185",hinweis:"178 × 100 × 85 cm, Kunstleder, ohne Bettkasten."},
+ {id:"n-wohnwand",name:"Wohnwand Avignon: Lowboard, Vitrine, Regalpaneel, Wandboard",preis:219.62,shop:"sconto",liefer:"ca. 4–7 Tage",link:"https://www.sconto.de/artikel/40201942",hinweis:"Online zum SparClub-Preis."},
+ {id:"n-garderobe",name:"Garderobe Eiche Artisan 90 mit Spiegel",preis:180,shop:"scontopaket",liefer:"5–6 Wochen",link:"https://www.sconto.de/artikel/40363783",hinweis:"90 × 190 × 33 cm."},
+ {id:"couchtisch",name:"Couchtisch TREND WERK Lift, Eiche Artisan",preis:110,shop:"otto",liefer:"wenige Tage",link:"https://www.otto.de/p/trend-werk-couchtisch-lift-sofatisch-mit-metallfuessen-und-stauraum-92-50-cm-45-65-cm-hoehenverstellbar-verstecktem-fach-offener-ablage-S08KG05P/?variationId=SJNUWNU3FB4X"},
  {k:"Anderes Bett zur Auswahl"},
  {id:"b-joel",name:"Bett Joel-Extra 140 × 200, Dunkelgrau/Eiche Artisan",preis:289,shop:"scontobett",liefer:"steht nicht auf der Seite",link:"https://www.sconto.de/artikel/40111276",hinweis:"Zwei Schubkästen, ohne Lattenrost. Laut Shop bis etwa 110 kg belastbar."},
  {id:"b-rost",name:"Rollrost Rolli 140 × 200",preis:33,shop:"poco",liefer:"nicht geprüft",link:"https://www.poco.de/p/rollrost-rolli-natur-liegeflaeche-b-l-ca-140x200cm-509519800",hinweis:"Fürs Bett Joel-Extra nötig, dort ist keiner dabei."},
