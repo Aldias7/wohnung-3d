@@ -342,7 +342,7 @@ const S={moebel:{},gruppen:{},offen:{},weg:{},wegOffen:{},bestaetigt:{},einst:{n
 let moebelOffen=false;
 // Einzeln geöffnete Möbel (Antippen öffnet und schließt). moebelOffen gilt nur während des Baus eines Modells.
 const offenIds=new Set();
-const OFFEN_MODELLE=["sofa-cord","bett-aogllati","bett-aogllati-gespiegelt","sofa-ablage-liege","tvwand-merax","couchtisch-rund","couchtisch-mossora","garderobe-bank-100","bett-muskel-140","bett-muskel-140-gedreht","bett-joel-140","bett-callao-140","couchtisch-trendwerk","couchtisch-woltu","schrank-lamellen-150","schrank-nata-150"];
+const OFFEN_MODELLE=["sofa-cord","hocker-merax","bett-aogllati","bett-aogllati-gespiegelt","sofa-ablage-liege","tvwand-merax","couchtisch-rund","couchtisch-mossora","garderobe-bank-100","bett-muskel-140","bett-muskel-140-gedreht","bett-joel-140","bett-callao-140","couchtisch-trendwerk","couchtisch-woltu","schrank-lamellen-150","schrank-nata-150"];
 const kannAuf=d=>!!d&&!d.abgelegt&&(Object.prototype.hasOwnProperty.call(OFFEN,d.id)||OFFEN_MODELLE.includes(d.modell));
 let laufPos=null,lokalOk=true;
 (function laden(){
@@ -361,8 +361,10 @@ for(const r of [
   notiz:"217 x 157,5 x 88 cm, Lattenrost, Matratze extra. Hier gespiegelt aufgebaut: Ablage an der linken Wand, 4 Schubladen zum Zimmer. Ob das geht, vor dem Kauf beim Händler fragen. Versand 49,99 €."},
  {id:"tvbank-platzhalter",name:"Platzhalter, TV-Bank 120 nicht gewählt",breite:120,tiefe:35,hoehe:50,boden:0,x:561.5,z:277,drehung:90,farbe:"#a5784a",gruppe:"g-tv",modell:"tvbank-platzhalter-120",
   notiz:"Platz für eine TV-Bank mit 120 x 35 x 50 cm, noch kein Produkt und kein Preis. Zwischen Bank und Schreibtisch bleiben 55 cm frei, um hinten an den PC zu kommen."},
- {id:"sofa-platzhalter",name:"Platzhalter, Sofa noch nicht gewählt",breite:230,tiefe:95,hoehe:85,boden:0,x:290,z:240,drehung:270,farbe:"#8b8e94",modell:"sofa-platzhalter-230",
-  notiz:"Platz für einen 3-Sitzer mit 230 x 95 cm, Sitzhöhe 45 cm, Blick zum Fernseher. Noch kein Produkt und kein Preis. Farbe und Form sind nur angedeutet."},
+ {id:"sofa-merax-229",name:"Merax Cordsofa 229 mit Konsole, grau",breite:229,tiefe:78.5,hoehe:83,boden:0,x:281.75,z:240.5,drehung:270,farbe:"#6b6d71",modell:"sofa-merax-229",preis:"329,99 €",link:"https://www.amazon.de/dp/B0FX9HSB7L",
+  notiz:"229 x 83 cm, Sitzhöhe 47, Beine 11. Als L 149,5 tief. Tiefe ohne Hocker 78,5 daraus errechnet; Armlehnen und Konsole nach Foto geschätzt. Noch keine Bewertungen. Vor dem Kauf nachmessen."},
+ {id:"hocker-merax",name:"Merax Stauraumhocker (im Sofa-Set)",breite:71,tiefe:71,hoehe:47,boden:0,x:356.5,z:319.5,drehung:270,farbe:"#6b6d71",modell:"hocker-merax",
+  notiz:"71 x 71 x 47 cm, mit Stauraum, frei verschiebbar. Gehört zum Sofa-Set, Preis steht beim Sofa. Antippen öffnet den Deckel (Öffnung angenommen)."},
  {id:"tisch-platzhalter",name:"Platzhalter, Beistelltisch rund 40 cm",breite:40,tiefe:40,hoehe:45,boden:1.5,x:390,z:240,drehung:0,farbe:"#825a3b",modell:"beistelltisch-platzhalter-40",
   notiz:"Platz für einen runden Beistelltisch, 40 cm Durchmesser, Höhe 45 cm angenommen. Noch kein Produkt und kein Preis."},
  {id:"lack-1",name:"IKEA LACK Wandregal Nussbaum (1)",breite:110,tiefe:26,hoehe:5,boden:120,x:296,z:348,drehung:180,farbe:"#825a3b",gruppe:"g-regal",modell:"wandregal-lack",preis:"12,99 €",link:"https://www.ikea.com/de/de/p/lack-wandregal-braun-nussbaumnachbildung-70653327/",
@@ -371,8 +373,6 @@ for(const r of [
   notiz:"110 x 26 x 5 cm an der Fensterwand über dem Sofaende, Unterkante 155 cm. Figuren nur angedeutet. Traglast und Wand prüfen."},
  {id:"lack-3",name:"IKEA LACK Wandregal Nussbaum (3)",breite:110,tiefe:26,hoehe:5,boden:190,x:296,z:348,drehung:180,farbe:"#825a3b",gruppe:"g-regal",modell:"wandregal-lack",preis:"12,99 €",link:"https://www.ikea.com/de/de/p/lack-wandregal-braun-nussbaumnachbildung-70653327/",
   notiz:"110 x 26 x 5 cm an der Fensterwand über dem Sofaende, Unterkante 190 cm. Figuren nur angedeutet. Traglast und Wand prüfen."},
- {id:"hocker-kjuge",name:"IKEA KJUGE Hocker, dunkelgrau",breite:38,tiefe:38,hoehe:33,boden:0,x:361,z:328,drehung:0,farbe:"#2c2d31",modell:"hocker-kjuge",preis:"9,99 €",link:"https://www.ikea.com/de/de/p/kjuge-hocker-mit-aufbewahrung-knisa-dunkelgrau-90531900/",
-  notiz:"38 cm, sechseckig, 33 cm hoch, mit Aufbewahrung. Steht am Fensterende vor dem Sofa, auch als Fußablage."},
  {id:"teppich-vaexelfel",name:"IKEA VÄXELFEL Teppich blau 160 x 230",breite:230,tiefe:160,hoehe:1.5,boden:0,x:340,z:237,drehung:90,farbe:"#5f8f99",modell:"teppich-vaexelfel",preis:"59,99 €",link:"https://www.ikea.com/de/de/p/vaexelfel-teppich-kurzflor-blau-20638706/",
   notiz:"160 x 230 cm, Kurzflor mit Wellenmuster. Auf dem Foto eher petrolblau."},
  {id:"fernseher",name:"Fernseher (124 x 72 cm)",breite:124,tiefe:24,hoehe:75.5,boden:50,x:561.5,z:277,drehung:90,farbe:"#131416",gruppe:"g-tv",modell:"tv-124",
@@ -1168,6 +1168,8 @@ const MTX={
 };
 MTX.stoffSchwarz=MTX.stoff("schwarz","#2a2b30","150,156,170");
 MTX.stoffWeiss=MTX.stoff("weiss","#ebe9e4","255,255,255");
+// Breitcord, mittleres Grau: Rippen etwa 1,7 cm breit, quer über das Möbel
+MTX.cordGrau=()=>txBau("cord_grau",128,256,24,24,k=>{const g=k.g,n=14;for(let i=0;i<k.ph;i++){const a=Math.sin((i/k.ph*n%1)*Math.PI),v=.55+.45*Math.pow(a,.6);g.fillStyle="rgb("+[112,114,119].map(c=>Math.round(c*v)).join(",")+")";g.fillRect(0,i,k.pw,1);}korn(k,9);});
 MTX.stoffBlau=MTX.stoff("blau","#27406f","150,176,226");
 MTX.plisseeTex=()=>{if(TX.plissee)return TX.plissee;const c=document.createElement("canvas");c.width=64;c.height=256;const g=c.getContext("2d");for(let y=0;y<256;y+=8){const v=g.createLinearGradient(0,y,0,y+8);v.addColorStop(0,"#4a4d54");v.addColorStop(.5,"#36383e");v.addColorStop(1,"#2a2c31");g.fillStyle=v;g.fillRect(0,y,64,8);}return TX.plissee=new THREE.CanvasTexture(c);};
 MTX.bildTV=MTX.bild("tv","#0c2a4a","#1f6f8f","#e59a5a");
@@ -1438,16 +1440,31 @@ const MODELLE={
  }},
  // Dasselbe Bett spiegelverkehrt: Ablage links (-x), Schubladen rechts.
  "bett-aogllati-gespiegelt":{b:157.5,t:217,h:88,bau(grp){const g=new THREE.Group();g.scale.x=-1;grp.add(g);MODELLE["bett-aogllati"].bau(g);}},
- // Platzhalter, noch kein Produkt gewählt: 3-Sitzer 230 x 95, Sitzhöhe 45, Lehne 85. Sitz vorne (+z).
- "sofa-platzhalter-230":{b:230,t:95,h:85,bau(grp){
-  const m=mFarbe("#7f8289"),m2=mFarbe("#92959b"),mS=mFarbe("#2a2b2f");
-  mSchatten(grp,230,95);
-  for(const x of [-106,106])for(const z of [-39,39])mTeil(grp,new THREE.CylinderGeometry(1.8,1.4,12,10),mS,x,6,z);
-  mTeil(grp,rundBox(228,18,93,3,20,3),m,0,21,0);
-  mTeil(grp,rundBox(230,55,20,6,20,4),m,0,57.5,-37.5);
-  for(const x of [-106,106])mTeil(grp,rundBox(18,48,94,6,20,4),m,x,36,.5);
-  for(const x of [-64.7,0,64.7]){mTeil(grp,rundBox(64,16,74,4,20,4),m2,x,37,10);
-   const k=new THREE.Group();k.position.set(x,62,-20);k.rotation.x=-.16;grp.add(k);mTeil(k,rundBox(62,38,15,6,20,4),m2,0,0,0);}
+ // Merax Cordsofa 229 mit Konsole (B0FX9HSB7L), Aufteilung nach Produktfoto: Armlehne, zwei Sitze, Konsole, ein Sitz, Armlehne mit Seitentaschen.
+ // Belegt: 229 breit, 83 hoch, Sitz 47, Beine 11. Tiefe 78,5 = 149,5 minus Hocker 71. Armlehnen 15, Konsole 28 geschätzt.
+ "sofa-merax-229":{b:229,t:78.5,h:83,bau(grp){
+  const m=mMat(MTX.cordGrau,"#6b6d71",1),m2=mMat(MTX.cordGrau,"#6b6d71",1.1),mS=mFarbe("#17171a"),mH=mMat(MTX.nussbaum,"#825a3b",.75),mE=mFarbe("#b9bcc1"),B=(x,y,z,a,b,c,q)=>mTeil(grp,new THREE.BoxGeometry(a,b,c),q,x,y,z);
+  mSchatten(grp,229,78.5);
+  for(const x of [-108,-42.5,14.5,42.5,108])for(const z of [-33,33])B(x,5.5,z,5,11,5,mS);
+  for(const x of [-71,-14,71])mTeil(grp,rundBox(56.6,20,76,2,24,3),m,x,21,0);
+  for(const x of [-107,107])mTeil(grp,rundBox(15,51,78,4,24,4),m,x,36.5,0);
+  for(const x of [-42.5,71]){const b=x<0?113.6:56.6;mTeil(grp,rundBox(b,62,14,4,24,4),m,x,42,-32);}
+  for(const x of [-71,-14,71]){mTeil(grp,rundBox(56,16,60,5,24,4),m2,x,39,8.5);
+   const k=new THREE.Group();k.position.set(x,63,-18);k.rotation.x=-.18;grp.add(k);mTeil(k,rundBox(55,38,15,6,24,4),m2,0,0,0);}
+  // Konsole: Block mit Holzfach hinten und zwei Getränkehaltern vorn
+  mTeil(grp,rundBox(27.6,48,78,3,24,3),m,28.5,35,0);B(28.5,59.3,-17,22,1,38,mH);B(28.5,59.2,19,22,.8,26,mS);
+  for(const z of [13,26]){const r=mTeil(grp,new THREE.TorusGeometry(4.6,.6,8,24),mE,28.5,59.8,z);r.rotation.x=Math.PI/2;}
+  for(const z of [-14,14])B(115-.6,42,z,.8,22,24,mMat(MTX.cordGrau,"#6b6d71",.8));
+  for(const x of [-84,84]){const k=mTeil(grp,rundBox(38,36,11,5,24,4),m,x,63,-4);k.rotation.x=-.3;}
+ }},
+ // Stauraumhocker aus demselben Set: 71 x 71 x 47, Beine 11.
+ "hocker-merax":{b:71,t:71,h:47,bau(grp){
+  const m=mMat(MTX.cordGrau,"#6b6d71",1),m2=mMat(MTX.cordGrau,"#6b6d71",1.1),mS=mFarbe("#17171a");
+  mSchatten(grp,71,71);
+  for(const x of [-31,31])for(const z of [-31,31])mTeil(grp,new THREE.BoxGeometry(5,11,5),mS,x,5.5,z);
+  mTeil(grp,rundBox(70,24,70,2,24,3),m,0,23,0);mTeil(grp,rundBox(5,2,1.4,.5,20,2),mFarbe("#b9bcc1"),0,32,35.2);
+  const d=new THREE.Group();d.position.set(0,35,-35);if(moebelOffen){d.rotation.x=-1.2;mTeil(grp,new THREE.BoxGeometry(62,.4,62),mS,0,35.2,0);}grp.add(d);
+  mTeil(d,rundBox(71,12,71,4,24,4),m2,0,6,35);
  }},
  // Platzhalter, noch kein Produkt gewählt: TV-Bank 120 x 35 x 50 auf Beinen, zwei Türen.
  "tvbank-platzhalter-120":{b:120,t:35,h:50,bau(grp){
@@ -2880,7 +2897,7 @@ function moebelListe(){
  });
 }
 // ---- Warenkorb: Preisliste zum Auswählen, Summe, Bestellübersicht je Shop (Stand der Preise: 20.12.2026) ----
-const WK_STAND="20. bis 24.12.2026";
+const WK_STAND="20. bis 25.12.2026";
 const WK_SHOPS={
  amazonaog:{name:"Amazon, Bett (AOGLLATI)",versand:49.99,versandText:"Versand 49,99 €"},
  amazonx:{name:"Amazon (verschiedene Händler)",versandText:"Versand steht auf der jeweiligen Seite"},
@@ -2904,11 +2921,10 @@ const WK_SHOPS={
 const WK_LISTE=[
  {k:"Wohnzimmer"},
  {id:"w-bett-aogllati",name:"AOGLLATI Polsterbett 140 × 200, dunkelgrau",preis:229.99,shop:"amazonaog",liefer:"4.–5. Januar",link:"https://www.amazon.de/dp/B0HQ1LWFSY",hinweis:"217 × 157,5 × 88 cm, 4 Schubladen, Lattenrost, ohne Matratze.",an:true},
- {id:"w-sofa-offen",name:"Sofa 230 × 95, noch nicht gewählt",preis:null,hinweis:"Nur ein Platzhalter in der 3D-Ansicht."},
+ {id:"w-sofa-merax",name:"Merax Cordsofa 229 mit Stauraumhocker und Konsole, grau",preis:329.99,shop:"amazonx",liefer:"6.–8. Januar",link:"https://www.amazon.de/dp/B0FX9HSB7L",hinweis:"229 × 149,5 × 83 cm mit Hocker, Sitzhöhe 47 cm. Noch keine Bewertungen.",an:true},
  {id:"w-tvbank-offen",name:"TV-Bank 120 × 35, noch nicht gewählt",preis:null,hinweis:"Nur ein Platzhalter in der 3D-Ansicht."},
  {id:"w-tisch-offen",name:"Beistelltisch rund 40 cm, noch nicht gewählt",preis:null,hinweis:"Nur ein Platzhalter in der 3D-Ansicht."},
  {id:"w-lack",name:"3 × IKEA LACK Wandregal Nussbaum 110",preis:38.97,shop:"ikea",liefer:"nicht geprüft",link:"https://www.ikea.com/de/de/p/lack-wandregal-braun-nussbaumnachbildung-70653327/",hinweis:"Je 110 × 26 × 5 cm, 12,99 € das Stück.",an:true},
- {id:"w-hocker",name:"IKEA KJUGE Hocker, dunkelgrau",preis:9.99,shop:"ikea",liefer:"nicht geprüft",link:"https://www.ikea.com/de/de/p/kjuge-hocker-mit-aufbewahrung-knisa-dunkelgrau-90531900/",hinweis:"38 cm, 33 cm hoch, mit Aufbewahrung.",an:true},
  {id:"w-teppich",name:"IKEA VÄXELFEL Teppich blau 160 × 230",preis:59.99,shop:"ikea",liefer:"nicht geprüft",link:"https://www.ikea.com/de/de/p/vaexelfel-teppich-kurzflor-blau-20638706/",hinweis:"Kurzflor mit Wellenmuster.",an:true},
  {k:"Flur"},
  {id:"f-brimnes",name:"IKEA BRIMNES Kleiderschrank 3-türig, schwarz",preis:129,shop:"ikea",liefer:"nicht geprüft",link:"https://www.ikea.com/de/de/p/brimnes-kleiderschrank-3-tuerig-schwarz-60407577/",hinweis:"117 × 50 × 190 cm, mit Spiegeltür.",an:true},
