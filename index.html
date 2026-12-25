@@ -39,8 +39,13 @@ a.knopf{display:flex;align-items:center;justify-content:center;text-decoration:n
 #dbox label.wkr{border-top:1px solid var(--rand);padding:8px 0;display:flex;flex-direction:row;gap:10px;align-items:flex-start;cursor:pointer;font-weight:400}
 #dbox label.wkr input{width:24px;height:24px;min-height:0;flex:0 0 24px;margin:2px 0 0;padding:0}
 .wkr .wkt{flex:1 1 auto;min-width:0}
-.wkr .wkp{flex:0 0 auto;font-weight:700;white-space:nowrap}
+.wkr .wkp,.kauf .wkp{flex:0 0 auto;font-weight:700;white-space:nowrap}
 .wkk{font-weight:700;margin-top:10px}
+.mreihe.kauf{flex-direction:row;gap:10px;align-items:flex-start}
+.kauf .wkt{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:4px}
+.kauf .mkauf{flex:0 0 auto;display:flex;flex-direction:column;gap:4px;align-items:flex-end}
+.kauf .mkauf .knopf{padding:6px 10px;font-size:14px}
+.mblock{margin:14px 0 0;font-size:17px}
 .wksum{position:sticky;bottom:-12px;background:var(--grund);border-top:2px solid var(--rand);padding:8px 0 4px;display:flex;flex-direction:column;gap:6px}
 .wksum .wkz{display:flex;justify-content:space-between;font-weight:700;font-size:17px}
 .wkshop{border:1px solid var(--rand);border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:6px}
@@ -2933,17 +2938,33 @@ function zeigeAuf(id){
  V.cx=d.x;V.cz=d.z;V.tx=d.x;V.tz=d.z;waehle(id,false);
 }
 function shopKnopf(link){const a=el("a","knopf","Im Shop ansehen ↗");a.href=link;a.target="_blank";a.rel="noopener noreferrer";return a;}
+// Gruppe und Reihenfolge wie im Warenkorb: über den Shop-Link der passenden Korbzeile. Was nicht im Korb steht, kommt über den Raum dazu.
+function moebelKorbPlatz(d){
+ let k="";
+ for(let i=0;i<WK_LISTE.length;i++){const a=WK_LISTE[i];if(a.k)k=a.k;else if(a.link&&a.link===d.link)return{k,i};}
+ const r=P.raeume.find(q=>d.x>=q.x1&&d.x<=q.x2&&d.z>=q.z1&&d.z<=q.z2),n=r?(r.name==="Bad"?"Bad und Haushalt":r.name):"";
+ return{k:WK_LISTE.some(a=>a.k===n)?n:"Sonstiges",i:1e6};
+}
 function moebelListe(){
  zeigeDialog("Möbel",b=>{
   const alle=platziert().slice().sort((x,y)=>x.name.localeCompare(y.name,"de"));let summe=0,n=0;
   b.appendChild(el("div","klein","Antippen zeigt das Möbel in der Wohnung. Der Shop öffnet sich nur über den Knopf „Im Shop ansehen“."));
-  for(const d of alle){
-   const r=el("div","mreihe"),t=el("button","mname",d.name);t.type="button";t.addEventListener("click",()=>{schliesseDialog();zeigeAuf(d.id);});r.appendChild(t);
-   r.appendChild(el("div","klein",rund(d.breite)+" × "+rund(d.tiefe)+" × "+rund(d.hoehe)+" cm"+(d.preis?" · "+d.preis:"")));
-   if(d.link)r.appendChild(shopKnopf(d.link));
+  const reihe=d=>{
+   const t=el("button","mname",d.name);t.type="button";t.addEventListener("click",()=>{schliesseDialog();zeigeAuf(d.id);});
+   const masse=rund(d.breite)+" × "+rund(d.tiefe)+" × "+rund(d.hoehe)+" cm";
    const m=/^(\d{1,3}(?:\.\d{3})*|\d+)(?:,(\d{1,2}))?\s*€/.exec(d.preis||"");if(m){summe+=parseFloat(m[1].replace(/\./g,"")+"."+(m[2]||"0"));n++;}
-   b.appendChild(r);
+   if(!d.link){const r=el("div","mreihe");r.appendChild(t);r.appendChild(el("div","klein",masse+(d.preis?" · "+d.preis:"")));b.appendChild(r);return;}
+   const r=el("div","mreihe kauf"),li=el("div","wkt"),re=el("div","mkauf");li.appendChild(t);li.appendChild(el("div","klein",masse));
+   if(d.preis)re.appendChild(el("div","wkp",d.preis));re.appendChild(shopKnopf(d.link));r.appendChild(li);r.appendChild(re);b.appendChild(r);
+  };
+  const kauf=alle.filter(d=>d.link).map(d=>({d,...moebelKorbPlatz(d)})),rest=alle.filter(d=>!d.link);
+  if(kauf.length)b.appendChild(el("h3","mblock","Zum Kaufen (mit Link)"));
+  for(const k of [...WK_LISTE.filter(a=>a.k).map(a=>a.k),"Sonstiges"]){
+   const g=kauf.filter(q=>q.k===k).sort((x,y)=>x.i-y.i);if(!g.length)continue;
+   b.appendChild(el("div","wkk",k));for(const q of g)reihe(q.d);
   }
+  if(rest.length)b.appendChild(el("h3","mblock","Schon da oder ohne Link"));
+  for(const d of rest)reihe(d);
   if(n)b.appendChild(el("div","klein preis","Summe der "+n+" Möbel mit Preis: "+summe.toFixed(2).replace(".",",")+" €"));
   b.appendChild(zeile(knopf("Schließen",schliesseDialog,"haupt")));
  });
