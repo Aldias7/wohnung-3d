@@ -342,7 +342,7 @@ const S={moebel:{},gruppen:{},offen:{},weg:{},wegOffen:{},bestaetigt:{},einst:{n
 let moebelOffen=false;
 // Einzeln geöffnete Möbel (Antippen öffnet und schließt). moebelOffen gilt nur während des Baus eines Modells.
 const offenIds=new Set();
-const OFFEN_MODELLE=["sofa-cord","hocker-merax","bett-aogllati","bett-aogllati-gespiegelt","sofa-ablage-liege","tvwand-merax","couchtisch-rund","couchtisch-mossora","garderobe-bank-100","bett-muskel-140","bett-muskel-140-gedreht","bett-joel-140","bett-callao-140","couchtisch-trendwerk","couchtisch-woltu","schrank-lamellen-150","schrank-nata-150"];
+const OFFEN_MODELLE=["sofa-cord","hocker-merax","bett-aogllati","bett-aogllati-gespiegelt","sofa-ablage-liege","tvwand-merax","couchtisch-rund","couchtisch-mossora","garderobe-bank-100","bett-muskel-140","bett-muskel-140-gedreht","bett-joel-140","bett-callao-140","couchtisch-trendwerk","couchtisch-woltu","schrank-lamellen-150","schrank-nata-150","schrank-mit-120"];
 const kannAuf=d=>!!d&&!d.abgelegt&&(Object.prototype.hasOwnProperty.call(OFFEN,d.id)||OFFEN_MODELLE.includes(d.modell));
 let laufPos=null,lokalOk=true;
 (function laden(){
@@ -359,13 +359,13 @@ S.moebel={};S.gruppen={};S.offen={};S.weg={};S.wegOffen={};S.bestaetigt={};
 for(const r of [
  {id:"bett-aogllati",name:"AOGLLATI Polsterbett 140 x 200, grau",breite:157.5,tiefe:217,hoehe:88,boden:0,x:83.75,z:110.5,drehung:0,farbe:"#4a4b50",modell:"bett-aogllati-gespiegelt",preis:"229,99 €",link:"https://www.amazon.de/dp/B0HQ1LWFSY",
   notiz:"217 x 157,5 x 88 cm, Lattenrost, Matratze extra. Aufbau hier: Kopfteil rechts, wenn man auf die Ablagewand schaut. Aus dem Produktbild abgelesen, beide Seiten möglich. Versand 49,99 €."},
- {id:"tvbank-platzhalter",name:"Platzhalter, TV-Bank 130 nicht gewählt",breite:130,tiefe:35,hoehe:50,boden:0,x:561.5,z:243.5,drehung:90,farbe:"#a5784a",gruppe:"g-tv",modell:"tvbank-platzhalter-130",
-  notiz:"Platz für eine TV-Bank mit 130 x 35 x 50 cm, noch kein Produkt und kein Preis. Der Fernseher steht genau vor der Sofamitte."},
+ {id:"tvbank-scandi",name:"Scandi TV-Lowboard, schwarz/Wotan Eiche",breite:137,tiefe:36,hoehe:54.6,boden:0,x:561,z:243.5,drehung:90,farbe:"#1c1c1f",gruppe:"g-tv",modell:"tvbank-scandi-137",preis:"99,00 €",link:"https://www.amazon.de/dp/B0H67YDGCH",
+  notiz:"137 x 36 x 54,6 cm, 2 Türen, 1 Schublade, 1 offenes Fach mit Kabelloch. 12 cm Platz darunter für den Saugroboter. Maße vom Maßbild, Aufteilung nach Foto. Erst 1 Bewertung."},
  {id:"sofa-merax-229",name:"Merax Cordsofa 229 mit Konsole, grau",breite:229,tiefe:78.5,hoehe:83,boden:0,x:271.75,z:243.5,drehung:270,farbe:"#6b6d71",modell:"sofa-merax-229",preis:"329,99 €",link:"https://www.amazon.de/dp/B0FX9HSB7L",
   notiz:"229 x 83 cm, Sitzhöhe 47, Beine 11. Als L 149,5 tief. Tiefe ohne Hocker 78,5 daraus errechnet; Armlehnen und Konsole nach Foto geschätzt. Noch keine Bewertungen. Vor dem Kauf nachmessen."},
  {id:"hocker-merax",name:"Merax Stauraumhocker (im Sofa-Set)",breite:71,tiefe:71,hoehe:47,boden:0,x:346.5,z:319.5,drehung:270,farbe:"#6b6d71",modell:"hocker-merax",
   notiz:"71 x 71 x 47 cm, mit Stauraum, frei verschiebbar. Gehört zum Sofa-Set, Preis steht beim Sofa. Antippen öffnet den Deckel (Öffnung angenommen)."},
- {id:"fernseher",name:"Fernseher (124 x 72 cm)",breite:124,tiefe:24,hoehe:75.5,boden:50,x:561.5,z:243.5,drehung:90,farbe:"#131416",gruppe:"g-tv",modell:"tv-124",
+ {id:"fernseher",name:"Fernseher (124 x 72 cm)",breite:124,tiefe:24,hoehe:75.5,boden:54.6,x:561,z:243.5,drehung:90,farbe:"#131416",gruppe:"g-tv",modell:"tv-124",
   notiz:"Maße wie angegeben: 124 breit, 72 hoch, 5 dick, Füße 3,5 hoch und 24 tief. Form der Füße angenommen."},
  {id:"schreibtisch",name:"Schreibtisch (160 x 80)",breite:160,tiefe:80,hoehe:75,boden:0,x:456,z:42,drehung:0,farbe:"#1f2024",gruppe:"g-pc",modell:"schreibtisch-160",
   notiz:"Schwarze Platte 160 x 80 cm, Höhe und Gestell angenommen. An der Türwand rechts der Zimmertür, PC am rechten Tischende. Rechts daneben 46 bis 48 cm frei, um hinten an den PC zu kommen."},
@@ -375,12 +375,10 @@ for(const r of [
   notiz:"Nach Foto, Größe angenommen. Etwas zum Sitzplatz eingedreht."},
  {id:"pc",name:"PC",breite:22,tiefe:46,hoehe:48,boden:75,x:523,z:49,drehung:0,farbe:"#141518",gruppe:"g-pc",modell:"pc-tower",
   notiz:"Nach Foto, Größe angenommen. Steht rechts, Glasscheibe zeigt zum Sitzplatz. An die Kabel kommt man vom freien Platz zwischen Tisch und rechter Wand."},
- {id:"flur-brimnes",name:"IKEA BRIMNES Kleiderschrank, schwarz",breite:117,tiefe:50,hoehe:190,boden:0,x:381,z:-109,drehung:90,farbe:"#1c1c1e",modell:"schrank-brimnes",preis:"129,00 €",link:"https://www.ikea.com/de/de/p/brimnes-kleiderschrank-3-tuerig-schwarz-60407577/",
-  notiz:"117 x 50 x 190 cm, 3 Türen, eine mit Spiegel. An der Wand befestigen. Lage des Lichtschalters nachmessen."},
- {id:"flur-vasagle",name:"VASAGLE Garderobe mit Sitzbank",breite:80.4,tiefe:30,hoehe:181.6,boden:0,x:243,z:-173,drehung:270,farbe:"#6b4a33",modell:"garderobe-vasagle",preis:"67,99 €",link:"https://www.amazon.de/dp/B0CLS1429R",
-  notiz:"80,4 x 30 x 181,6 cm, Bank, 2 Stoffschubladen, 2 Schuhroste, Haken, Hutablage. Offenes Gestell, nichts für den Saugroboter."},
- {id:"flur-nissedal",name:"IKEA NISSEDAL Spiegel, schwarz",breite:40,tiefe:3,hoehe:150,boden:30,x:229.5,z:-108,drehung:270,farbe:"#141416",modell:"spiegel-nissedal",preis:"29,99 €",link:"https://www.ikea.com/de/de/p/nissedal-spiegel-schwarz-30320321/",
-  notiz:"40 x 150 cm zwischen Garderobe und Küchenöffnung, Unterkante 30 cm."},
+ {id:"flur-schrank-mit120",name:"A&J MIT 120 Schwebetürenschrank, schwarz",breite:120,tiefe:59.5,hoehe:215,boden:0,x:375.25,z:-108,drehung:90,farbe:"#1b1c1f",modell:"schrank-mit-120",preis:"394,00 €",link:"https://www.amazon.de/dp/B0D3HWSFQ5",
+  notiz:"120 x 59,5 x 215 cm, Schiebetüren mit Holzlamellen und Spiegel. Steht an der Fußleiste. 38 cm Spalt zur Wand mit dem Lichtschalter, dessen Lage ist geschätzt. Türseiten nach Foto."},
+ {id:"flur-garderobe-merax",name:"Merax Flurgarderoben-Set mit Spiegel",breite:104,tiefe:39,hoehe:190,boden:0,x:249,z:-199,drehung:270,farbe:"#c6a06c",modell:"garderobe-merax-104",preis:"119,99 €",link:"https://www.amazon.de/dp/B0DNK2QJKZ",
+  notiz:"104 x 39 x 190 cm, Polsterbank, Schuhschrank, Schublade, Haken. Bodenfreiheit oder Sockel für den Saugroboter und die Spiegelseite sind noch unbelegt, Prüfung läuft."},
  {id:"bad-waschmaschine",name:"Waschmaschine Hisense WF3S8043BB3, schwarz",breite:59.5,tiefe:51,hoehe:84.5,boden:2.4,x:183,z:-230,drehung:180,farbe:"#2a2b2f",gruppe:"g-wm",modell:"waschmaschine-hisense",preis:"339,00 €",link:"https://www.homeofkitchen.shop/haushaltsgeraete/Hisense-Gorenje/Hisense-Markenshop/Hisense-Waeschepflege/WF3S8043BB3.html",
   notiz:"Waschmaschine im Bad neben dem Waschbecken, Frischwasser vorhanden, Siphon muss getauscht werden. Steht auf 4 McFilter Schwingungsdämpfern (6,5 cm Durchmesser, 2,4 cm hoch, schwarz, Amazon B0CS3CN3WG)."},
  {id:"bad-regal",name:"Überbauregal VCM Tubas schwarz",breite:67.5,tiefe:25,hoehe:72,boden:88,x:184.25,z:-211.5,drehung:180,farbe:"#1b1c1f",gruppe:"g-wm",modell:"ueberbauregal-tubas",preis:"29,99 €",link:"https://www.bauhaus.info/waschmaschinenregale/vcm-waschmaschinenregal-tubas/p/29875461",
@@ -1456,13 +1454,65 @@ const MODELLE={
   const d=new THREE.Group();d.position.set(0,35,-35);if(moebelOffen){d.rotation.x=-1.2;mTeil(grp,new THREE.BoxGeometry(62,.4,62),mS,0,35.2,0);}grp.add(d);
   mTeil(d,rundBox(71,12,71,4,24,4),m2,0,6,35);
  }},
- // Platzhalter, noch kein Produkt gewählt: TV-Bank 130 x 35 x 50 auf Beinen, zwei Türen.
- "tvbank-platzhalter-130":{b:130,t:35,h:50,bau(grp){
-  const mS=mFarbe("#1b1b1d"),mE=mMat(MTX.artisan,"#a5784a",.85);
-  mSchatten(grp,130,35);
-  for(const x of [-61,61])for(const z of [-14,13])mTeil(grp,new THREE.BoxGeometry(2.5,15,2.5),mS,x,7.5,z);
-  mTeil(grp,rundBox(130,35,33.4,.4,90,1),mS,0,32.5,-.8);
-  for(const x of [-32,32])mTeil(grp,rundBox(62.5,31.5,1.6,.2,90,1),mE,x,32.5,16.7);
+ // Scandi TV-Lowboard MRBLS_HOME (B0H67YDGCH), 137 x 36 x 54,6 cm, 12 cm Bodenfreiheit nach Maßbild: Deckplatte, Bodenplatte, Griffe und
+ // schräge Füße in Wotan Eiche, Fronten matt schwarz, zwei Türen, in der Mitte offenes Fach über einer Schublade. Aufteilung nach Foto.
+ "tvbank-scandi-137":{b:137,t:36,h:54.6,bau(grp){
+  const CM=90,mE=mMat(MTX.artisan,"#c6a06c",1),mS=mFarbe("#1c1c1f"),mI=mFarbe("#2a2a2d"),O=moebelOffen;
+  mSchatten(grp,137,36);
+  mTeil(grp,rundBox(137,3.2,36,.3,CM,1),mE,0,53,0);mTeil(grp,rundBox(137,1.8,36,.3,CM,1),mE,0,12.9,0);
+  for(const x of [-60,60])for(const z of [-13,13]){const f=mTeil(grp,new THREE.CylinderGeometry(2,1.3,12.2,12),mE,x,6.1,z);f.rotation.z=x<0?-.2:.2;f.rotation.x=z<0?.1:-.1;}
+  for(const x of [-27,27])mTeil(grp,new THREE.CylinderGeometry(1.9,1.4,12,12),mE,x,6,11);
+  mTeil(grp,new THREE.BoxGeometry(136,37.6,.8),mI,0,32.6,-17.2);
+  for(const x of [-67.7,-31.2,31.2,67.7])mTeil(grp,new THREE.BoxGeometry(1.6,37.6,33),mS,x,32.6,-.9);
+  mTeil(grp,new THREE.BoxGeometry(61,1.6,32),mS,0,32.6,-.9);
+  mTeil(grp,new THREE.CylinderGeometry(2.4,2.4,.2,20),mFarbe("#d8d8d6"),0,47.5,-16.7).rotation.x=Math.PI/2;
+  if(O)return;
+  for(const x of [-49.5,49.5]){mTeil(grp,rundBox(37,37.2,1.6,.2,CM,1),mS,x,32.5,16.6);mTeil(grp,rundBox(15,1.4,1.6,.3,CM,1),mE,x,42.5,18);}
+  mTeil(grp,rundBox(61.6,18.2,1.6,.2,CM,1),mS,0,23,16.6);mTeil(grp,rundBox(15,1.4,1.6,.3,CM,1),mE,0,26,18);
+ }},
+ // A&J MöbelLand MIT 120 (B0D3HWSFQ5), 120 x 59,5 x 215 cm, nach Produktfoto (dort eine breitere Größe): schwarzer Korpus mit Sockel bis zum Boden,
+ // links Schiebetür mit senkrechten Holzlamellen, rechts Spiegeltür. Innen Kleiderstangen und 6 Böden, Einteilung angenommen.
+ "schrank-mit-120":{b:120,t:59.5,h:215,bau(grp){
+  const mS=mFarbe("#1b1c1f"),mSo=mFarbe("#141517"),mL=mMat(MTX.artisan,"#b98a55",.95);
+  mSchatten(grp,120,59.5);
+  mTeil(grp,new THREE.BoxGeometry(120,9,58),mSo,0,4.5,-.4);
+  if(!moebelOffen){
+   mTeil(grp,new THREE.BoxGeometry(120,206,55),mS,0,112,-2.2);
+   for(const x of [-59,59])mTeil(grp,new THREE.BoxGeometry(2,206,59),mS,x,112,0);
+   mTeil(grp,new THREE.BoxGeometry(120,12,59),mS,0,209,0);
+   mTeil(grp,new THREE.BoxGeometry(58,193,.8),mSo,-29,106,26.2);
+   for(let i=0;i<16;i++)mTeil(grp,new THREE.BoxGeometry(2.1,193,1.6),mL,-56.2+i*3.6,106,27.6);
+   mTeil(grp,new THREE.BoxGeometry(58,193,.8),mSo,29,106,25.8);
+   mTeil(grp,new THREE.PlaneGeometry(56,191),new THREE.MeshBasicMaterial({color:0xc4ced2}),29,106,26.4);
+  }else{
+   const mB=mFarbe("#34363b");
+   mHohl(grp,-60,120,9,206,57,-1,mS,mFarbe("#222326"),[],0);
+   mTeil(grp,new THREE.BoxGeometry(1.8,202,54),mS,0,112,-2);
+   for(const y of [45,80,115,150,185])mTeil(grp,new THREE.BoxGeometry(56.4,1.8,52),mB,-29,y,-3);
+   mTeil(grp,new THREE.BoxGeometry(56.4,1.8,52),mB,29,185,-3);
+   const ks=mTeil(grp,new THREE.CylinderGeometry(1.1,1.1,56.4,10),mFarbe("#c9ccd1"),29,176,-2);ks.rotation.z=Math.PI/2;
+   for(let i=0;i<4;i++)mTeil(grp,new THREE.BoxGeometry(.6,11,38),mFarbe("#8d9096"),13+i*11,170,-2);
+  }
+ }},
+ // Merax Flurgarderoben-Set Holzfarbe & Schwarz (B0DNK2QJKZ), 104 x 39 x 190 cm, nach Produktfoto: links Holzpaneel mit Ablage, Bügel und
+ // vier Haken, rechts Spiegel, davor Bank mit grauem Polster, Schublade über zwei offenen Schuhfächern, rechts schwarze Tür. Einzelmaße geschätzt.
+ "garderobe-merax-104":{b:104,t:39,h:190,bau(grp){
+  const CM=90,mE=mMat(MTX.artisan,"#c6a06c",1),mI=mMat(MTX.artisan,"#c6a06c",.72),mS=mFarbe("#1c1c1f"),mP=mFarbe("#8b8e93"),mM=mFarbe("#b9bcc1"),B=(x,y,z,a,b,c,m)=>mTeil(grp,new THREE.BoxGeometry(a,b,c),m,x,y,z);
+  mSchatten(grp,104,39);
+  mTeil(grp,rundBox(65,140,1.8,.2,CM,1,true),mE,-19.5,120,-18.5);
+  mTeil(grp,rundBox(39,140,1.6,.2,CM,1,true),mE,32.5,120,-18.6);
+  mTeil(grp,new THREE.PlaneGeometry(38.6,133),new THREE.MeshBasicMaterial({color:0xc4ced2}),32.5,117,-17.7);
+  mTeil(grp,rundBox(67,1.8,24,.2,CM,1),mE,-18.5,182,-6.5);
+  for(const x of [-42,3])B(x,175,-4,1.4,12,1.4,mS);B(-19.5,169.6,-4,46.4,1.4,1.4,mS);
+  for(const [x,y] of [[-42,152],[-14,152],[-42,130],[-14,130]])mTeil(grp,new THREE.CylinderGeometry(1.4,1.4,4,12),mS,x,y,-15.6).rotation.x=Math.PI/2;
+  for(const x of [-51.1,15,51.1])mTeil(grp,rundBox(1.8,45,37.4,.2,CM,1,true),mE,x,22.5,-.8);
+  for(const y of [2.5,44.1])mTeil(grp,rundBox(100.4,1.8,37.4,.2,CM,1),mE,0,y,-.8);
+  mTeil(grp,rundBox(64.4,1.6,36.6,.2,CM,1),mE,-18,24,-1);mTeil(grp,rundBox(1.6,20.6,36.6,.2,CM,1,true),mE,-18,13.4,-1);
+  mTeil(grp,rundBox(34.4,1.6,34,.2,CM,1),mE,33,24,-2);B(0,22.5,-19,100.4,43,.8,mI);
+  mTeil(grp,rundBox(104,5,38,1.8,24,3),mP,0,47.5,-.4);
+  if(moebelOffen)return;
+  mTeil(grp,rundBox(65,18.6,1.6,.2,CM,1),mE,-18,34.4,18.5);B(-18,36,19.2,11,1.1,.6,mM);
+  mTeil(grp,rundBox(35.5,40,1.6,.2,CM,1),mS,33.6,24,18.5);B(18.6,30,19.2,1,11,.6,mM);
  }},
  // MeMoreCool Cord-Bodensofa (B0FWR96QDJ), Maßbild: zu 150 x 90 x 46 (Sitz 30), aufgeklappt 180 tief (obere Schaumlage nach vorn gelegt).
  "sofa-cord":{b:150,t:90,h:46,bau(grp){
@@ -2182,7 +2232,8 @@ const MODELLE={
 // in Modellmaßen: x quer, y ab Unterkante, vorne ist +z. Scharnierseiten und Auszüge sind Annahmen, solange nichts anderes bekannt ist.
 const OFFEN={
  "lowboard-btm":[{a:"tuer",x0:-84,b:54,y0:16.8,y1:48.3,sch:"l",f:"#a5784a"},{a:"tuer",x0:30,b:54,y0:16.8,y1:48.3,sch:"r",f:"#a5784a"},{a:"schub",x0:-28.8,b:57.6,y0:17,y1:32,L:28,f:"#a5784a",i:"#7d5a36"}],
- "flur-brimnes":[{a:"tuer",x0:-58.5,b:39,y0:6,y1:188,sch:"l",f:"#1c1c1e"},{a:"tuer",x0:-19.5,b:39,y0:6,y1:188,sch:"l",f:"#1c1c1e"},{a:"tuer",x0:19.5,b:39,y0:6,y1:188,sch:"r",f:"#1c1c1e"}],
+ "tvbank-scandi":[{a:"tuer",x0:-68,b:37,y0:13.9,y1:51,sch:"l",f:"#1c1c1f"},{a:"tuer",x0:31,b:37,y0:13.9,y1:51,sch:"r",f:"#1c1c1f"},{a:"schub",x0:-30.8,b:61.6,y0:13.9,y1:32,L:28,f:"#1c1c1f",i:"#2a2a2d"}],
+ "flur-garderobe-merax":[{a:"tuer",x0:16,b:35.5,y0:4,y1:44,sch:"r",f:"#1c1c1f"},{a:"schub",x0:-50,b:65,y0:25,y1:44,L:28,f:"#c6a06c",i:"#8f7650"}],
  "lowboard-avignon":[{a:"tuer",x0:-92.3,b:37.8,y0:12.4,y1:49.8,sch:"l",f:"#c6a06c",i:"#8f7650",bf:"#d2ae78"},{a:"tuer",x0:-54.1,b:37.8,y0:12.4,y1:49.8,sch:"r",f:"#c6a06c",i:"#8f7650",bf:"#d2ae78"},{a:"tuer",x0:55.1,b:36.4,y0:12.4,y1:49.8,sch:"r",f:"#c6a06c",i:"#8f7650",bf:"#d2ae78"}],
  "vitrine-avignon":[{a:"tuer",x0:-30.7,b:41.4,y0:12.3,y1:126.6,sch:"l",f:"#c6a06c",i:"#8f7650",bf:"#d2ae78"}],
  "bad-waschmaschine":[{a:"tuer",x0:-17,b:34,y0:25,y1:59,sch:"l",f:"#c9ccd1",i:"#2a2d33"}],
@@ -2905,11 +2956,10 @@ const WK_LISTE=[
  {k:"Wohnzimmer"},
  {id:"w-bett-aogllati",name:"AOGLLATI Polsterbett 140 × 200, dunkelgrau",preis:229.99,shop:"amazonaog",liefer:"4.–5. Januar",link:"https://www.amazon.de/dp/B0HQ1LWFSY",hinweis:"217 × 157,5 × 88 cm, 4 Schubladen, Lattenrost, ohne Matratze.",an:true},
  {id:"w-sofa-merax",name:"Merax Cordsofa 229 mit Stauraumhocker und Konsole, grau",preis:329.99,shop:"amazonx",liefer:"6.–8. Januar",link:"https://www.amazon.de/dp/B0FX9HSB7L",hinweis:"229 × 149,5 × 83 cm mit Hocker, Sitzhöhe 47 cm. Noch keine Bewertungen.",an:true},
- {id:"w-tvbank-offen",name:"TV-Bank 130 × 35, noch nicht gewählt",preis:null,hinweis:"Nur ein Platzhalter in der 3D-Ansicht."},
+ {id:"w-tv-scandi",name:"Scandi TV-Lowboard 137, schwarz matt / Wotan Eiche",preis:99,shop:"amazonx",liefer:"auf Lager",link:"https://www.amazon.de/dp/B0H67YDGCH",hinweis:"137 × 36 × 54,6 cm, 2 Türen, 1 Schublade, 1 offenes Fach. Erst 1 Bewertung.",an:true},
  {k:"Flur"},
- {id:"f-brimnes",name:"IKEA BRIMNES Kleiderschrank 3-türig, schwarz",preis:129,shop:"ikea",liefer:"nicht geprüft",link:"https://www.ikea.com/de/de/p/brimnes-kleiderschrank-3-tuerig-schwarz-60407577/",hinweis:"117 × 50 × 190 cm, mit Spiegeltür.",an:true},
- {id:"f-vasagle",name:"VASAGLE Garderobe mit Sitzbank",preis:67.99,shop:"amazonx",liefer:"siehe Produktseite",link:"https://www.amazon.de/dp/B0CLS1429R",hinweis:"80,4 × 30 × 181,6 cm.",an:true},
- {id:"f-nissedal",name:"IKEA NISSEDAL Spiegel 40 × 150, schwarz",preis:29.99,shop:"ikea",liefer:"nicht geprüft",link:"https://www.ikea.com/de/de/p/nissedal-spiegel-schwarz-30320321/",hinweis:"Für den Flur.",an:true},
+ {id:"f-schrank-mit",name:"A&J MöbelLand MIT 120 Schwebetürenschrank, schwarz",preis:394,shop:"amazonx",liefer:"7.–11. Januar, Lieferung gratis",link:"https://www.amazon.de/dp/B0D3HWSFQ5",hinweis:"120 × 59,5 × 215 cm, Schiebetüren mit Holzlamellen und Spiegel.",an:true},
+ {id:"f-garderobe-merax",name:"Merax Flurgarderoben-Set mit Spiegel und Polsterbank",preis:119.99,shop:"amazonx",liefer:"siehe Produktseite",link:"https://www.amazon.de/dp/B0DNK2QJKZ",hinweis:"104 × 39 × 190 cm, Holzfarbe und Schwarz.",an:true},
  {k:"Fürs Bett"},
  {id:"matratze-bodyguard",name:"Matratze bett1 BODYGUARD 140 × 200, mittelfest/fester",preis:369,shop:"bett1",liefer:"5–7 Werktage",link:"https://www.bett1.de/produkte/bodyguard-anti-kartell-matratze-140x200",hinweis:"18,5 cm hoch, ca. 19 kg. Zum Wenden, 100 Nächte Probeschlafen. Preis vom 23.12.2026.",an:true},
  {k:"Kann später"},
