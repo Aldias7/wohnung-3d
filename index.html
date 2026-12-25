@@ -365,6 +365,8 @@ for(const r of [
   notiz:"229 x 83 cm, Sitzhöhe 47, Beine 11. Als L 149,5 tief. Tiefe ohne Hocker 78,5 daraus errechnet; Armlehnen und Konsole nach Foto geschätzt. Noch keine Bewertungen. Vor dem Kauf nachmessen."},
  {id:"hocker-merax",name:"Merax Stauraumhocker (im Sofa-Set)",breite:71,tiefe:71,hoehe:47,boden:0,x:346.5,z:319.5,drehung:270,farbe:"#6b6d71",modell:"hocker-merax",
   notiz:"71 x 71 x 47 cm, mit Stauraum, frei verschiebbar. Gehört zum Sofa-Set, Preis steht beim Sofa. Antippen öffnet den Deckel (Öffnung angenommen)."},
+ {id:"beistelltisch-yutvczo",name:"YUTVCZO Beistelltisch C-Form, nussbraun",breite:30,tiefe:45,hoehe:60,boden:0,x:295.5,z:172.5,drehung:270,farbe:"#5e412b",modell:"beistelltisch-c-45",preis:"55,99 €",link:"https://www.amazon.de/dp/B0D2RGWK9Y",
+  notiz:"45 x 30 x 60 cm, höhenverstellbar, trägt 3 kg. Auf Rollen, für den Saugroboter wegschiebbar. Farbvariante Nussbaum und Preis vor dem Kauf prüfen. Gestell und Fußhöhe angenommen."},
  {id:"fernseher",name:"Fernseher (124 x 72 cm)",breite:124,tiefe:24,hoehe:75.5,boden:47,x:559.5,z:243.5,drehung:90,farbe:"#131416",gruppe:"g-tv",modell:"tv-124",
   notiz:"Maße wie angegeben: 124 breit, 72 hoch, 5 dick, Füße 3,5 hoch und 24 tief. Form der Füße angenommen."},
  {id:"schreibtisch",name:"Schreibtisch (160 x 80)",breite:160,tiefe:80,hoehe:75,boden:0,x:456,z:42,drehung:0,farbe:"#1f2024",gruppe:"g-pc",modell:"schreibtisch-160",
@@ -1088,13 +1090,16 @@ function tuerKonflikt(o,tb){
  }
  return false;
 }
+// Gewollte Überschneidung: Der C-Tisch steht mit dem Fuß unter dem Sofa, die Platte liegt über dem Sitz.
+const UEBER=[["beistelltisch-yutvczo","sofa-merax-229"]];
+const darfUeber=(a,b)=>UEBER.some(p=>p.includes(a)&&p.includes(b));
 function berechne(){
  obbs={};stat={};const ids=[];
  for(const d of platziert()){obbs[d.id]=obbVon(d);ids.push(d.id);}
  for(const id of ids){
   const o=obbs[id],st={wand:false,moebel:false,tueren:[]};
   for(const k of kollStuecke){if(k.nur==="lauf")continue;if(hoeheUeberlappt(o,k)&&obbTreffer(o,k,0.4)){st.wand=true;break;}}
-  for(const j of ids){if(j===id)continue;const q=obbs[j];if(o.y1<=2||q.y1<=2)continue;if(hoeheUeberlappt(o,q)&&obbTreffer(o,q,0.4)){st.moebel=true;break;}}
+  for(const j of ids){if(j===id||darfUeber(id,j))continue;const q=obbs[j];if(o.y1<=2||q.y1<=2)continue;if(hoeheUeberlappt(o,q)&&obbTreffer(o,q,0.4)){st.moebel=true;break;}}
   for(const tb of tuerBereiche)if(tuerKonflikt(o,tb))st.tueren.push(tb.name);
   stat[id]=st;
  }
@@ -1453,6 +1458,19 @@ const MODELLE={
   mTeil(grp,rundBox(70,24,70,2,24,3),m,0,23,0);mTeil(grp,rundBox(5,2,1.4,.5,20,2),mFarbe("#b9bcc1"),0,32,35.2);
   const d=new THREE.Group();d.position.set(0,35,-35);if(moebelOffen){d.rotation.x=-1.2;mTeil(grp,new THREE.BoxGeometry(62,.4,62),mS,0,35.2,0);}grp.add(d);
   mTeil(d,rundBox(71,12,71,4,24,4),m2,0,6,35);
+ }},
+ // YUTVCZO Beistelltisch in C-Form (B0D2RGWK9Y), 45 x 30 x 60 cm laut Produktseite: Platte im selben Holz wie die Konsole am Sofa,
+ // schwarzes Gestell mit Rollen. Gestell, Säule und Fußhöhe (7 cm) sind angenommen. Die Säule steht vorne (+z), Fuß und Platte ragen nach hinten.
+ "beistelltisch-c-45":{b:30,t:45,h:60,bau(grp){
+  const mS=mFarbe("#17171a"),mE=mMat(MTX.nussbaum,"#825a3b",.75),mM=mFarbe("#b9bcc1");
+  mSchatten(grp,30,45);
+  mTeil(grp,rundBox(30,1.8,45,.4,90,1),mE,0,59.1,0);
+  mTeil(grp,new THREE.BoxGeometry(5,1.2,34),mS,0,57.6,3);
+  mTeil(grp,new THREE.CylinderGeometry(1.7,1.7,30,14),mS,0,21,19.5);mTeil(grp,new THREE.CylinderGeometry(1.2,1.2,24,14),mM,0,46,19.5);
+  mTeil(grp,new THREE.CylinderGeometry(.6,.6,4,10),mS,3,34,19.5).rotation.z=Math.PI/2;
+  mTeil(grp,new THREE.BoxGeometry(28,2,3),mS,0,6,19.5);
+  for(const x of [-12.5,12.5]){mTeil(grp,new THREE.BoxGeometry(3,2,41),mS,x,6,-.5);
+   for(const z of [-19,19.5])mTeil(grp,new THREE.CylinderGeometry(2.4,2.4,1.8,16),mS,x,2.4,z).rotation.z=Math.PI/2;}
  }},
  // YLGJ&TIDY Vintage TV-Schrank 140 in Braun (B0GW3DMGVZ), 140 x 39 x 47 cm, 17,8 cm Bodenfreiheit nach Maßbild: zwei Türen mit senkrechten Rillen (je 40),
  // in der Mitte zwei offene Fächer (56 breit), goldene Griffleisten, sechs Beine. Holz ist dasselbe Material wie die Konsole am Sofa, Ton nach Foto.
@@ -2958,6 +2976,7 @@ const WK_LISTE=[
  {k:"Wohnzimmer"},
  {id:"w-bett-aogllati",name:"AOGLLATI Polsterbett 140 × 200, dunkelgrau",preis:229.99,shop:"amazonaog",liefer:"4.–5. Januar",link:"https://www.amazon.de/dp/B0HQ1LWFSY",hinweis:"217 × 157,5 × 88 cm, 4 Schubladen, Lattenrost, ohne Matratze.",an:true},
  {id:"w-sofa-merax",name:"Merax Cordsofa 229 mit Stauraumhocker und Konsole, grau",preis:329.99,shop:"amazonx",liefer:"6.–8. Januar",link:"https://www.amazon.de/dp/B0FX9HSB7L",hinweis:"229 × 149,5 × 83 cm mit Hocker, Sitzhöhe 47 cm. Noch keine Bewertungen.",an:true},
+ {id:"w-beistelltisch",name:"YUTVCZO Beistelltisch C-Form mit Rollen, Nussbaum",preis:55.99,shop:"amazonx",liefer:"siehe Produktseite",link:"https://www.amazon.de/dp/B0D2RGWK9Y",hinweis:"45 × 30 × 60 cm, höhenverstellbar. Farbvariante Nussbaum und Preis vor dem Kauf prüfen.",an:true},
  {id:"w-tv-ylgj",name:"YLGJ&TIDY Vintage TV-Schrank 140, nussbraun",preis:79.99,shop:"amazonylgj",liefer:"siehe Produktseite",link:"https://www.amazon.de/dp/B0GW3DMGVZ",hinweis:"140 × 39 × 47 cm, 2 Rillentüren, 2 offene Fächer. Nur 6 Bewertungen.",an:true},
  {k:"Flur"},
  {id:"f-schrank-mit",name:"A&J MöbelLand MIT 120 Schwebetürenschrank, schwarz",preis:394,shop:"amazonx",liefer:"7.–11. Januar, Lieferung gratis",link:"https://www.amazon.de/dp/B0D3HWSFQ5",hinweis:"120 × 59,5 × 215 cm, Schiebetüren mit Holzlamellen und Spiegel.",an:true},
