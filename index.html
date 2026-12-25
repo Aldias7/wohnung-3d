@@ -358,33 +358,23 @@ let laufPos=null,lokalOk=true;
 S.moebel={};S.gruppen={};S.offen={};S.weg={};S.wegOffen={};S.bestaetigt={};
 for(const r of [
  {id:"bett-aogllati",name:"AOGLLATI Polsterbett 140 x 200, grau",breite:157.5,tiefe:217,hoehe:88,boden:0,x:83.75,z:110.5,drehung:0,farbe:"#4a4b50",modell:"bett-aogllati-gespiegelt",preis:"229,99 €",link:"https://www.amazon.de/dp/B0HQ1LWFSY",
-  notiz:"217 x 157,5 x 88 cm, Lattenrost, Matratze extra. Hier gespiegelt aufgebaut: Ablage an der linken Wand, 4 Schubladen zum Zimmer. Ob das geht, vor dem Kauf beim Händler fragen. Versand 49,99 €."},
- {id:"tvbank-platzhalter",name:"Platzhalter, TV-Bank 120 nicht gewählt",breite:120,tiefe:35,hoehe:50,boden:0,x:561.5,z:277,drehung:90,farbe:"#a5784a",gruppe:"g-tv",modell:"tvbank-platzhalter-120",
-  notiz:"Platz für eine TV-Bank mit 120 x 35 x 50 cm, noch kein Produkt und kein Preis. Zwischen Bank und Schreibtisch bleiben 55 cm frei, um hinten an den PC zu kommen."},
- {id:"sofa-merax-229",name:"Merax Cordsofa 229 mit Konsole, grau",breite:229,tiefe:78.5,hoehe:83,boden:0,x:281.75,z:240.5,drehung:270,farbe:"#6b6d71",modell:"sofa-merax-229",preis:"329,99 €",link:"https://www.amazon.de/dp/B0FX9HSB7L",
+  notiz:"217 x 157,5 x 88 cm, Lattenrost, Matratze extra. Aufbau hier: Kopfteil rechts, wenn man auf die Ablagewand schaut. Aus dem Produktbild abgelesen, beide Seiten möglich. Versand 49,99 €."},
+ {id:"tvbank-platzhalter",name:"Platzhalter, TV-Bank 130 nicht gewählt",breite:130,tiefe:35,hoehe:50,boden:0,x:561.5,z:243.5,drehung:90,farbe:"#a5784a",gruppe:"g-tv",modell:"tvbank-platzhalter-130",
+  notiz:"Platz für eine TV-Bank mit 130 x 35 x 50 cm, noch kein Produkt und kein Preis. Der Fernseher steht genau vor der Sofamitte."},
+ {id:"sofa-merax-229",name:"Merax Cordsofa 229 mit Konsole, grau",breite:229,tiefe:78.5,hoehe:83,boden:0,x:271.75,z:243.5,drehung:270,farbe:"#6b6d71",modell:"sofa-merax-229",preis:"329,99 €",link:"https://www.amazon.de/dp/B0FX9HSB7L",
   notiz:"229 x 83 cm, Sitzhöhe 47, Beine 11. Als L 149,5 tief. Tiefe ohne Hocker 78,5 daraus errechnet; Armlehnen und Konsole nach Foto geschätzt. Noch keine Bewertungen. Vor dem Kauf nachmessen."},
- {id:"hocker-merax",name:"Merax Stauraumhocker (im Sofa-Set)",breite:71,tiefe:71,hoehe:47,boden:0,x:356.5,z:319.5,drehung:270,farbe:"#6b6d71",modell:"hocker-merax",
+ {id:"hocker-merax",name:"Merax Stauraumhocker (im Sofa-Set)",breite:71,tiefe:71,hoehe:47,boden:0,x:346.5,z:319.5,drehung:270,farbe:"#6b6d71",modell:"hocker-merax",
   notiz:"71 x 71 x 47 cm, mit Stauraum, frei verschiebbar. Gehört zum Sofa-Set, Preis steht beim Sofa. Antippen öffnet den Deckel (Öffnung angenommen)."},
- {id:"tisch-platzhalter",name:"Platzhalter, Beistelltisch rund 40 cm",breite:40,tiefe:40,hoehe:45,boden:1.5,x:390,z:240,drehung:0,farbe:"#825a3b",modell:"beistelltisch-platzhalter-40",
-  notiz:"Platz für einen runden Beistelltisch, 40 cm Durchmesser, Höhe 45 cm angenommen. Noch kein Produkt und kein Preis."},
- {id:"lack-1",name:"IKEA LACK Wandregal Nussbaum (1)",breite:110,tiefe:26,hoehe:5,boden:120,x:296,z:348,drehung:180,farbe:"#825a3b",gruppe:"g-regal",modell:"wandregal-lack",preis:"12,99 €",link:"https://www.ikea.com/de/de/p/lack-wandregal-braun-nussbaumnachbildung-70653327/",
-  notiz:"110 x 26 x 5 cm an der Fensterwand über dem Sofaende, Unterkante 120 cm. Figuren nur angedeutet. Traglast und Wand prüfen."},
- {id:"lack-2",name:"IKEA LACK Wandregal Nussbaum (2)",breite:110,tiefe:26,hoehe:5,boden:155,x:296,z:348,drehung:180,farbe:"#825a3b",gruppe:"g-regal",modell:"wandregal-lack",preis:"12,99 €",link:"https://www.ikea.com/de/de/p/lack-wandregal-braun-nussbaumnachbildung-70653327/",
-  notiz:"110 x 26 x 5 cm an der Fensterwand über dem Sofaende, Unterkante 155 cm. Figuren nur angedeutet. Traglast und Wand prüfen."},
- {id:"lack-3",name:"IKEA LACK Wandregal Nussbaum (3)",breite:110,tiefe:26,hoehe:5,boden:190,x:296,z:348,drehung:180,farbe:"#825a3b",gruppe:"g-regal",modell:"wandregal-lack",preis:"12,99 €",link:"https://www.ikea.com/de/de/p/lack-wandregal-braun-nussbaumnachbildung-70653327/",
-  notiz:"110 x 26 x 5 cm an der Fensterwand über dem Sofaende, Unterkante 190 cm. Figuren nur angedeutet. Traglast und Wand prüfen."},
- {id:"teppich-vaexelfel",name:"IKEA VÄXELFEL Teppich blau 160 x 230",breite:230,tiefe:160,hoehe:1.5,boden:0,x:340,z:237,drehung:90,farbe:"#5f8f99",modell:"teppich-vaexelfel",preis:"59,99 €",link:"https://www.ikea.com/de/de/p/vaexelfel-teppich-kurzflor-blau-20638706/",
-  notiz:"160 x 230 cm, Kurzflor mit Wellenmuster. Auf dem Foto eher petrolblau."},
- {id:"fernseher",name:"Fernseher (124 x 72 cm)",breite:124,tiefe:24,hoehe:75.5,boden:50,x:561.5,z:277,drehung:90,farbe:"#131416",gruppe:"g-tv",modell:"tv-124",
+ {id:"fernseher",name:"Fernseher (124 x 72 cm)",breite:124,tiefe:24,hoehe:75.5,boden:50,x:561.5,z:243.5,drehung:90,farbe:"#131416",gruppe:"g-tv",modell:"tv-124",
   notiz:"Maße wie angegeben: 124 breit, 72 hoch, 5 dick, Füße 3,5 hoch und 24 tief. Form der Füße angenommen."},
- {id:"schreibtisch",name:"Schreibtisch (160 x 80)",breite:160,tiefe:80,hoehe:75,boden:0,x:539,z:82,drehung:90,farbe:"#1f2024",gruppe:"g-pc",modell:"schreibtisch-160",
-  notiz:"Schwarze Platte 160 x 80 cm, Höhe und Gestell angenommen. An der rechten Wand, PC am rechten Tischende. Daneben 55 cm frei, um hinten an den PC zu kommen."},
- {id:"monitor-links",name:"Monitor links (32 Zoll angenommen)",breite:71.4,tiefe:20,hoehe:56,boden:75,x:566,z:39,drehung:90,farbe:"#151618",gruppe:"g-pc",modell:"monitor-32",
+ {id:"schreibtisch",name:"Schreibtisch (160 x 80)",breite:160,tiefe:80,hoehe:75,boden:0,x:456,z:42,drehung:0,farbe:"#1f2024",gruppe:"g-pc",modell:"schreibtisch-160",
+  notiz:"Schwarze Platte 160 x 80 cm, Höhe und Gestell angenommen. An der Türwand rechts der Zimmertür, PC am rechten Tischende. Rechts daneben 46 bis 48 cm frei, um hinten an den PC zu kommen."},
+ {id:"monitor-links",name:"Monitor links (32 Zoll angenommen)",breite:71.4,tiefe:20,hoehe:56,boden:75,x:413.4,z:14,drehung:0,farbe:"#151618",gruppe:"g-pc",modell:"monitor-32",
   notiz:"Nach Foto, Größe angenommen."},
- {id:"monitor-rechts",name:"Monitor rechts, gebogen (27 Zoll angenommen)",breite:61,tiefe:22,hoehe:53,boden:75,x:561,z:107,drehung:98,farbe:"#151618",gruppe:"g-pc",modell:"monitor-27-gebogen",
+ {id:"monitor-rechts",name:"Monitor rechts, gebogen (27 Zoll angenommen)",breite:61,tiefe:22,hoehe:53,boden:75,x:480.6,z:14,drehung:5,farbe:"#151618",gruppe:"g-pc",modell:"monitor-27-gebogen",
   notiz:"Nach Foto, Größe angenommen. Etwas zum Sitzplatz eingedreht."},
- {id:"pc",name:"PC",breite:22,tiefe:46,hoehe:48,boden:75,x:531,z:150,drehung:90,farbe:"#141518",gruppe:"g-pc",modell:"pc-tower",
-  notiz:"Nach Foto, Größe angenommen. Steht rechts, Glasscheibe zeigt zum Sitzplatz. An die Kabel kommt man vom freien Platz neben dem Tisch."},
+ {id:"pc",name:"PC",breite:22,tiefe:46,hoehe:48,boden:75,x:523,z:49,drehung:0,farbe:"#141518",gruppe:"g-pc",modell:"pc-tower",
+  notiz:"Nach Foto, Größe angenommen. Steht rechts, Glasscheibe zeigt zum Sitzplatz. An die Kabel kommt man vom freien Platz zwischen Tisch und rechter Wand."},
  {id:"flur-brimnes",name:"IKEA BRIMNES Kleiderschrank, schwarz",breite:117,tiefe:50,hoehe:190,boden:0,x:381,z:-109,drehung:90,farbe:"#1c1c1e",modell:"schrank-brimnes",preis:"129,00 €",link:"https://www.ikea.com/de/de/p/brimnes-kleiderschrank-3-tuerig-schwarz-60407577/",
   notiz:"117 x 50 x 190 cm, 3 Türen, eine mit Spiegel. An der Wand befestigen. Lage des Lichtschalters nachmessen."},
  {id:"flur-vasagle",name:"VASAGLE Garderobe mit Sitzbank",breite:80.4,tiefe:30,hoehe:181.6,boden:0,x:243,z:-173,drehung:270,farbe:"#6b4a33",modell:"garderobe-vasagle",preis:"67,99 €",link:"https://www.amazon.de/dp/B0CLS1429R",
@@ -417,7 +407,7 @@ for(const r of [
   notiz:"Verdunkelungsrollo mit Kassette und Seitenschienen auf dem Türflügel, geht beim Öffnen mit. Größe nach Messung."},
  {id:"pl-fest",name:"Rollo anthrazit festes Glas (Idee)",breite:50,hoehe:215,boden:10,x:390.5,z:357.5,gruppe:"g-plissee",modell:"rollo-kassette",farbe:"#2b2d31",drehung:180,tiefe:5,link:"https://www.kaufland.de/product/433192218/",
   notiz:"Festes Glasteil: Kassette und Schienen werden auf den Rahmen geklebt. Größe nach Messung."},
- {id:"stuhl-gaming",name:"Gaming-Stuhl Secretlab TITAN Evo (Idee: Pokémon Gengar Edition)",breite:70,tiefe:70,hoehe:135,boden:0,x:454,z:82,drehung:270,farbe:"#2a1f38",modell:"gaming-stuhl",link:"https://animecorner.me/secretlab-reveals-pokemon-titan-evo-gaming-chairs-with-pikachu-gengar-and-eevee-editions/",
+ {id:"stuhl-gaming",name:"Gaming-Stuhl Secretlab TITAN Evo (Idee: Pokémon Gengar Edition)",breite:70,tiefe:70,hoehe:135,boden:0,x:456,z:130,drehung:180,farbe:"#2a1f38",modell:"gaming-stuhl",link:"https://animecorner.me/secretlab-reveals-pokemon-titan-evo-gaming-chairs-with-pikachu-gengar-and-eevee-editions/",
   notiz:"Idee für den Schreibtisch: Secretlab TITAN Evo. Zu Overlord, Slime oder SAO gibt es keine Edition, deshalb Pokémon; die Gengar Edition ist dunkel und passt zu den schwarzen Akzenten. Preis nicht in der Summe."},
  {id:"robby-station",name:"Robby-Station (Platz)",breite:40,tiefe:45,hoehe:45,boden:0,x:27.5,z:323,drehung:270,farbe:"#1d1e21",modell:"robby-station",
   notiz:"Saug-Wisch-Station an der linken Wand neben dem Fenster, Steckdose dahinter. Davor ist frei zum Anfahren."},
@@ -443,7 +433,7 @@ S.gruppen["g-plissee"]=saeubereGruppe({id:"g-plissee",name:"Rollos"},"g-plissee"
 S.gruppen["g-kueche"]=saeubereGruppe({id:"g-kueche",name:"Küche (Entwurf)"},"g-kueche");
 S.gruppen["g-wm"]=saeubereGruppe({id:"g-wm",name:"Waschmaschine mit Regal"},"g-wm");
 S.gruppen["g-bretter"]=saeubereGruppe({id:"g-bretter",name:"Wandboard und Regalpaneel"},"g-bretter");
-for(const g of [{id:"g-tv",name:"Fernseher mit TV-Bank"},{id:"g-regal",name:"Drei Wandregale"},{id:"g-pc",name:"Schreibtisch-Platz"}])S.gruppen[g.id]=saeubereGruppe(g,g.id);
+for(const g of [{id:"g-tv",name:"Fernseher mit TV-Bank"},{id:"g-pc",name:"Schreibtisch-Platz"}])S.gruppen[g.id]=saeubereGruppe(g,g.id);
 function sichere(){try{localStorage.setItem(KEY,JSON.stringify({m:S.moebel,g:S.gruppen,o:S.offen,w:S.weg,wo:S.wegOffen,b:S.bestaetigt,e:S.einst,p:laufPos}));}catch(e){lokalOk=false;}}
 
 
@@ -1466,20 +1456,13 @@ const MODELLE={
   const d=new THREE.Group();d.position.set(0,35,-35);if(moebelOffen){d.rotation.x=-1.2;mTeil(grp,new THREE.BoxGeometry(62,.4,62),mS,0,35.2,0);}grp.add(d);
   mTeil(d,rundBox(71,12,71,4,24,4),m2,0,6,35);
  }},
- // Platzhalter, noch kein Produkt gewählt: TV-Bank 120 x 35 x 50 auf Beinen, zwei Türen.
- "tvbank-platzhalter-120":{b:120,t:35,h:50,bau(grp){
+ // Platzhalter, noch kein Produkt gewählt: TV-Bank 130 x 35 x 50 auf Beinen, zwei Türen.
+ "tvbank-platzhalter-130":{b:130,t:35,h:50,bau(grp){
   const mS=mFarbe("#1b1b1d"),mE=mMat(MTX.artisan,"#a5784a",.85);
-  mSchatten(grp,120,35);
-  for(const x of [-56,56])for(const z of [-14,13])mTeil(grp,new THREE.BoxGeometry(2.5,15,2.5),mS,x,7.5,z);
-  mTeil(grp,rundBox(120,35,33.4,.4,90,1),mS,0,32.5,-.8);
-  for(const x of [-29.5,29.5])mTeil(grp,rundBox(57.5,31.5,1.6,.2,90,1),mE,x,32.5,16.7);
- }},
- // Platzhalter, noch kein Produkt gewählt: runder Beistelltisch, 40 cm.
- "beistelltisch-platzhalter-40":{b:40,t:40,h:45,bau(grp){
-  const mS=mFarbe("#1b1b1d");
-  mSchatten(grp,36,36);
-  mTeil(grp,new THREE.CylinderGeometry(15,15,1.4,40),mS,0,.7,0);mTeil(grp,new THREE.CylinderGeometry(1.6,1.6,42,14),mS,0,22,0);
-  mTeil(grp,new THREE.CylinderGeometry(20,20,2.2,48),mMat(MTX.nussbaum,"#825a3b",1),0,43.9,0);
+  mSchatten(grp,130,35);
+  for(const x of [-61,61])for(const z of [-14,13])mTeil(grp,new THREE.BoxGeometry(2.5,15,2.5),mS,x,7.5,z);
+  mTeil(grp,rundBox(130,35,33.4,.4,90,1),mS,0,32.5,-.8);
+  for(const x of [-32,32])mTeil(grp,rundBox(62.5,31.5,1.6,.2,90,1),mE,x,32.5,16.7);
  }},
  // MeMoreCool Cord-Bodensofa (B0FWR96QDJ), Maßbild: zu 150 x 90 x 46 (Sitz 30), aufgeklappt 180 tief (obere Schaumlage nach vorn gelegt).
  "sofa-cord":{b:150,t:90,h:46,bau(grp){
@@ -2922,10 +2905,7 @@ const WK_LISTE=[
  {k:"Wohnzimmer"},
  {id:"w-bett-aogllati",name:"AOGLLATI Polsterbett 140 × 200, dunkelgrau",preis:229.99,shop:"amazonaog",liefer:"4.–5. Januar",link:"https://www.amazon.de/dp/B0HQ1LWFSY",hinweis:"217 × 157,5 × 88 cm, 4 Schubladen, Lattenrost, ohne Matratze.",an:true},
  {id:"w-sofa-merax",name:"Merax Cordsofa 229 mit Stauraumhocker und Konsole, grau",preis:329.99,shop:"amazonx",liefer:"6.–8. Januar",link:"https://www.amazon.de/dp/B0FX9HSB7L",hinweis:"229 × 149,5 × 83 cm mit Hocker, Sitzhöhe 47 cm. Noch keine Bewertungen.",an:true},
- {id:"w-tvbank-offen",name:"TV-Bank 120 × 35, noch nicht gewählt",preis:null,hinweis:"Nur ein Platzhalter in der 3D-Ansicht."},
- {id:"w-tisch-offen",name:"Beistelltisch rund 40 cm, noch nicht gewählt",preis:null,hinweis:"Nur ein Platzhalter in der 3D-Ansicht."},
- {id:"w-lack",name:"3 × IKEA LACK Wandregal Nussbaum 110",preis:38.97,shop:"ikea",liefer:"nicht geprüft",link:"https://www.ikea.com/de/de/p/lack-wandregal-braun-nussbaumnachbildung-70653327/",hinweis:"Je 110 × 26 × 5 cm, 12,99 € das Stück.",an:true},
- {id:"w-teppich",name:"IKEA VÄXELFEL Teppich blau 160 × 230",preis:59.99,shop:"ikea",liefer:"nicht geprüft",link:"https://www.ikea.com/de/de/p/vaexelfel-teppich-kurzflor-blau-20638706/",hinweis:"Kurzflor mit Wellenmuster.",an:true},
+ {id:"w-tvbank-offen",name:"TV-Bank 130 × 35, noch nicht gewählt",preis:null,hinweis:"Nur ein Platzhalter in der 3D-Ansicht."},
  {k:"Flur"},
  {id:"f-brimnes",name:"IKEA BRIMNES Kleiderschrank 3-türig, schwarz",preis:129,shop:"ikea",liefer:"nicht geprüft",link:"https://www.ikea.com/de/de/p/brimnes-kleiderschrank-3-tuerig-schwarz-60407577/",hinweis:"117 × 50 × 190 cm, mit Spiegeltür.",an:true},
  {id:"f-vasagle",name:"VASAGLE Garderobe mit Sitzbank",preis:67.99,shop:"amazonx",liefer:"siehe Produktseite",link:"https://www.amazon.de/dp/B0CLS1429R",hinweis:"80,4 × 30 × 181,6 cm.",an:true},
