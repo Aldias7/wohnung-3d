@@ -342,7 +342,7 @@ const S={moebel:{},gruppen:{},offen:{},weg:{},wegOffen:{},bestaetigt:{},einst:{n
 let moebelOffen=false;
 // Einzeln geöffnete Möbel (Antippen öffnet und schließt). moebelOffen gilt nur während des Baus eines Modells.
 const offenIds=new Set();
-const OFFEN_MODELLE=["sofa-cord","bett-aogllati","sofa-ablage-liege","tvwand-merax","couchtisch-rund","couchtisch-mossora","garderobe-bank-100","bett-muskel-140","bett-muskel-140-gedreht","bett-joel-140","bett-callao-140","couchtisch-trendwerk","couchtisch-woltu","schrank-lamellen-150","schrank-nata-150"];
+const OFFEN_MODELLE=["sofa-cord","bett-aogllati","bett-aogllati-gespiegelt","sofa-ablage-liege","tvwand-merax","couchtisch-rund","couchtisch-mossora","garderobe-bank-100","bett-muskel-140","bett-muskel-140-gedreht","bett-joel-140","bett-callao-140","couchtisch-trendwerk","couchtisch-woltu","schrank-lamellen-150","schrank-nata-150"];
 const kannAuf=d=>!!d&&!d.abgelegt&&(Object.prototype.hasOwnProperty.call(OFFEN,d.id)||OFFEN_MODELLE.includes(d.modell));
 let laufPos=null,lokalOk=true;
 (function laden(){
@@ -357,34 +357,34 @@ let laufPos=null,lokalOk=true;
 })();
 S.moebel={};S.gruppen={};S.offen={};S.weg={};S.wegOffen={};S.bestaetigt={};
 for(const r of [
- {id:"bett-aogllati",name:"AOGLLATI Polsterbett 140 x 200, grau",breite:157.5,tiefe:217,hoehe:88,boden:0,x:108.5,z:78.75,drehung:270,farbe:"#4a4b50",modell:"bett-aogllati",preis:"229,99 €",link:"https://www.amazon.de/dp/B0HQ1LWFSY",
-  notiz:"217 x 157,5 x 88 cm (Maßbild), Leinenoptik, Lattenrost, Matratze extra. 4 Schubladen 30 cm tief zur freien Seite, Ablagen an Kopf- und Türwand, LED, USB. Versand 49,99 €."},
- {id:"lowboard-btm",name:"BTM TV-Schrank 170, Schwarz/Eiche",breite:170,tiefe:35,hoehe:50,boden:0,x:17.5,z:260.5,drehung:270,farbe:"#a5784a",gruppe:"g-tv",modell:"lowboard-btm",preis:"88,70 €",link:"https://www.amazon.de/dp/B0GQ3XKLJ4",
-  notiz:"170 x 35 x 50 cm, schwarz mit Eiche-Dekor, 2 Türen, offenes Fach, 1 Schublade. Beine 15 cm (Maßbild), Saugroboter passt. Trägt 45 kg. Bettschublade am Kopf geht nur 18 cm auf."},
- {id:"sofa-cord",name:"MeMoreCool Cord-Schlafsofa, schwarz",breite:150,tiefe:90,hoehe:46,boden:0,x:315,z:277,drehung:90,farbe:"#17181a",modell:"sofa-cord",preis:"157,85 €",link:"https://www.amazon.de/dp/B0FWR96QDJ",
-  notiz:"Zu 150 x 90 x 46 cm, aufgeklappt 150 x 180 (ganz flach 203 lang, 15 hoch). Antippen klappt um: dann Tisch und Hocker wegschieben. Hersteller: an einer Wand benutzen. 3,9 Sterne."},
- {id:"couchtisch-mossora",name:"Couchtisch Mossora rund mit Liftplatte",breite:68,tiefe:68,hoehe:48,boden:0,x:199,z:277,drehung:270,farbe:"#825a3b",modell:"couchtisch-mossora",preis:"119,99 €",link:"https://www.amazon.de/dp/B0G46TN9KJ",
-  notiz:"Amazon, 68 cm rund, 48 cm hoch, Platte hebt auf 64 cm. Trommelsockel bis zum Boden, Schiebetür mit schwarzem Griff, keine Rollen."},
+ {id:"bett-aogllati",name:"AOGLLATI Polsterbett 140 x 200, grau",breite:157.5,tiefe:217,hoehe:88,boden:0,x:83.75,z:110.5,drehung:0,farbe:"#4a4b50",modell:"bett-aogllati-gespiegelt",preis:"229,99 €",link:"https://www.amazon.de/dp/B0HQ1LWFSY",
+  notiz:"217 x 157,5 x 88 cm, Lattenrost, Matratze extra. Hier gespiegelt aufgebaut: Ablage an der linken Wand, 4 Schubladen zum Zimmer. Ob das geht, vor dem Kauf beim Händler fragen. Versand 49,99 €."},
+ {id:"tvbank-platzhalter",name:"Platzhalter, TV-Bank 120 nicht gewählt",breite:120,tiefe:35,hoehe:50,boden:0,x:561.5,z:277,drehung:90,farbe:"#a5784a",gruppe:"g-tv",modell:"tvbank-platzhalter-120",
+  notiz:"Platz für eine TV-Bank mit 120 x 35 x 50 cm, noch kein Produkt und kein Preis. Zwischen Bank und Schreibtisch bleiben 55 cm frei, um hinten an den PC zu kommen."},
+ {id:"sofa-platzhalter",name:"Platzhalter, Sofa noch nicht gewählt",breite:230,tiefe:95,hoehe:85,boden:0,x:290,z:240,drehung:270,farbe:"#8b8e94",modell:"sofa-platzhalter-230",
+  notiz:"Platz für einen 3-Sitzer mit 230 x 95 cm, Sitzhöhe 45 cm, Blick zum Fernseher. Noch kein Produkt und kein Preis. Farbe und Form sind nur angedeutet."},
+ {id:"tisch-platzhalter",name:"Platzhalter, Beistelltisch rund 40 cm",breite:40,tiefe:40,hoehe:45,boden:1.5,x:390,z:240,drehung:0,farbe:"#825a3b",modell:"beistelltisch-platzhalter-40",
+  notiz:"Platz für einen runden Beistelltisch, 40 cm Durchmesser, Höhe 45 cm angenommen. Noch kein Produkt und kein Preis."},
  {id:"lack-1",name:"IKEA LACK Wandregal Nussbaum (1)",breite:110,tiefe:26,hoehe:5,boden:120,x:296,z:348,drehung:180,farbe:"#825a3b",gruppe:"g-regal",modell:"wandregal-lack",preis:"12,99 €",link:"https://www.ikea.com/de/de/p/lack-wandregal-braun-nussbaumnachbildung-70653327/",
-  notiz:"110 x 26 x 5 cm an der Fensterwand, Unterkante 120 cm. Figuren nur angedeutet. Traglast und Wand prüfen."},
+  notiz:"110 x 26 x 5 cm an der Fensterwand über dem Sofaende, Unterkante 120 cm. Figuren nur angedeutet. Traglast und Wand prüfen."},
  {id:"lack-2",name:"IKEA LACK Wandregal Nussbaum (2)",breite:110,tiefe:26,hoehe:5,boden:155,x:296,z:348,drehung:180,farbe:"#825a3b",gruppe:"g-regal",modell:"wandregal-lack",preis:"12,99 €",link:"https://www.ikea.com/de/de/p/lack-wandregal-braun-nussbaumnachbildung-70653327/",
-  notiz:"110 x 26 x 5 cm an der Fensterwand, Unterkante 155 cm. Figuren nur angedeutet. Traglast und Wand prüfen."},
+  notiz:"110 x 26 x 5 cm an der Fensterwand über dem Sofaende, Unterkante 155 cm. Figuren nur angedeutet. Traglast und Wand prüfen."},
  {id:"lack-3",name:"IKEA LACK Wandregal Nussbaum (3)",breite:110,tiefe:26,hoehe:5,boden:190,x:296,z:348,drehung:180,farbe:"#825a3b",gruppe:"g-regal",modell:"wandregal-lack",preis:"12,99 €",link:"https://www.ikea.com/de/de/p/lack-wandregal-braun-nussbaumnachbildung-70653327/",
-  notiz:"110 x 26 x 5 cm an der Fensterwand, Unterkante 190 cm. Figuren nur angedeutet. Traglast und Wand prüfen."},
- {id:"hocker-kjuge",name:"IKEA KJUGE Hocker, dunkelgrau",breite:38,tiefe:38,hoehe:33,boden:0,x:251,z:332,drehung:0,farbe:"#2c2d31",modell:"hocker-kjuge",preis:"9,99 €",link:"https://www.ikea.com/de/de/p/kjuge-hocker-mit-aufbewahrung-knisa-dunkelgrau-90531900/",
+  notiz:"110 x 26 x 5 cm an der Fensterwand über dem Sofaende, Unterkante 190 cm. Figuren nur angedeutet. Traglast und Wand prüfen."},
+ {id:"hocker-kjuge",name:"IKEA KJUGE Hocker, dunkelgrau",breite:38,tiefe:38,hoehe:33,boden:0,x:361,z:328,drehung:0,farbe:"#2c2d31",modell:"hocker-kjuge",preis:"9,99 €",link:"https://www.ikea.com/de/de/p/kjuge-hocker-mit-aufbewahrung-knisa-dunkelgrau-90531900/",
   notiz:"38 cm, sechseckig, 33 cm hoch, mit Aufbewahrung. Steht am Fensterende vor dem Sofa, auch als Fußablage."},
- {id:"teppich-vaexelfel",name:"IKEA VÄXELFEL Teppich blau 160 x 230",breite:230,tiefe:160,hoehe:1.5,boden:0,x:170,z:265,drehung:0,farbe:"#5f8f99",modell:"teppich-vaexelfel",preis:"59,99 €",link:"https://www.ikea.com/de/de/p/vaexelfel-teppich-kurzflor-blau-20638706/",
+ {id:"teppich-vaexelfel",name:"IKEA VÄXELFEL Teppich blau 160 x 230",breite:230,tiefe:160,hoehe:1.5,boden:0,x:340,z:237,drehung:90,farbe:"#5f8f99",modell:"teppich-vaexelfel",preis:"59,99 €",link:"https://www.ikea.com/de/de/p/vaexelfel-teppich-kurzflor-blau-20638706/",
   notiz:"160 x 230 cm, Kurzflor mit Wellenmuster. Auf dem Foto eher petrolblau."},
- {id:"fernseher",name:"Fernseher (124 x 72 cm)",breite:124,tiefe:24,hoehe:75.5,boden:50,x:17.5,z:277,drehung:270,farbe:"#131416",gruppe:"g-tv",modell:"tv-124",
+ {id:"fernseher",name:"Fernseher (124 x 72 cm)",breite:124,tiefe:24,hoehe:75.5,boden:50,x:561.5,z:277,drehung:90,farbe:"#131416",gruppe:"g-tv",modell:"tv-124",
   notiz:"Maße wie angegeben: 124 breit, 72 hoch, 5 dick, Füße 3,5 hoch und 24 tief. Form der Füße angenommen."},
- {id:"schreibtisch",name:"Schreibtisch (160 x 80)",breite:160,tiefe:80,hoehe:75,boden:0,x:544,z:150,drehung:90,farbe:"#1f2024",gruppe:"g-pc",modell:"schreibtisch-160",
-  notiz:"Schwarze Platte 160 x 80 cm, Höhe und Gestell angenommen. An der rechten Wand, Fenster seitlich. An der Türwandseite 70 cm Platz, um an den PC zu kommen."},
- {id:"monitor-links",name:"Monitor links (32 Zoll angenommen)",breite:71.4,tiefe:20,hoehe:56,boden:75,x:566,z:129,drehung:90,farbe:"#151618",gruppe:"g-pc",modell:"monitor-32",
+ {id:"schreibtisch",name:"Schreibtisch (160 x 80)",breite:160,tiefe:80,hoehe:75,boden:0,x:539,z:82,drehung:90,farbe:"#1f2024",gruppe:"g-pc",modell:"schreibtisch-160",
+  notiz:"Schwarze Platte 160 x 80 cm, Höhe und Gestell angenommen. An der rechten Wand, PC am rechten Tischende. Daneben 55 cm frei, um hinten an den PC zu kommen."},
+ {id:"monitor-links",name:"Monitor links (32 Zoll angenommen)",breite:71.4,tiefe:20,hoehe:56,boden:75,x:566,z:39,drehung:90,farbe:"#151618",gruppe:"g-pc",modell:"monitor-32",
   notiz:"Nach Foto, Größe angenommen."},
- {id:"monitor-rechts",name:"Monitor rechts, gebogen (27 Zoll angenommen)",breite:61,tiefe:22,hoehe:53,boden:75,x:561,z:199,drehung:108,farbe:"#151618",gruppe:"g-pc",modell:"monitor-27-gebogen",
+ {id:"monitor-rechts",name:"Monitor rechts, gebogen (27 Zoll angenommen)",breite:61,tiefe:22,hoehe:53,boden:75,x:561,z:107,drehung:98,farbe:"#151618",gruppe:"g-pc",modell:"monitor-27-gebogen",
   notiz:"Nach Foto, Größe angenommen. Etwas zum Sitzplatz eingedreht."},
- {id:"pc",name:"PC",breite:22,tiefe:46,hoehe:48,boden:75,x:558,z:82,drehung:90,farbe:"#141518",gruppe:"g-pc",modell:"pc-tower",
-  notiz:"Nach Foto, Größe angenommen. Am Tischende Richtung Türwand, von dort kommt man an die Kabel."},
+ {id:"pc",name:"PC",breite:22,tiefe:46,hoehe:48,boden:75,x:531,z:150,drehung:90,farbe:"#141518",gruppe:"g-pc",modell:"pc-tower",
+  notiz:"Nach Foto, Größe angenommen. Steht rechts, Glasscheibe zeigt zum Sitzplatz. An die Kabel kommt man vom freien Platz neben dem Tisch."},
  {id:"flur-brimnes",name:"IKEA BRIMNES Kleiderschrank, schwarz",breite:117,tiefe:50,hoehe:190,boden:0,x:381,z:-109,drehung:90,farbe:"#1c1c1e",modell:"schrank-brimnes",preis:"129,00 €",link:"https://www.ikea.com/de/de/p/brimnes-kleiderschrank-3-tuerig-schwarz-60407577/",
   notiz:"117 x 50 x 190 cm, 3 Türen, eine mit Spiegel. An der Wand befestigen. Lage des Lichtschalters nachmessen."},
  {id:"flur-vasagle",name:"VASAGLE Garderobe mit Sitzbank",breite:80.4,tiefe:30,hoehe:181.6,boden:0,x:243,z:-173,drehung:270,farbe:"#6b4a33",modell:"garderobe-vasagle",preis:"67,99 €",link:"https://www.amazon.de/dp/B0CLS1429R",
@@ -417,12 +417,12 @@ for(const r of [
   notiz:"Verdunkelungsrollo mit Kassette und Seitenschienen auf dem Türflügel, geht beim Öffnen mit. Größe nach Messung."},
  {id:"pl-fest",name:"Rollo anthrazit festes Glas (Idee)",breite:50,hoehe:215,boden:10,x:390.5,z:357.5,gruppe:"g-plissee",modell:"rollo-kassette",farbe:"#2b2d31",drehung:180,tiefe:5,link:"https://www.kaufland.de/product/433192218/",
   notiz:"Festes Glasteil: Kassette und Schienen werden auf den Rahmen geklebt. Größe nach Messung."},
- {id:"stuhl-gaming",name:"Gaming-Stuhl Secretlab TITAN Evo (Idee: Pokémon Gengar Edition)",breite:70,tiefe:70,hoehe:135,boden:0,x:465,z:150,drehung:270,farbe:"#2a1f38",modell:"gaming-stuhl",link:"https://animecorner.me/secretlab-reveals-pokemon-titan-evo-gaming-chairs-with-pikachu-gengar-and-eevee-editions/",
+ {id:"stuhl-gaming",name:"Gaming-Stuhl Secretlab TITAN Evo (Idee: Pokémon Gengar Edition)",breite:70,tiefe:70,hoehe:135,boden:0,x:454,z:82,drehung:270,farbe:"#2a1f38",modell:"gaming-stuhl",link:"https://animecorner.me/secretlab-reveals-pokemon-titan-evo-gaming-chairs-with-pikachu-gengar-and-eevee-editions/",
   notiz:"Idee für den Schreibtisch: Secretlab TITAN Evo. Zu Overlord, Slime oder SAO gibt es keine Edition, deshalb Pokémon; die Gengar Edition ist dunkel und passt zu den schwarzen Akzenten. Preis nicht in der Summe."},
- {id:"robby-station",name:"Robby-Station (Platz)",breite:40,tiefe:45,hoehe:45,boden:0,x:384,z:22.5,drehung:0,farbe:"#1d1e21",modell:"robby-station",
-  notiz:"Saug-Wisch-Station an der Türwand neben der Zimmertür, Steckdose direkt dahinter. Davor bleiben über 50 cm frei zum Anfahren."},
- {id:"waeschestaender",name:"Wäscheständer Leifheit Pegasus 150 Solid Slim (zusammengeklappt)",breite:54.5,tiefe:7,hoehe:94.5,preis:"36,09 €",boden:0,x:455,z:4,drehung:0,farbe:"#cfd3d8",modell:"waeschestaender-zu",
-  notiz:"Flügel-Wäscheständer, zusammengeklappt an der Türwand hinter dem PC-Platz. Zum Trocknen aufstellen. 94,5 x 54,5 x 7 cm, aufgebaut 157 x 55 x 87 cm."},
+ {id:"robby-station",name:"Robby-Station (Platz)",breite:40,tiefe:45,hoehe:45,boden:0,x:27.5,z:323,drehung:270,farbe:"#1d1e21",modell:"robby-station",
+  notiz:"Saug-Wisch-Station an der linken Wand neben dem Fenster, Steckdose dahinter. Davor ist frei zum Anfahren."},
+ {id:"waeschestaender",name:"Wäscheständer Leifheit Pegasus 150 Solid Slim (zusammengeklappt)",breite:54.5,tiefe:7,hoehe:94.5,preis:"36,09 €",boden:0,x:554,z:356.5,drehung:180,farbe:"#cfd3d8",modell:"waeschestaender-zu",
+  notiz:"Flügel-Wäscheständer, zusammengeklappt in der Ecke neben der Balkontür. Zum Trocknen aufstellen. 94,5 x 54,5 x 7 cm, aufgebaut 157 x 55 x 87 cm."},
  {id:"k-platte-hinten",name:"Arbeitsplatte hinten (neu, Holzoptik)",breite:218,tiefe:60,hoehe:3,boden:85,x:109,z:-131.4,drehung:0,farbe:"#c6a06c",modell:"k-platte-218",gruppe:"g-kueche",
   notiz:"Neue Arbeitsplatte in Holzoptik, auf Maß zugeschnitten, mit Ausschnitt fürs Becken."},
  {id:"k-platte-links",name:"Arbeitsplatte links (neu, Holzoptik)",breite:31.4,tiefe:60,hoehe:3,boden:85,x:30,z:-85.7,drehung:270,farbe:"#c6a06c",modell:"k-platte-31",gruppe:"g-kueche",
@@ -1435,6 +1435,34 @@ const MODELLE={
   mTeil(grp,rundBox(143,7,140,3,30,3),mB,-8.75,45,36);
   mTeil(grp,rundBox(143,8,22,3,20,3),mK,-8.75,46,-30);
   for(const x of [-44,26])mTeil(grp,rundBox(56,13,36,6,20,4),x<0?mW:mB,x,49,-70);
+ }},
+ // Dasselbe Bett spiegelverkehrt: Ablage links (-x), Schubladen rechts.
+ "bett-aogllati-gespiegelt":{b:157.5,t:217,h:88,bau(grp){const g=new THREE.Group();g.scale.x=-1;grp.add(g);MODELLE["bett-aogllati"].bau(g);}},
+ // Platzhalter, noch kein Produkt gewählt: 3-Sitzer 230 x 95, Sitzhöhe 45, Lehne 85. Sitz vorne (+z).
+ "sofa-platzhalter-230":{b:230,t:95,h:85,bau(grp){
+  const m=mFarbe("#7f8289"),m2=mFarbe("#92959b"),mS=mFarbe("#2a2b2f");
+  mSchatten(grp,230,95);
+  for(const x of [-106,106])for(const z of [-39,39])mTeil(grp,new THREE.CylinderGeometry(1.8,1.4,12,10),mS,x,6,z);
+  mTeil(grp,rundBox(228,18,93,3,20,3),m,0,21,0);
+  mTeil(grp,rundBox(230,55,20,6,20,4),m,0,57.5,-37.5);
+  for(const x of [-106,106])mTeil(grp,rundBox(18,48,94,6,20,4),m,x,36,.5);
+  for(const x of [-64.7,0,64.7]){mTeil(grp,rundBox(64,16,74,4,20,4),m2,x,37,10);
+   const k=new THREE.Group();k.position.set(x,62,-20);k.rotation.x=-.16;grp.add(k);mTeil(k,rundBox(62,38,15,6,20,4),m2,0,0,0);}
+ }},
+ // Platzhalter, noch kein Produkt gewählt: TV-Bank 120 x 35 x 50 auf Beinen, zwei Türen.
+ "tvbank-platzhalter-120":{b:120,t:35,h:50,bau(grp){
+  const mS=mFarbe("#1b1b1d"),mE=mMat(MTX.artisan,"#a5784a",.85);
+  mSchatten(grp,120,35);
+  for(const x of [-56,56])for(const z of [-14,13])mTeil(grp,new THREE.BoxGeometry(2.5,15,2.5),mS,x,7.5,z);
+  mTeil(grp,rundBox(120,35,33.4,.4,90,1),mS,0,32.5,-.8);
+  for(const x of [-29.5,29.5])mTeil(grp,rundBox(57.5,31.5,1.6,.2,90,1),mE,x,32.5,16.7);
+ }},
+ // Platzhalter, noch kein Produkt gewählt: runder Beistelltisch, 40 cm.
+ "beistelltisch-platzhalter-40":{b:40,t:40,h:45,bau(grp){
+  const mS=mFarbe("#1b1b1d");
+  mSchatten(grp,36,36);
+  mTeil(grp,new THREE.CylinderGeometry(15,15,1.4,40),mS,0,.7,0);mTeil(grp,new THREE.CylinderGeometry(1.6,1.6,42,14),mS,0,22,0);
+  mTeil(grp,new THREE.CylinderGeometry(20,20,2.2,48),mMat(MTX.nussbaum,"#825a3b",1),0,43.9,0);
  }},
  // MeMoreCool Cord-Bodensofa (B0FWR96QDJ), Maßbild: zu 150 x 90 x 46 (Sitz 30), aufgeklappt 180 tief (obere Schaumlage nach vorn gelegt).
  "sofa-cord":{b:150,t:90,h:46,bau(grp){
@@ -2876,9 +2904,9 @@ const WK_SHOPS={
 const WK_LISTE=[
  {k:"Wohnzimmer"},
  {id:"w-bett-aogllati",name:"AOGLLATI Polsterbett 140 × 200, dunkelgrau",preis:229.99,shop:"amazonaog",liefer:"4.–5. Januar",link:"https://www.amazon.de/dp/B0HQ1LWFSY",hinweis:"217 × 157,5 × 88 cm, 4 Schubladen, Lattenrost, ohne Matratze.",an:true},
- {id:"w-sofa-cord",name:"MeMoreCool Cord-Schlafsofa 150 × 90, schwarz",preis:157.85,shop:"amazonx",liefer:"siehe Produktseite",link:"https://www.amazon.de/dp/B0FWR96QDJ",hinweis:"150 × 90 × 46 cm, ohne Gestell, mit 2 Kissen.",an:true},
- {id:"w-btm",name:"BTM TV-Schrank 170 × 35 × 50, Schwarz/Eiche",preis:88.7,shop:"amazonx",liefer:"siehe Produktseite",link:"https://www.amazon.de/dp/B0GQ3XKLJ4",hinweis:"Beine 15 cm, trägt 45 kg.",an:true},
- {id:"w-tisch-mossora",name:"Couchtisch Mossora rund mit Liftplatte",preis:119.99,shop:"amazonx",liefer:"siehe Produktseite",link:"https://www.amazon.de/dp/B0G46TN9KJ",hinweis:"68 cm rund, 48 bis 64 cm hoch.",an:true},
+ {id:"w-sofa-offen",name:"Sofa 230 × 95, noch nicht gewählt",preis:null,hinweis:"Nur ein Platzhalter in der 3D-Ansicht."},
+ {id:"w-tvbank-offen",name:"TV-Bank 120 × 35, noch nicht gewählt",preis:null,hinweis:"Nur ein Platzhalter in der 3D-Ansicht."},
+ {id:"w-tisch-offen",name:"Beistelltisch rund 40 cm, noch nicht gewählt",preis:null,hinweis:"Nur ein Platzhalter in der 3D-Ansicht."},
  {id:"w-lack",name:"3 × IKEA LACK Wandregal Nussbaum 110",preis:38.97,shop:"ikea",liefer:"nicht geprüft",link:"https://www.ikea.com/de/de/p/lack-wandregal-braun-nussbaumnachbildung-70653327/",hinweis:"Je 110 × 26 × 5 cm, 12,99 € das Stück.",an:true},
  {id:"w-hocker",name:"IKEA KJUGE Hocker, dunkelgrau",preis:9.99,shop:"ikea",liefer:"nicht geprüft",link:"https://www.ikea.com/de/de/p/kjuge-hocker-mit-aufbewahrung-knisa-dunkelgrau-90531900/",hinweis:"38 cm, 33 cm hoch, mit Aufbewahrung.",an:true},
  {id:"w-teppich",name:"IKEA VÄXELFEL Teppich blau 160 × 230",preis:59.99,shop:"ikea",liefer:"nicht geprüft",link:"https://www.ikea.com/de/de/p/vaexelfel-teppich-kurzflor-blau-20638706/",hinweis:"Kurzflor mit Wellenmuster.",an:true},
