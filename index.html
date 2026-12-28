@@ -394,16 +394,16 @@ for(const r of [
   notiz:"Nur ein Spiegel über dem Waschbecken, damit man an die Anschlüsse kommt."},
  {id:"k-kuehlschrank",name:"Kühlschrank-Hochschrank 60",breite:60,tiefe:57.5,hoehe:201.5,boden:0,x:28.75,z:-40,drehung:270,farbe:"#dfe6d3",modell:"k-hochschrank",gruppe:"g-kueche",
   notiz:"Aus der alten Küche, am 28.12. gemessen: 60 breit, 201,5 hoch, 57,5 tief. Steht in der Ecke gegenüber dem Eingang, vor der Steckdose."},
- {id:"k-unter-30",name:"Schmaler Schrank: Pfand (Idee)",breite:31.4,tiefe:60,hoehe:85,boden:0,x:30,z:-85.7,drehung:270,farbe:"#dfe6d3",modell:"k-unterschrank",gruppe:"g-kueche",
-  notiz:"Restlücke zwischen Kühlschrank und Eckschrank, Maße angenommen. Idee: hier Pfandflaschen und -dosen sammeln, z. B. mit zwei schmalen Behältern oder einem Auszug."},
- {id:"k-eck",name:"Eckschrank (Maß offen)",breite:60,tiefe:60,hoehe:85,boden:0,x:30,z:-131.4,drehung:0,farbe:"#d3dbc6",modell:"k-eck-unten",gruppe:"g-kueche",
-  notiz:"Eckschrank aus der alten Küche, Maße angenommen."},
- {id:"k-spuele",name:"Spülenschrank, Becken ohne Abtropffläche",breite:60,tiefe:60,hoehe:85,boden:0,x:90,z:-131.4,drehung:0,farbe:"#dfe6d3",modell:"k-unterschrank",gruppe:"g-kueche",
-  notiz:"Direkt am Wasseranschluss (85 bis 99 cm ab linker Wand). Maße angenommen. Idee: Einbau-Mülltrenner unter der Spüle (Restmüll, Gelber Sack, kleiner Biomüll-Eimer mit Deckel)."},
- {id:"k-spuelmaschine",name:"Spülmaschine (Maß offen)",breite:60,tiefe:60,hoehe:85,boden:0,x:150,z:-131.4,drehung:0,farbe:"#e8ece2",modell:"k-spuelmaschine",gruppe:"g-kueche",
-  notiz:"Neben der Spüle, kurze Schläuche. 45 oder 60 cm breit, am 25. prüfen."},
- {id:"k-unter-ende",name:"Unterschrank (Maß offen)",breite:38,tiefe:60,hoehe:85,boden:0,x:199,z:-131.4,drehung:0,farbe:"#dfe6d3",modell:"k-unterschrank",gruppe:"g-kueche",
-  notiz:"Geschlossener Unterschrank am Ende, unten kein offenes Regal. Maße angenommen."},
+ {id:"k-unter-30",name:"Schmaler Unterschrank (ca. 30)",breite:31.4,tiefe:60,hoehe:85,boden:0,x:30,z:-85.7,drehung:270,farbe:"#dfe6d3",modell:"k-unterschrank",gruppe:"g-kueche",
+  notiz:"Schmaler Schrank aus der alten Küche (stand rechts neben dem Ofen). Breite nicht gemessen, die Lücke ist 31,4 cm. Idee: hier Pfandflaschen und -dosen sammeln."},
+ {id:"k-eck",name:"Tote Ecke (nur Arbeitsplatte, vorn Blende)",breite:60,tiefe:60,hoehe:85,boden:0,x:30,z:-131.4,drehung:0,farbe:"#d3dbc6",modell:"k-eck-unten",gruppe:"g-kueche",
+  notiz:"Die Ecke bleibt leer und wird von der Arbeitsplatte überdeckt. Kein Schrank."},
+ {id:"k-spuele",name:"Spülenschrank 50 (umgebauter Unterschrank)",breite:50,tiefe:60,hoehe:85,boden:0,x:85,z:-131.4,drehung:0,farbe:"#dfe6d3",modell:"k-unterschrank",gruppe:"g-kueche",
+  notiz:"Aus einem der zwei 50er der alten Küche, mit Ausschnitt fürs Becken. Breite ungefähr, nachmessen. Der Wasseranschluss (82 bis 102 cm ab linker Wand) liegt im Schrank. Idee: Mülltrenner unter der Spüle."},
+ {id:"k-spuelmaschine",name:"Spülmaschine 45",breite:45,tiefe:60,hoehe:85,boden:0,x:132.5,z:-131.4,drehung:0,farbe:"#e8ece2",modell:"k-spuelmaschine",gruppe:"g-kueche",
+  notiz:"Neben der Spüle, kurze Schläuche. 45 cm breit, am 28.12. angegeben."},
+ {id:"k-unter-ende",name:"Unterschrank 50 (Schublade und Tür)",breite:50,tiefe:60,hoehe:85,boden:0,x:180,z:-131.4,drehung:0,farbe:"#dfe6d3",modell:"k-unterschrank",gruppe:"g-kueche",
+  notiz:"Aus der alten Küche, Schublade oben und Tür darunter. Breite ungefähr, nachmessen. Rechts bleiben rund 13 cm bis zur Wand (Passleiste)."},
  {id:"pl-fenster-1",name:"Rollo anthrazit Fenster links (Idee)",breite:100,hoehe:135,boden:92,x:175,z:357.5,gruppe:"g-plissee",modell:"rollo-kassette",farbe:"#2b2d31",drehung:180,tiefe:5,link:"https://www.kaufland.de/product/433192218/",
   notiz:"Verdunkelungsrollo mit Kassette und seitlichen Schienen, auf den Rahmen geklebt. Kein Lichtspalt an den Seiten. Größe nach Messung."},
  {id:"pl-fenster-2",name:"Rollo anthrazit Fenster rechts (Idee)",breite:57,hoehe:135,boden:92,x:86,z:357.5,gruppe:"g-plissee",modell:"rollo-kassette",farbe:"#2b2d31",drehung:180,tiefe:5,link:"https://www.kaufland.de/product/433192218/",
@@ -2005,8 +2005,11 @@ const MODELLE={
  "k-spuelmaschine":{b:60,t:60,h:85,bau(grp){mKFront(grp,60,60,85,"spuel",1);}},
  "k-haengeschrank":{b:60,t:35,h:72,bau(grp){mKFront(grp,60,35,72,"haenge",1);}},
  "k-hochschrank":{b:60,t:60,h:200,bau(grp){mKFront(grp,60,60,200,"hoch",1);}},
- // Unterer Eckschrank: Front mit Tür auf der sichtbaren Seite
- "k-eck-unten":{b:60,t:60,h:85,bau(grp){mKFront(grp,60,60,85,"unten",1);}},
+ // Tote Ecke unten: kein Schrank, nur Sockel und glatte Blende
+ "k-eck-unten":{b:60,t:60,h:85,bau(grp){
+  mTeil(grp,new THREE.BoxGeometry(60,10,54),mFarbe("#c2cbb5"),0,5,-3);
+  mTeil(grp,new THREE.BoxGeometry(60,75,60),mFarbe("#cfd8c2"),0,47.5,0);
+ }},
  // Eck-Hängeschrank mit schräger Tür: steht in der Ecke hinten links (Wände bei lokal -x und -z), je 60 cm an beiden Wänden, 35 cm tief
  "k-eck-haenge":{b:60,t:60,h:72,bau(grp){
   const mK=mFarbe("#cfd8c2"),mF=mFarbe("#dde5d1"),mR=mFarbe("#e6ecdc"),mG=mFarbe("#b9bcc0");
@@ -2033,11 +2036,11 @@ const MODELLE={
  // Arbeitsplatte hinten (218 x 60 x 3 cm) in Holzoptik mit Einzelbecken ohne Abtropffläche und Armatur
  "k-platte-218":{b:218,t:60,h:3,bau(grp){
   mTeil(grp,rundBox(218,3,60,.3,90,1),mMat(MTX.artisan,"#c6a06c",1.02),0,1.5,0);
-  mTeil(grp,new THREE.BoxGeometry(46,.4,40),mFarbe("#b7bbbf"),-19,3.1,2);
-  mTeil(grp,new THREE.BoxGeometry(40,.5,34),mFarbe("#8f9499"),-19,3.2,2);
-  mTeil(grp,new THREE.CylinderGeometry(2.6,2.6,.3,16),mFarbe("#4d5257"),-19,3.5,2);
-  const mC=mFarbe("#c4c8cc");mTeil(grp,new THREE.CylinderGeometry(1.6,2.2,24,12),mC,-19,15,-24);
-  const a=mTeil(grp,new THREE.CylinderGeometry(1.1,1.1,16,10),mC,-19,26,-17);a.rotation.x=Math.PI/2;
+  mTeil(grp,new THREE.BoxGeometry(46,.4,40),mFarbe("#b7bbbf"),-24,3.1,2);
+  mTeil(grp,new THREE.BoxGeometry(40,.5,34),mFarbe("#8f9499"),-24,3.2,2);
+  mTeil(grp,new THREE.CylinderGeometry(2.6,2.6,.3,16),mFarbe("#4d5257"),-24,3.5,2);
+  const mC=mFarbe("#c4c8cc");mTeil(grp,new THREE.CylinderGeometry(1.6,2.2,24,12),mC,-24,15,-24);
+  const a=mTeil(grp,new THREE.CylinderGeometry(1.1,1.1,16,10),mC,-24,26,-17);a.rotation.x=Math.PI/2;
  }},
  "k-platte-31":{b:31.4,t:60,h:3,bau(grp){mTeil(grp,rundBox(31.4,3,60,.3,90,1),mMat(MTX.artisan,"#c6a06c",1.02),0,1.5,0);}},
  // Offenes Endstück unten: Regal mit schräg abgeschnittenen Böden, offene Seite nach rechts (+x)
@@ -2262,7 +2265,6 @@ const OFFEN={
  "bad-waschmaschine":[{a:"tuer",x0:-17,b:34,y0:25,y1:59,sch:"l",f:"#c9ccd1",i:"#2a2d33"}],
  "k-kuehlschrank":[{a:"tuer",x0:-30,b:60,y0:10,y1:82,sch:"l",f:"#dde5d1",i:"#e9edf0",bf:"#ffffff",bo:[34,58]},{a:"tuer",x0:-30,b:60,y0:82,y1:200,sch:"l",f:"#dde5d1",i:"#e9edf0",bf:"#ffffff",bo:[106,130,154,178]}],
  "k-unter-30":[{a:"tuer",x0:-30,b:60,y0:10,y1:70,sch:"l",f:"#dde5d1",bo:[40],i:"#cdd3c6",bf:"#f6f8f2"},{a:"schub",x0:-30,b:60,y0:70,y1:85,L:40,f:"#dde5d1",i:"#cdd3c6"}],
- "k-eck":[{a:"tuer",x0:-30,b:60,y0:10,y1:70,sch:"l",f:"#dde5d1",bo:[40],i:"#cdd3c6",bf:"#f6f8f2"},{a:"schub",x0:-30,b:60,y0:70,y1:85,L:40,f:"#dde5d1",i:"#cdd3c6"}],
  "k-unter-ende":[{a:"tuer",x0:-30,b:60,y0:10,y1:70,sch:"r",f:"#dde5d1",bo:[40],i:"#cdd3c6",bf:"#f6f8f2"},{a:"schub",x0:-30,b:60,y0:70,y1:85,L:40,f:"#dde5d1",i:"#cdd3c6"}],
  "k-spuele":[{a:"tuer",x0:-30,b:60,y0:10,y1:70,sch:"l",f:"#dde5d1"},{a:"fest",x0:-30,b:60,y0:70,y1:85,f:"#dde5d1"}],
  "k-spuelmaschine":[{a:"klappe",x0:-30,b:60,y0:10,y1:73,f:"#dde5d1"},{a:"fest",x0:-30,b:60,y0:74,y1:85,f:"#3d4146"}],
