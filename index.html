@@ -428,10 +428,10 @@ for(const r of [
   notiz:"Aus der alten Küche, am 28.12. gemessen: 30 cm breit. Zwischen Eck-Hängeschrank und Kühlschrank bleiben rund 2 cm Luft. Höhe und Tiefe noch angenommen."},
  {id:"k-h-1",name:"Hängeschrank 50 (links)",breite:50,tiefe:35,hoehe:72,boden:145,x:84,z:-143.9,drehung:0,farbe:"#dfe6d3",modell:"k-haengeschrank",gruppe:"g-kueche",
   notiz:"Aus der alten Küche, am 28.12. gemessen: 50 cm breit. Höhe und Tiefe noch angenommen."},
- {id:"k-h-2",name:"Hängeschrank 50 (rechts)",breite:50,tiefe:35,hoehe:72,boden:145,x:134,z:-143.9,drehung:0,farbe:"#dfe6d3",modell:"k-haengeschrank",gruppe:"g-kueche",
+ {id:"k-h-2",name:"Hängeschrank 50 (Mitte)",breite:50,tiefe:35,hoehe:72,boden:145,x:134,z:-143.9,drehung:0,farbe:"#dfe6d3",modell:"k-haengeschrank",gruppe:"g-kueche",
   notiz:"Aus der alten Küche, am 28.12. gemessen: 50 cm breit. Höhe und Tiefe noch angenommen."},
- {id:"k-h-ende",name:"Offenes Hänge-Endregal (Maß offen)",breite:30,tiefe:35,hoehe:72,boden:145,x:174,z:-143.9,drehung:0,farbe:"#f1f2ee",modell:"k-ende-haenge",gruppe:"g-kueche",
-  notiz:"Offenes Endstück oben. Breite noch angenommen (30 cm), Platz ist bis 59 cm."}
+ {id:"k-h-3",name:"Hängeschrank 50 (ganz rechts)",breite:50,tiefe:35,hoehe:72,boden:145,x:184,z:-143.9,drehung:0,farbe:"#dfe6d3",modell:"k-haengeschrank",gruppe:"g-kueche",
+  notiz:"Aus der alten Küche, am 28.12. gemessen: 50 cm breit. Geschlossen statt offenem Endstück, rechts bleiben 9 cm bis zur Wand. Höhe und Tiefe noch angenommen."}
 ])S.moebel[r.id]=saeubereMoebel(r,r.id);
 S.gruppen["g-deko"]=saeubereGruppe({id:"g-deko",name:"Farbe und Deko (Ideen)"},"g-deko");
 S.gruppen["g-plissee"]=saeubereGruppe({id:"g-plissee",name:"Rollos"},"g-plissee");
@@ -2268,7 +2268,8 @@ const OFFEN={
  "k-spuelmaschine":[{a:"klappe",x0:-30,b:60,y0:10,y1:73,f:"#dde5d1"},{a:"fest",x0:-30,b:60,y0:74,y1:85,f:"#3d4146"}],
  "k-h-links":[{a:"tuer",x0:-30,b:60,y0:0,y1:72,sch:"l",f:"#dde5d1",bo:[24,48],i:"#cdd3c6",bf:"#f6f8f2"}],
  "k-h-1":[{a:"tuer",x0:-30,b:60,y0:0,y1:72,sch:"l",f:"#dde5d1",bo:[24,48],i:"#cdd3c6",bf:"#f6f8f2"}],
- "k-h-2":[{a:"tuer",x0:-30,b:60,y0:0,y1:72,sch:"r",f:"#dde5d1",bo:[24,48],i:"#cdd3c6",bf:"#f6f8f2"}]
+ "k-h-2":[{a:"tuer",x0:-30,b:60,y0:0,y1:72,sch:"r",f:"#dde5d1",bo:[24,48],i:"#cdd3c6",bf:"#f6f8f2"}],
+ "k-h-3":[{a:"tuer",x0:-30,b:60,y0:0,y1:72,sch:"r",f:"#dde5d1",bo:[24,48],i:"#cdd3c6",bf:"#f6f8f2"}]
 };
 function baueOffen(det,d,mod,liste){
  const zf=mod.t/2,sy=d.hoehe/mod.h,boden=-d.boden/sy+1.6,hohl=d.modell!=="waschmaschine-60";
