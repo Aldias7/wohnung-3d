@@ -347,7 +347,7 @@ const S={moebel:{},gruppen:{},offen:{},weg:{},wegOffen:{},bestaetigt:{},einst:{n
 let moebelOffen=false;
 // Einzeln geöffnete Möbel (Antippen öffnet und schließt). moebelOffen gilt nur während des Baus eines Modells.
 const offenIds=new Set();
-const OFFEN_MODELLE=["sofa-cord","hocker-merax","bett-aogllati","bett-aogllati-gespiegelt","sofa-ablage-liege","tvwand-merax","couchtisch-rund","couchtisch-mossora","garderobe-bank-100","bett-muskel-140","bett-muskel-140-gedreht","bett-joel-140","bett-callao-140","couchtisch-trendwerk","couchtisch-woltu","schrank-lamellen-150","schrank-nata-150","schrank-mit-120"];
+const OFFEN_MODELLE=["sofa-homcom","hocker-songmics","sofa-cord","hocker-merax","bett-aogllati","bett-aogllati-gespiegelt","sofa-ablage-liege","tvwand-merax","couchtisch-rund","couchtisch-mossora","garderobe-bank-100","bett-muskel-140","bett-muskel-140-gedreht","bett-joel-140","bett-callao-140","couchtisch-trendwerk","couchtisch-woltu","schrank-lamellen-150","schrank-nata-150","schrank-mit-120"];
 const kannAuf=d=>!!d&&!d.abgelegt&&(Object.prototype.hasOwnProperty.call(OFFEN,d.id)||OFFEN_MODELLE.includes(d.modell));
 let laufPos=null,lokalOk=true;
 (function laden(){
@@ -365,13 +365,13 @@ for(const r of [
  {id:"bett-aogllati",name:"AOGLLATI Polsterbett 140 x 200, grau",breite:157.5,tiefe:217,hoehe:88,boden:0,x:83.75,z:110.5,drehung:0,farbe:"#4a4b50",modell:"bett-aogllati-gespiegelt",preis:"229,99 €",link:"https://www.amazon.de/dp/B0HQ1LWFSY",
   notiz:"217 x 157,5 x 88 cm, Lattenrost, Matratze extra. Aufbau hier: Kopfteil rechts, wenn man auf die Ablagewand schaut. Aus dem Produktbild abgelesen, beide Seiten möglich. Versand 49,99 €."},
  {id:"tvbank-ylgj",name:"YLGJ&TIDY TV-Schrank 140, nussbraun",breite:140,tiefe:39,hoehe:47,boden:0,x:559.5,z:243.5,drehung:90,farbe:"#5e412b",gruppe:"g-tv",modell:"tvbank-ylgj-140",preis:"79,99 €",link:"https://www.amazon.de/dp/B0GW3DMGVZ",
-  notiz:"140 x 39 x 47 cm, 2 Rillentüren, 2 offene Fächer, goldene Griffe. 17,8 cm Platz darunter für den Saugroboter. Holzton nach Foto, passend zur Konsole am Sofa. Versand 25,99 €."},
- {id:"sofa-merax-229",name:"Merax Cordsofa 229 mit Konsole, grau",breite:229,tiefe:78.5,hoehe:83,boden:0,x:271.75,z:243.5,drehung:270,farbe:"#6b6d71",modell:"sofa-merax-229",preis:"329,99 €",link:"https://www.amazon.de/dp/B0FX9HSB7L",
-  notiz:"229 x 83 cm, Sitzhöhe 47, Beine 11. Als L 149,5 tief. Tiefe ohne Hocker 78,5 daraus errechnet; Armlehnen und Konsole nach Foto geschätzt. Noch keine Bewertungen. Vor dem Kauf nachmessen."},
- {id:"hocker-merax",name:"Merax Stauraumhocker (im Sofa-Set)",breite:71,tiefe:71,hoehe:47,boden:0,x:346.5,z:319.5,drehung:270,farbe:"#6b6d71",modell:"hocker-merax",
-  notiz:"71 x 71 x 47 cm, mit Stauraum, frei verschiebbar. Gehört zum Sofa-Set, Preis steht beim Sofa. Antippen öffnet den Deckel (Öffnung angenommen)."},
+  notiz:"140 x 39 x 47 cm, 2 Rillentüren, 2 offene Fächer, goldene Griffe. 17,8 cm Platz darunter für den Saugroboter. Holzton nach Foto. Versand 25,99 €."},
+ {id:"sofa-homcom",name:"HOMCOM 3-Sitzer Schlafsofa, dunkelgrau",breite:181,tiefe:77,hoehe:78,boden:0,x:271,z:243.5,drehung:270,farbe:"#45474c",modell:"sofa-homcom",preis:"209,90 €",link:"https://www.amazon.de/dp/B0CFKMVX3G",
+  notiz:"181 x 77 x 78 cm, Sitz 42. Mittellehne klappt als Konsole vor, 2 Becherhalter. Lehne flach: Liegetiefe ca. 105 (geschätzt), dafür nach hinten Platz lassen. Form nach Beschreibung."},
+ {id:"hocker-songmics",name:"SONGMICS Hocker mit Stauraum, schwarz",breite:76,tiefe:38,hoehe:40,boden:0,x:348,z:297,drehung:0,farbe:"#2c2d31",modell:"hocker-songmics",preis:"39,99 €",link:"https://www.amazon.de/dp/B0C39R7Z4W",
+  notiz:"76 x 38 x 40 cm, Tintenschwarz, Stauraum, kurze helle Holzfüße. Längs vor dem Sitz am Fensterende, zum Beine-Ausstrecken. Frei verschiebbar."},
  {id:"beistelltisch-yutvczo",name:"YUTVCZO Beistelltisch C-Form, nussbraun",breite:30,tiefe:45,hoehe:60,boden:0,x:295.5,z:172.5,drehung:270,farbe:"#5e412b",modell:"beistelltisch-c-45",preis:"55,99 €",link:"https://www.amazon.de/dp/B0D2RGWK9Y",
-  notiz:"45 x 30 x 60 cm, höhenverstellbar, trägt 3 kg. Auf Rollen, für den Saugroboter wegschiebbar. Farbvariante Nussbaum und Preis vor dem Kauf prüfen. Gestell und Fußhöhe angenommen."},
+  notiz:"45 x 30 x 60 cm, höhenverstellbar, 3 kg, Rollen. Wegen der Becherhalter im Sofa verzichtbar (spart 55,99 €). Farbe und Preis vor dem Kauf prüfen. Gestell angenommen."},
  {id:"fernseher",name:"Fernseher (124 x 72 cm)",breite:124,tiefe:24,hoehe:75.5,boden:47,x:559.5,z:243.5,drehung:90,farbe:"#131416",gruppe:"g-tv",modell:"tv-124",
   notiz:"Maße wie angegeben: 124 breit, 72 hoch, 5 dick, Füße 3,5 hoch und 24 tief. Form der Füße angenommen."},
  {id:"schreibtisch",name:"Schreibtisch (160 x 80)",breite:160,tiefe:80,hoehe:75,boden:0,x:456,z:42,drehung:0,farbe:"#1f2024",gruppe:"g-pc",modell:"schreibtisch-160",
@@ -1096,7 +1096,7 @@ function tuerKonflikt(o,tb){
  return false;
 }
 // Gewollte Überschneidung: Der C-Tisch steht mit dem Fuß unter dem Sofa, die Platte liegt über dem Sitz.
-const UEBER=[["beistelltisch-yutvczo","sofa-merax-229"]];
+const UEBER=[["beistelltisch-yutvczo","sofa-homcom"]];
 const darfUeber=(a,b)=>UEBER.some(p=>p.includes(a)&&p.includes(b));
 function berechne(){
  obbs={};stat={};const ids=[];
@@ -1438,6 +1438,30 @@ const MODELLE={
  }},
  // Dasselbe Bett spiegelverkehrt: Ablage links (-x), Schubladen rechts.
  "bett-aogllati-gespiegelt":{b:157.5,t:217,h:88,bau(grp){const g=new THREE.Group();g.scale.x=-1;grp.add(g);MODELLE["bett-aogllati"].bau(g);}},
+ // HOMCOM 3-Sitzer Schlafsofa (B0CFKMVX3G): 181 x 77 x 78, Sitz 42, helle Holzbeine. Mittellehne als Konsole vorgeklappt. Geöffnet: Lehne flach,
+ // Liegetiefe 105 (geschätzt), sie ragt 28 nach hinten. Armlehnen und Aufteilung sind angenommen.
+ "sofa-homcom":{b:181,t:77,h:78,bau(grp){
+  const m=mFarbe("#45474c"),m2=mFarbe("#505258"),mD=mFarbe("#35373b"),mH=mFarbe("#c9a679"),mS=mFarbe("#17171a");
+  mSchatten(grp,181,77);
+  for(const x of [-84,84])for(const z of [-31,31])mTeil(grp,new THREE.CylinderGeometry(2.6,1.5,18,10),mH,x,9,z);
+  mTeil(grp,rundBox(181,12,77,2,24,3),m,0,24,0);
+  for(const x of [-84.5,84.5])mTeil(grp,rundBox(12,26,77,4,24,4),m,x,43,0);
+  if(moebelOffen){mTeil(grp,rundBox(156.6,12,60,4,24,4),m2,0,36,8.5);mTeil(grp,rundBox(156.6,12,44,4,24,4),m2,0,36,-44.5);return;}
+  for(const x of [-52.4,0,52.4])mTeil(grp,rundBox(51.8,12,60,4,24,4),m2,x,36,8.5);
+  for(const x of [-49.5,49.5]){const k=new THREE.Group();k.position.set(x,59,-29);k.rotation.x=-.14;grp.add(k);mTeil(k,rundBox(57,36,15,5,24,4),m2,0,0,0);}
+  mTeil(grp,new THREE.BoxGeometry(42,36,3),mD,0,59,-37);
+  mTeil(grp,rundBox(40,11,44,3,24,3),m,0,47.5,-8);
+  for(const x of [-9,9]){mTeil(grp,new THREE.CylinderGeometry(4.6,4.6,.4,24),mS,x,53.2,4);mTeil(grp,new THREE.TorusGeometry(4.6,.6,8,24),mFarbe("#b9bcc1"),x,53.3,4).rotation.x=Math.PI/2;}
+ }},
+ // SONGMICS Sitzhocker mit Stauraum (B0C39R7Z4W): 76 x 38 x 40, Füße 5.
+ "hocker-songmics":{b:76,t:38,h:40,bau(grp){
+  const m=mFarbe("#2c2d31"),m2=mFarbe("#37383d"),mH=mFarbe("#c9a679");
+  mSchatten(grp,76,38);
+  for(const x of [-34,34])for(const z of [-15,15])mTeil(grp,new THREE.CylinderGeometry(2,1.5,5,10),mH,x,2.5,z);
+  mTeil(grp,rundBox(76,29,38,1.5,24,3),m,0,19.5,0);
+  const d=new THREE.Group();d.position.set(0,34,-19);if(moebelOffen){d.rotation.x=-1.2;mTeil(grp,new THREE.BoxGeometry(70,.4,32),mFarbe("#17171a"),0,34.2,0);}grp.add(d);
+  mTeil(d,rundBox(76,6,38,2.5,24,4),m2,0,3,19);
+ }},
  // Merax Cordsofa 229 mit Konsole (B0FX9HSB7L), Aufteilung nach Produktfoto: Armlehne, zwei Sitze, Konsole, ein Sitz, Armlehne mit Seitentaschen.
  // Belegt: 229 breit, 83 hoch, Sitz 47, Beine 11. Tiefe 78,5 = 149,5 minus Hocker 71. Armlehnen 15, Konsole 28 geschätzt.
  "sofa-merax-229":{b:229,t:78.5,h:83,bau(grp){
@@ -2973,7 +2997,7 @@ function moebelListe(){
  });
 }
 // ---- Warenkorb: Preisliste zum Auswählen, Summe, Bestellübersicht je Shop (Stand der Preise: 20.12.2026) ----
-const WK_STAND="20. bis 25.12.2026";
+const WK_STAND="20. bis 28.12.2026";
 const WK_SHOPS={
  amazonaog:{name:"Amazon, Bett (AOGLLATI)",versand:49.99,versandText:"Versand 49,99 €"},
  amazonylgj:{name:"Amazon, TV-Schrank (YLGJ&TIDY)",versand:25.99,versandText:"Versand 25,99 €"},
@@ -2999,7 +3023,8 @@ const WK_SHOPS={
 const WK_LISTE=[
  {k:"Wohnzimmer"},
  {id:"w-bett-aogllati",name:"AOGLLATI Polsterbett 140 × 200, dunkelgrau",preis:229.99,shop:"amazonaog",liefer:"4.–5. Januar",link:"https://www.amazon.de/dp/B0HQ1LWFSY",hinweis:"217 × 157,5 × 88 cm, 4 Schubladen, Lattenrost, ohne Matratze.",an:true},
- {id:"w-sofa-merax",name:"Merax Cordsofa 229 mit Stauraumhocker und Konsole, grau",preis:329.99,shop:"amazonx",liefer:"6.–8. Januar",link:"https://www.amazon.de/dp/B0FX9HSB7L",hinweis:"229 × 149,5 × 83 cm mit Hocker, Sitzhöhe 47 cm. Noch keine Bewertungen.",an:true},
+ {id:"w-sofa-homcom",name:"HOMCOM 3-Sitzer Schlafsofa mit Klapptisch, dunkelgrau",preis:209.9,shop:"amazonx",liefer:"5. Januar, Versand gratis",link:"https://www.amazon.de/dp/B0CFKMVX3G",hinweis:"181 × 77 × 78 cm, Sitzhöhe 42 cm, Lehne klappt flach. Zum Schlafen hart, für Besuch mit Topper. 3,6 Sterne (92).",an:true},
+ {id:"w-hocker-songmics",name:"SONGMICS Sitzhocker mit Stauraum, Tintenschwarz",preis:39.99,shop:"amazonx",liefer:"siehe Produktseite",link:"https://www.amazon.de/dp/B0C39R7Z4W",hinweis:"76 × 38 × 40 cm. Gratis Versand laut Seite für die qualifizierte Erstbestellung.",an:true},
  {id:"w-beistelltisch",name:"YUTVCZO Beistelltisch C-Form mit Rollen, Nussbaum",preis:55.99,shop:"amazonx",liefer:"siehe Produktseite",link:"https://www.amazon.de/dp/B0D2RGWK9Y",hinweis:"45 × 30 × 60 cm, höhenverstellbar. Farbvariante Nussbaum und Preis vor dem Kauf prüfen.",an:true},
  {id:"w-tv-ylgj",name:"YLGJ&TIDY Vintage TV-Schrank 140, nussbraun",preis:79.99,shop:"amazonylgj",liefer:"siehe Produktseite",link:"https://www.amazon.de/dp/B0GW3DMGVZ",hinweis:"140 × 39 × 47 cm, 2 Rillentüren, 2 offene Fächer. Nur 6 Bewertungen.",an:true},
  {k:"Flur"},
